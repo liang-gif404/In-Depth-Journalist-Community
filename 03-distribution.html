@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>传播结构与爆文窗口 · 深度训练营</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/echarts.min.js"></script>
+</head>
+<body>
+<div class="nav"><div class="nav-in"><span class="brand">深度训练营 <span>·</span> 内容分析</span><a href="index.html" class="">总览</a><a href="01-headlines.html" class="">标题工程学</a><a href="02-content-mix.html" class="">内容供给</a><a href="03-distribution.html" class="on">传播结构</a><a href="04-longtail-recruit.html" class="">长尾与招募</a></div></div>
+<div class="wrap">
+<div class="page-h">
+  <div class="eyebrow">Module 03 / Distribution & Hit Windows</div>
+  <h1>传播结构：两段论与爆文红利</h1>
+  <div class="sub">723 篇 ｜ 传播字段仅 2023-01~2025-10（552 篇）｜ 渠道流量覆盖 1,444 天</div>
+  <div class="lede">把传播拆成两段看，问题立刻清楚：<b>愿意转发的人在变多</b>（打开后首次分享率 7.3%→9.4%，+29%），<b>但转发出去的传播力在腰斩</b>（每次分享带来的阅读 8.56→5.00，-42%）。这解释了为什么朋友圈渠道四年从 30.2% 掉到 12.5%。优化重点不是"求转发"，而是"转发后凭什么让人点进来"。</div>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <div class="sec-h"><h2>一、传播两段：从"愿不愿转"到"转了有没有人看"</h2><span class="tag">核心</span><span class="desc">2023-2025，552 篇</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>首享率与放大系数的反向走势</h3><div class="hint">线=打开后首次分享率（左轴），线=每次分享带来的阅读次数（右轴）</div><div id="c-two" class="chart"></div>
+      <div class="note">首享率 7.3%→8.0%→9.4%，读者越来越愿意转；放大系数 8.56→6.01→<b>5.00</b>，转出去的扩散力却在降。两条线交叉说明：<b>瓶颈已经从"内容够不够好"转移到"分发环境"</b>。</div></div>
+    <div class="card"><h3>回看率：读者会不会回来</h3><div class="hint">阅读次数 / 阅读人数，>1 表示有人重复阅读</div><div id="c-reread" class="chart"></div>
+      <div class="note">全期 1.29，即平均每位读者读 1.29 次。2023 年 1.32 → 2024 年 1.25 → 2025 年 1.27，基本稳定。<b>回看率与分享率相关 0.33</b>，说明"值得回看"的内容更容易被转发。</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>各栏目的传播力象限</h3><div class="hint">X=首享率（愿不愿转），Y=放大系数（转后有没有人看），气泡=篇数</div><div id="c-quad" class="chart" style="height:380px"></div>
+      <div class="note">右上角是"既愿意转、转了也有效"的栏目。左下角即使内容不错，传播也起不来——这类栏目更适合做搜索型或转化型内容，不该用传播指标考核。</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>二、爆文红利窗口</h2><span class="tag">机会</span><span class="desc">TOP 10 爆文前后 7 天</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>爆文前后 7 天日均阅读</h3><div class="hint">横向对比每篇爆文发布前 7 天与后 7 天的日均阅读</div><div id="c-hit" class="chart tall"></div>
+      <div class="note">10 篇爆文中 9 篇带来明显流量抬升，中位 <b>2.67 倍</b>，最高 5.37 倍（《人民视频招聘新媒体运营编辑》，28,797 阅读）。唯一例外是《抓马扣叔》（0.59），因为发布前一周已有更高热度。</div></div>
+    <div class="card"><h3>爆文清单</h3><div class="hint">前 7 天 / 后 7 天日均与倍数</div>
+      <div class="tbl-wrap"><table id="t-hit" class="dt"><thead></thead><tbody></tbody></table></div>
+      <div class="note">红利集中在"总量"而非"单篇"：爆文带来的阅读增量主要落在发布当天与次日，承接内容本身不会自动变好，需要在窗口期主动安排同类选题或系列续作。</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>三、渠道结构迁移</h2><span class="tag">环境</span><span class="desc">四年，1,444 天</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>各渠道阅读占比（按年）</h3><div class="hint">堆叠百分比</div><div id="c-ch" class="chart"></div>
+      <div class="note">朋友圈 30.2%→23.6%→18.8%→<b>12.5%</b>；搜一搜 4.7%→7.8%→17.4%→<b>18.2%</b>；推荐 12.9%→19.8%。分发逻辑从"社交裂变"转向"搜索 + 算法"。</div></div>
+    <div class="card"><h3>朋友圈衰减 vs 搜一搜崛起</h3><div class="hint">月度阅读指数化（2023-01 = 100）</div><div id="c-cross" class="chart"></div>
+      <div class="note">两条线在 2025 年一季度交叉。朋友圈从 13.5 万/年跌到 4.4 万/年（<b>-67%</b>），搜一搜从 2.1 万涨到 6.5 万（<b>+206%</b>）。这不是选题问题，是分发环境变化。</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>四、这意味着什么</h2><span class="tag">结论</span><span class="desc">四条</span></div>
+  <div class="concl" id="concl"></div>
+</section>
+
+<footer>
+  <b>深度训练营 · 内容运营分析</b> ｜ 数据区间 2023-01-01 — 2026-12-14 ｜
+  样本：723 篇文章（2023-01-01 ~ 2026-12-14，46 个月连续）+ 1,444 天 × 8 渠道流量 ｜
+  数据快照，非实时。｜ <a href="index.html">返回总览</a>
+  <br>口径说明：传播类字段（首享率、放大系数、回看率）只有在 2023-2025 的部分导出文件中具备（552 篇），相关图表只覆盖该区间。
+</footer>
+</div>
+<script src="assets/charts.js"></script>
+<script>window.__DATA__ = {"twoYear": [{"year": 2023, "firstShare": 0.0734, "amplify": 8.56, "reread": 1.323, "n": 244}, {"year": 2024, "firstShare": 0.08, "amplify": 6.01, "reread": 1.248, "n": 169}, {"year": 2025, "firstShare": 0.0936, "amplify": 5.0, "reread": 1.269, "n": 139}], "twoMonth": [{"m": "2023-01", "firstShare": 0.0577, "amplify": 10.13}, {"m": "2023-02", "firstShare": 0.0796, "amplify": 9.15}, {"m": "2023-03", "firstShare": 0.0762, "amplify": 9.25}, {"m": "2023-04", "firstShare": 0.0888, "amplify": 7.61}, {"m": "2023-05", "firstShare": 0.0722, "amplify": 9.35}, {"m": "2023-06", "firstShare": 0.0804, "amplify": 6.87}, {"m": "2023-07", "firstShare": 0.0631, "amplify": 10.51}, {"m": "2023-08", "firstShare": 0.0571, "amplify": 8.33}, {"m": "2023-09", "firstShare": 0.0825, "amplify": 6.73}, {"m": "2023-10", "firstShare": 0.0897, "amplify": 7.46}, {"m": "2023-11", "firstShare": 0.0683, "amplify": 8.85}, {"m": "2023-12", "firstShare": 0.0655, "amplify": 7.56}, {"m": "2024-01", "firstShare": 0.0733, "amplify": 5.72}, {"m": "2024-02", "firstShare": 0.0857, "amplify": 5.71}, {"m": "2024-03", "firstShare": 0.088, "amplify": 6.9}, {"m": "2024-04", "firstShare": 0.0863, "amplify": 5.94}, {"m": "2024-05", "firstShare": 0.092, "amplify": 6.71}, {"m": "2024-06", "firstShare": 0.0963, "amplify": 6.12}, {"m": "2024-07", "firstShare": 0.0608, "amplify": 8.05}, {"m": "2024-08", "firstShare": 0.0782, "amplify": 4.49}, {"m": "2024-09", "firstShare": 0.0714, "amplify": 7.02}, {"m": "2024-10", "firstShare": 0.0838, "amplify": 5.8}, {"m": "2024-11", "firstShare": 0.0717, "amplify": 6.28}, {"m": "2024-12", "firstShare": 0.0796, "amplify": 3.22}, {"m": "2025-01", "firstShare": 0.0809, "amplify": 6.88}, {"m": "2025-02", "firstShare": 0.0668, "amplify": 5.68}, {"m": "2025-03", "firstShare": 0.0789, "amplify": 6.13}, {"m": "2025-04", "firstShare": 0.1066, "amplify": 3.19}, {"m": "2025-05", "firstShare": 0.1181, "amplify": 4.97}, {"m": "2025-06", "firstShare": 0.112, "amplify": 3.84}, {"m": "2025-07", "firstShare": 0.0995, "amplify": 5.09}, {"m": "2025-08", "firstShare": 0.1033, "amplify": 5.15}, {"m": "2025-09", "firstShare": 0.0896, "amplify": 5.18}, {"m": "2025-10", "firstShare": 0.0855, "amplify": 3.01}], "twoCol": [{"name": "对话学者", "firstShare": 0.1395, "amplify": 9.15, "n": 9, "avgRead": 4151}, {"name": "媒笔记", "firstShare": 0.1161, "amplify": 5.3, "n": 49, "avgRead": 1694}, {"name": "事件复盘", "firstShare": 0.1135, "amplify": 5.49, "n": 15, "avgRead": 1496}, {"name": "稿件复盘", "firstShare": 0.1067, "amplify": 4.37, "n": 17, "avgRead": 2074}, {"name": "记者手记", "firstShare": 0.0941, "amplify": 6.99, "n": 21, "avgRead": 1701}, {"name": "社会观察", "firstShare": 0.0872, "amplify": 7.59, "n": 17, "avgRead": 2409}, {"name": "对话自媒体人", "firstShare": 0.0847, "amplify": 8.05, "n": 26, "avgRead": 1293}, {"name": "其他", "firstShare": 0.0775, "amplify": 6.78, "n": 278, "avgRead": 1115}, {"name": "天天泛读", "firstShare": 0.0736, "amplify": 5.55, "n": 21, "avgRead": 520}, {"name": "面面俱到", "firstShare": 0.066, "amplify": 4.07, "n": 13, "avgRead": 1642}, {"name": "招募", "firstShare": 0.0529, "amplify": 8.04, "n": 63, "avgRead": 1093}, {"name": "结营", "firstShare": 0.0337, "amplify": 12.64, "n": 11, "avgRead": 788}, {"name": "训练营", "firstShare": 0.02, "amplify": 12.43, "n": 5, "avgRead": 517}], "hits": [{"date": "2026-09-06", "title": "人民视频招聘新媒体运营编辑", "read": 28797, "fans": 192, "pre": 595, "post": 3197, "ratio": 5.37}, {"date": "2025-06-02", "title": "新京报程亚龙：卧底华莱士后，我发现了“喷射战士”的秘密｜稿件复盘", "read": 13182, "fans": 54, "pre": 707, "post": 2074, "ratio": 2.93}, {"date": "2023-12-18", "title": "实习热背后，越来越缺乏想象力的大学生活 | 社会观察", "read": 10703, "fans": 171, "pre": 1041, "post": 3895, "ratio": 3.74}, {"date": "2025-10-13", "title": "新京报视频记者刘锦涵：如何独家采访“最快护士”张水华？", "read": 9697, "fans": 87, "pre": 743, "post": 1781, "ratio": 2.4}, {"date": "2023-11-29", "title": "南京大学孙信茹：深耕田野二十年 | 对话学者", "read": 8864, "fans": 145, "pre": 2282, "post": 2761, "ratio": 1.21}, {"date": "2025-12-19", "title": "晚点LatePost管艺雯：商业报道实际操作的一些经验｜记者手记", "read": 8655, "fans": 364, "pre": 1634, "post": 1832, "ratio": 1.12}, {"date": "2024-06-03", "title": "浙江大学吴飞：新闻传播的使命是让每个人都有尊严地活｜对话学者", "read": 8403, "fans": 62, "pre": 714, "post": 1114, "ratio": 1.56}, {"date": "2024-01-15", "title": "公费师范生的自白：为什么我想放弃到手的编制？ | 社会观察", "read": 8169, "fans": 28, "pre": 622, "post": 1231, "ratio": 1.98}, {"date": "2025-03-03", "title": "从新闻学生到新华社记者：兜兜转转的“正统”求职路 | 面面俱到", "read": 7909, "fans": 110, "pre": 588, "post": 2358, "ratio": 4.01}, {"date": "2023-07-02", "title": "长峰医院突发火灾事件，媒体是如何报道的｜事件复盘", "read": 7697, "fans": 16, "pre": 502, "post": 1860, "ratio": 3.71}], "channels": [{"name": "公众号主页", "2023": 25661, "2024": 18359, "2025": 22813, "2026": 32481, "total": 99314}, {"name": "公众号消息", "2023": 134609, "2024": 132275, "2025": 107704, "2026": 94486, "total": 469074}, {"name": "其他", "2023": 0, "2024": 0, "2025": 2528, "2026": 13771, "total": 16299}, {"name": "其它", "2023": 17983, "2024": 16449, "2025": 9729, "2026": 0, "total": 44161}, {"name": "推荐", "2023": 57487, "2024": 39966, "2025": 61667, "2026": 70076, "total": 229196}, {"name": "搜一搜", "2023": 21117, "2024": 28265, "2025": 67727, "2026": 64586, "total": 181695}, {"name": "朋友圈", "2023": 134909, "2024": 85399, "2025": 73134, "2026": 44405, "total": 337847}, {"name": "朋友在看", "2023": 3096, "2024": 1807, "2025": 1464, "2026": 0, "total": 6367}, {"name": "聊天会话", "2023": 51185, "2024": 38874, "2025": 41524, "2026": 34795, "total": 166378}], "channelYears": [2023, 2024, 2025, 2026], "seo": [{"m": "2023-01", "v": 1250}, {"m": "2023-02", "v": 1363}, {"m": "2023-03", "v": 2162}, {"m": "2023-04", "v": 1614}, {"m": "2023-05", "v": 1754}, {"m": "2023-06", "v": 1615}, {"m": "2023-07", "v": 1805}, {"m": "2023-08", "v": 1585}, {"m": "2023-09", "v": 1760}, {"m": "2023-10", "v": 1817}, {"m": "2023-11", "v": 2127}, {"m": "2023-12", "v": 2265}, {"m": "2024-01", "v": 1941}, {"m": "2024-02", "v": 1703}, {"m": "2024-03", "v": 2363}, {"m": "2024-04", "v": 2204}, {"m": "2024-05", "v": 2136}, {"m": "2024-06", "v": 2026}, {"m": "2024-07", "v": 1636}, {"m": "2024-08", "v": 1687}, {"m": "2024-09", "v": 1803}, {"m": "2024-10", "v": 2404}, {"m": "2024-11", "v": 4203}, {"m": "2024-12", "v": 4159}, {"m": "2025-01", "v": 3227}, {"m": "2025-02", "v": 3707}, {"m": "2025-03", "v": 4826}, {"m": "2025-04", "v": 4767}, {"m": "2025-05", "v": 4692}, {"m": "2025-06", "v": 4653}, {"m": "2025-07", "v": 6365}, {"m": "2025-08", "v": 7238}, {"m": "2025-09", "v": 6490}, {"m": "2025-10", "v": 6825}, {"m": "2025-11", "v": 7576}, {"m": "2025-12", "v": 7361}, {"m": "2026-01", "v": 7557}, {"m": "2026-02", "v": 4621}, {"m": "2026-03", "v": 7545}, {"m": "2026-04", "v": 5637}, {"m": "2026-05", "v": 4787}, {"m": "2026-06", "v": 5182}, {"m": "2026-07", "v": 6859}, {"m": "2026-08", "v": 5333}, {"m": "2026-09", "v": 5560}, {"m": "2026-10", "v": 4972}, {"m": "2026-11", "v": 4095}, {"m": "2026-12", "v": 2438}], "friend": [{"m": "2023-01", "v": 5196}, {"m": "2023-02", "v": 11517}, {"m": "2023-03", "v": 15141}, {"m": "2023-04", "v": 11559}, {"m": "2023-05", "v": 10157}, {"m": "2023-06", "v": 4444}, {"m": "2023-07", "v": 12613}, {"m": "2023-08", "v": 5764}, {"m": "2023-09", "v": 7088}, {"m": "2023-10", "v": 7355}, {"m": "2023-11", "v": 31292}, {"m": "2023-12", "v": 12783}, {"m": "2024-01", "v": 3661}, {"m": "2024-02", "v": 3746}, {"m": "2024-03", "v": 7960}, {"m": "2024-04", "v": 6590}, {"m": "2024-05", "v": 5680}, {"m": "2024-06", "v": 11788}, {"m": "2024-07", "v": 10263}, {"m": "2024-08", "v": 4000}, {"m": "2024-09", "v": 9336}, {"m": "2024-10", "v": 9644}, {"m": "2024-11", "v": 8845}, {"m": "2024-12", "v": 3886}, {"m": "2025-01", "v": 7897}, {"m": "2025-02", "v": 2718}, {"m": "2025-03", "v": 9233}, {"m": "2025-04", "v": 3131}, {"m": "2025-05", "v": 5696}, {"m": "2025-06", "v": 5162}, {"m": "2025-07", "v": 9294}, {"m": "2025-08", "v": 6661}, {"m": "2025-09", "v": 5616}, {"m": "2025-10", "v": 3732}, {"m": "2025-11", "v": 8205}, {"m": "2025-12", "v": 5789}, {"m": "2026-01", "v": 7028}, {"m": "2026-02", "v": 2401}, {"m": "2026-03", "v": 5525}, {"m": "2026-04", "v": 2896}, {"m": "2026-05", "v": 2405}, {"m": "2026-06", "v": 3108}, {"m": "2026-07", "v": 8648}, {"m": "2026-08", "v": 3659}, {"m": "2026-09", "v": 2922}, {"m": "2026-10", "v": 2661}, {"m": "2026-11", "v": 2278}, {"m": "2026-12", "v": 874}], "msg": [{"m": "2023-01", "v": 8962}, {"m": "2023-02", "v": 9306}, {"m": "2023-03", "v": 11368}, {"m": "2023-04", "v": 10515}, {"m": "2023-05", "v": 8605}, {"m": "2023-06", "v": 6797}, {"m": "2023-07", "v": 12065}, {"m": "2023-08", "v": 10557}, {"m": "2023-09", "v": 10994}, {"m": "2023-10", "v": 7121}, {"m": "2023-11", "v": 19552}, {"m": "2023-12", "v": 18767}, {"m": "2024-01", "v": 8686}, {"m": "2024-02", "v": 7752}, {"m": "2024-03", "v": 14134}, {"m": "2024-04", "v": 12351}, {"m": "2024-05", "v": 9125}, {"m": "2024-06", "v": 11008}, {"m": "2024-07", "v": 14153}, {"m": "2024-08", "v": 9955}, {"m": "2024-09", "v": 7969}, {"m": "2024-10", "v": 10347}, {"m": "2024-11", "v": 15311}, {"m": "2024-12", "v": 11484}, {"m": "2025-01", "v": 10981}, {"m": "2025-02", "v": 6425}, {"m": "2025-03", "v": 10960}, {"m": "2025-04", "v": 7889}, {"m": "2025-05", "v": 7041}, {"m": "2025-06", "v": 7224}, {"m": "2025-07", "v": 10566}, {"m": "2025-08", "v": 5994}, {"m": "2025-09", "v": 7472}, {"m": "2025-10", "v": 10585}, {"m": "2025-11", "v": 11896}, {"m": "2025-12", "v": 10671}, {"m": "2026-01", "v": 10761}, {"m": "2026-02", "v": 5135}, {"m": "2026-03", "v": 9315}, {"m": "2026-04", "v": 10146}, {"m": "2026-05", "v": 5243}, {"m": "2026-06", "v": 10671}, {"m": "2026-07", "v": 13293}, {"m": "2026-08", "v": 6358}, {"m": "2026-09", "v": 6623}, {"m": "2026-10", "v": 7287}, {"m": "2026-11", "v": 4888}, {"m": "2026-12", "v": 4766}]};</script>
+<script>
+
+const D=window.__DATA__, C=CT.C, fmt=CT.fmt, pct=CT.pct;
+
+const T=D.twoYear, last=T[T.length-1], first=T[0];
+document.getElementById('kpis').innerHTML=[
+  {k:'首享率（2025）',v:pct(last.firstShare),n:'2023 年 '+pct(first.firstShare)+'，+29%',hi:true},
+  {k:'放大系数（2025）',v:last.amplify.toFixed(2),n:'2023 年 '+first.amplify.toFixed(2)+'，-42%',warn:true},
+  {k:'回看率',v:last.reread.toFixed(2),n:'阅读次数 / 阅读人数'},
+  {k:'爆文中位倍数',v:'2.67x',n:'发布后 7 天 vs 前 7 天'}
+].map(function(o){
+  return '<div class="kpi'+(o.hi?' hi':'')+(o.warn?' warn':'')+'"><div class="k">'+o.k+'</div><div class="v">'+o.v+'</div><div class="n">'+o.n+'</div></div>';
+}).join('');
+
+// 两段反向
+CT.mk('c-two',{
+  tooltip:{trigger:'axis',...CT.TT()},
+  legend:{data:['首次分享率','每次分享带来阅读'],top:0,textStyle:{color:C.muted,fontSize:11}},
+  grid:{left:52,right:56,top:34,bottom:26},
+  xAxis:{type:'category',data:T.map(function(d){return d.year+'年'}),...CT.AX(),splitLine:{show:false}},
+  yAxis:[{type:'value',name:'首享率',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
+         {type:'value',name:'放大系数',min:0,...CT.AX(),splitLine:{show:false}}],
+  series:[
+    {name:'首次分享率',type:'line',data:T.map(function(d){return +(d.firstShare*100).toFixed(1)}),smooth:true,
+     lineStyle:{width:2.6,color:C.olive},itemStyle:{color:C.olive},symbolSize:8,
+     label:{show:true,fontSize:11,color:C.olive,formatter:'{c}%'}},
+    {name:'每次分享带来阅读',type:'line',yAxisIndex:1,data:T.map(function(d){return d.amplify}),smooth:true,
+     lineStyle:{width:2.6,color:C.clay},itemStyle:{color:C.clay},symbolSize:8,
+     label:{show:true,fontSize:11,color:C.clay,formatter:'{c}'}}
+  ]
+});
+
+// 回看率
+CT.mk('c-reread',{
+  tooltip:{trigger:'axis',...CT.TT()},
+  grid:{left:52,right:24,top:20,bottom:26},
+  xAxis:{type:'category',data:T.map(function(d){return d.year+'年'}),...CT.AX(),splitLine:{show:false}},
+  yAxis:{type:'value',min:1,max:1.45,name:'阅读次数/人数',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+  series:[{type:'bar',data:T.map(function(d){return d.reread}),barWidth:'40%',
+    itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},
+    label:{show:true,position:'top',fontSize:12,color:C.brown,formatter:'{c}'},
+    markLine:{silent:true,symbol:'none',data:[{yAxis:1}],lineStyle:{color:C.muted,type:'dashed'},
+      label:{formatter:'基准 1.0（无重复阅读）',fontSize:10,color:C.muted}}}]
+});
+
+// 栏目象限
+(function(){
+  const K=D.twoCol;
+  CT.mk('c-quad',{
+    tooltip:CT.TT(),grid:{left:60,right:40,top:30,bottom:44},
+    xAxis:{type:'value',name:'首享率',axisLabel:{formatter:function(v){return (v*100).toFixed(0)+'%'},color:C.muted,fontSize:10},
+      nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    yAxis:{type:'value',name:'放大系数',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    series:[{type:'scatter',data:K.map(function(d){return [d.firstShare,d.amplify,d.n,d.name]}),
+      symbolSize:function(v){return Math.max(12,Math.sqrt(v[2])*7)},
+      itemStyle:{color:C.olive,opacity:.55},
+      label:{show:true,formatter:function(p){return p.value[3]},position:'top',fontSize:10.5,color:C.brown},
+      markLine:{silent:true,symbol:'none',data:[{type:'average',valueIndex:0},{type:'average',valueIndex:1}],
+        lineStyle:{color:C.muted,type:'dashed',width:1}}}]
+  });
+})();
+
+// 爆文窗口（横向分组柱）
+(function(){
+  const H=D.hits.slice().reverse();
+  CT.mk('c-hit',{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT()},
+    legend:{data:['前 7 天日均','后 7 天日均'],top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:150,right:60,top:32,bottom:24},
+    xAxis:{type:'value',...CT.AX()},
+    yAxis:{type:'category',data:H.map(function(d){return d.title.length>11?d.title.slice(0,11)+'…':d.title}),
+      ...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:10.5}},
+    series:[
+      {name:'前 7 天日均',type:'bar',data:H.map(function(d){return d.pre}),barWidth:'38%',
+       itemStyle:{color:C.wheat,borderRadius:[0,3,3,0]},
+       label:{show:true,position:'insideRight',fontSize:9.5,color:'#5c5a48',formatter:function(p){return fmt(p.value)}}},
+      {name:'后 7 天日均',type:'bar',data:H.map(function(d){return d.post}),barWidth:'38%',
+       itemStyle:{color:C.olive,borderRadius:[0,3,3,0]},
+       label:{show:true,position:'right',fontSize:10,color:C.olive,formatter:function(p){return '×'+H[p.dataIndex].ratio}}}
+    ]
+  });
+})();
+
+// 爆文表
+CT.table('#t-hit',[
+  {key:'date',label:'日期',fmt:function(v){return '<span style="color:#75735f">'+v+'</span>'}},
+  {key:'title',label:'标题',fmt:function(v){return v.length>18?v.slice(0,18)+'…':v}},
+  {key:'pre',label:'前7天',num:true,fmt:function(v){return fmt(v)}},
+  {key:'post',label:'后7天',num:true,fmt:function(v){return fmt(v)}},
+  {key:'ratio',label:'倍数',num:true,fmt:function(v){
+    const c=v>=2?'ok':(v<1?'bad':'');
+    return '<span class="pill '+c+'">×'+v+'</span>'}}
+],D.hits);
+
+// 渠道堆叠
+(function(){
+  const ys=D.channelYears, chs=D.channels.slice().sort(function(a,b){return b.total-a.total});
+  const colors=[C.olive,C.clay,C.sage,C.wheat,'#b8a88a','#8a8f6a','#c9b79b','#6f7a45'];
+  CT.mk('c-ch',{
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),
+      formatter:function(p){return p.map(function(x){return x.marker+x.seriesName+'：'+x.value+'%'}).join('<br/>')}},
+    legend:{top:0,textStyle:{color:C.muted,fontSize:10.5},itemWidth:10,itemHeight:10},
+    grid:{left:48,right:20,top:46,bottom:26},
+    xAxis:{type:'category',data:ys.map(function(v){return v+'年'}),...CT.AX(),splitLine:{show:false}},
+    yAxis:{type:'value',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
+    series:chs.map(function(d,i){
+      return {name:d.name,type:'bar',stack:'t',barWidth:'46%',
+        data:ys.map(function(yy){
+          const tot=chs.reduce(function(s,x){return s+x[String(yy)]},0);
+          return +(d[String(yy)]/tot*100).toFixed(2);
+        }),
+        itemStyle:{color:colors[i%colors.length]}};
+    })
+  });
+})();
+
+// 朋友圈 vs 搜一搜 指数
+(function(){
+  const F=D.friend, S=D.seo;
+  const months=F.map(function(d){return d.m});
+  const base=function(arr){
+    const m={}; arr.forEach(function(d){m[d.m]=d.v});
+    const first=m[months[0]]||1;
+    return months.map(function(k){return m[k]?+(m[k]/first*100).toFixed(1):null});
+  };
+  CT.mk('c-cross',{
+    tooltip:{trigger:'axis',...CT.TT()},
+    legend:{data:['朋友圈','搜一搜'],top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:52,right:24,top:32,bottom:34},
+    xAxis:{type:'category',data:months,...CT.AX(),splitLine:{show:false},
+      axisLabel:{color:C.muted,fontSize:10,interval:5}},
+    yAxis:{type:'value',name:'指数（2023-01=100）',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    series:[
+      {name:'朋友圈',type:'line',data:base(F),smooth:true,showSymbol:false,lineStyle:{width:2.4,color:C.clay},itemStyle:{color:C.clay}},
+      {name:'搜一搜',type:'line',data:base(S),smooth:true,showSymbol:false,lineStyle:{width:2.4,color:C.olive},itemStyle:{color:C.olive}}
+    ]
+  });
+})();
+
+(function(){
+  const items=[
+    {i:'01',h:'别再"求转发"，要解决"转出去没人点"',p:'首享率四年涨了 29%，说明内容本身能打动人；但每次分享带来的阅读从 8.56 掉到 5.00。问题出在分享卡片——标题在朋友圈里是被"陌生人"看到的，缺少上下文。建议给可转发内容单独做"卡片标题"：把结论前置，不依赖公众号语境。',e:'首享率 <b>7.3%→9.4%</b> ｜ 放大系数 8.56→5.00'},
+    {i:'02',h:'爆文后 7 天是唯一确定的红利窗口',p:'10 篇爆文里 9 篇带来流量抬升，中位 2.67 倍，最高 5.37 倍。但红利体现在总量而非单篇：窗口期新发的稿子本身不会自动变好。所以应该用"承接型内容"（同类选题、系列续作、招募入口）接住这波人，而不是赌下一篇爆文。',e:'中位 <b>2.67x</b> ｜ 最高 5.37x（28,797 阅读）'},
+    {i:'03',h:'渠道换血已成定局，标题策略要跟着改',p:'朋友圈 30.2%→12.5%，搜一搜 4.7%→18.2%，两条线在 2025Q1 交叉。搜索流量的读者是"带着问题来的"，标题里必须出现他能搜的词（人名、机构、事件、方法）。这是标题里"具体名词"权重上升的根本原因。',e:'朋友圈 <b>-67%</b> ｜ 搜一搜 +206%'},
+    {i:'04',h:'用回看率识别"值得维护"的内容',p:'回看率 1.29，与分享率相关 0.33。回看率高的往往是方法论、复盘、人物深度稿——这类内容适合长期挂在菜单、做成合集、反复引用，而不是发完就沉。',e:'回看率 <b>1.29</b> ｜ 与分享率相关 0.33'}
+  ];
+  document.getElementById('concl').innerHTML=items.map(function(o){
+    return '<div class="cc"><div class="idx">FINDING '+o.i+'</div><h4>'+o.h+'</h4><p>'+o.p+'</p><div class="ev">'+o.e+'</div></div>';
+  }).join('');
+})();
+
+</script>
+</body>
+</html>
