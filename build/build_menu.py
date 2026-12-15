@@ -91,8 +91,8 @@ document.getElementById('kpis').innerHTML=[
   CT.mk('c-col',{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),
       formatter:function(p){const d=K[p[0].dataIndex];return d.name+'（'+d.cnt+' 篇）<br/>篇均阅读 '+fmt(d.avgRead)+'<br/>篇均分享 '+d.avgShare+'<br/>篇均涨粉 '+d.avgFans}},
     legend:{data:['篇均阅读','篇均分享'],top:0,textStyle:{color:C.muted,fontSize:11}},
-    grid:{left:92,right:56,top:30,bottom:22},
-    xAxis:[{type:'value',...CT.AX()},{type:'value',...CT.AX(),splitLine:{show:false}}],
+    grid:{left:92,right:56,top:46,bottom:22},
+    xAxis:[{type:'value',...CT.AX()},{type:'value',...CT.AX(),splitLine:{show:false},axisLabel:{show:false}}],
     yAxis:{type:'category',data:K.map(function(d){return d.name}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11.5}},
     series:[
       {name:'篇均阅读',type:'bar',data:K.map(function(d){return d.avgRead}),barWidth:'44%',itemStyle:{color:C.olive,borderRadius:[0,3,3,0]}},
@@ -117,8 +117,8 @@ document.getElementById('kpis').innerHTML=[
   const K=D.contrib.slice(0,10);
   CT.mk('c-pareto',{tooltip:{trigger:'axis',...CT.TT()},
     legend:{data:['总阅读贡献','累计占比'],top:0,textStyle:{color:C.muted,fontSize:11}},
-    grid:{left:52,right:52,top:32,bottom:52},
-    xAxis:{type:'category',data:K.map(function(d){return d.name}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:10,interval:0,rotate:32}},
+    grid:{left:52,right:52,top:32,bottom:62},
+    xAxis:{type:'category',data:K.map(function(d){return d.name}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:9.5,interval:0,rotate:45}},
     yAxis:[{type:'value',name:'阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
            {type:'value',name:'累计%',max:100,nameTextStyle:{color:C.muted,fontSize:10},...CT.AX(),splitLine:{show:false}}],
     series:[

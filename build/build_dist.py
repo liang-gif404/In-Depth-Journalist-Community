@@ -23,10 +23,10 @@ body += '''
 <section>
   <div class="sec-h"><h2>一、传播两段：从"愿不愿转"到"转了有没有人看"</h2><span class="tag">核心</span><span class="desc">2023-2025，552 篇</span></div>
   <div class="grid g2">
-    <div class="card"><h3>首享率与放大系数的反向走势</h3><div class="hint">线=打开后首次分享率（左轴），线=每次分享带来的阅读次数（右轴）</div><div id="c-two" class="chart"></div>
-      <div class="note">首享率 7.3%→8.0%→9.4%，读者越来越愿意转；放大系数 8.56→6.01→<b>5.00</b>，转出去的扩散力却在降。两条线交叉说明：<b>瓶颈已经从"内容够不够好"转移到"分发环境"</b>。</div></div>
+    <div class="card"><h3>首享率与放大系数的反向走势</h3><div class="hint">首享率 = 读完的人里点「分享」的比例（左轴，柱）；放大系数 = 每次分享平均带来多少阅读（右轴，线）</div><div id="c-two" class="chart"></div>
+      <div class="note">2023 → 2025 年，<b>首享率 7.3% → 8.0% → 9.4%</b>，愿意转发的人在变多；但<b>放大系数 8.56 → 6.01 → 5.00</b>，每次转发带来的人越来越少。<br/>打个比方：100 个人读完，2023 年有 7 个人转发、每次带来 8.6 个阅读（≈60 人）；2025 年 9 个人转发、每次只带来 5 个（≈45 人）。<b>不是内容不被打动，是转出去以后没人点开。</b></div></div>
     <div class="card"><h3>回看率：读者会不会回来</h3><div class="hint">阅读次数 / 阅读人数，>1 表示有人重复阅读</div><div id="c-reread" class="chart"></div>
-      <div class="note">全期 1.29，即平均每位读者读 1.29 次。2023 年 1.32 → 2024 年 1.25 → 2025 年 1.27，基本稳定。<b>回看率与分享率相关 0.33</b>，说明"值得回看"的内容更容易被转发。</div></div>
+      <div class="note">虚线是 1.0 = 没人重复阅读的基准。全期 1.29，即平均每位读者读 1.29 次。2023 年 1.32 → 2024 年 1.25 → 2025 年 1.27，基本稳定。<b>回看率与分享率相关 0.33</b>，说明"值得回看"的内容更容易被转发。</div></div>
   </div>
   <div class="grid">
     <div class="card"><h3>各栏目的传播力象限</h3><div class="hint">X=首享率（愿不愿转），Y=放大系数（转后有没有人看），气泡=篇数</div><div id="c-quad" class="chart" style="height:380px"></div>
@@ -49,7 +49,7 @@ body += '''
   <div class="sec-h"><h2>三、渠道结构迁移</h2><span class="tag">环境</span><span class="desc">四年，1,444 天</span></div>
   <div class="grid g2">
     <div class="card"><h3>各渠道阅读占比（按年）</h3><div class="hint">堆叠百分比</div><div id="c-ch" class="chart"></div>
-      <div class="note">朋友圈 30.2%→23.6%→18.8%→<b>12.5%</b>；搜一搜 4.7%→7.8%→17.4%→<b>18.2%</b>；推荐 12.9%→19.8%。分发逻辑从"社交裂变"转向"搜索 + 算法"。</div></div>
+      <div class="note">按年份看阅读量份额（顺序 2023 → 2024 → 2025 → 2026）：朋友圈 <b>30.2% → 23.6% → 18.8% → 12.5%</b>（四年少了 17.7 个百分点）；搜一搜 <b>4.7% → 7.8% → 17.4% → 18.2%</b>（份额翻了近 4 倍）；推荐 <b>12.9% → 19.8%</b>。<br/>意思是：2023 年每 10 次阅读有 3 次来自朋友转发，2026 年只剩 1 次——补上的是「读者主动搜索」和「系统推荐」。</div></div>
     <div class="card"><h3>朋友圈衰减 vs 搜一搜崛起</h3><div class="hint">月度阅读指数化（2023-01 = 100）</div><div id="c-cross" class="chart"></div>
       <div class="note">两条线在 2025 年一季度交叉。朋友圈从 13.5 万/年跌到 4.4 万/年（<b>-67%</b>），搜一搜从 2.1 万涨到 6.5 万（<b>+206%</b>）。这不是选题问题，是分发环境变化。</div></div>
   </div>
@@ -66,8 +66,8 @@ const D=window.__DATA__, C=CT.C, fmt=CT.fmt, pct=CT.pct;
 
 const T=D.twoYear, last=T[T.length-1], first=T[0];
 document.getElementById('kpis').innerHTML=[
-  {k:'首享率（2025）',v:pct(last.firstShare),n:'2023 年 '+pct(first.firstShare)+'，+29%',hi:true},
-  {k:'放大系数（2025）',v:last.amplify.toFixed(2),n:'2023 年 '+first.amplify.toFixed(2)+'，-42%',warn:true},
+  {k:'首享率（2025）',v:pct(last.firstShare),n:'读完点分享的比例；2023 年 '+pct(first.firstShare)+'，+29%',hi:true},
+  {k:'放大系数（2025）',v:last.amplify.toFixed(2),n:'每次分享带来的阅读；2023 年 '+first.amplify.toFixed(2)+'，-42%',warn:true},
   {k:'回看率',v:last.reread.toFixed(2),n:'阅读次数 / 阅读人数'},
   {k:'爆文中位倍数',v:'2.67x',n:'发布后 7 天 vs 前 7 天'}
 ].map(function(o){
@@ -97,12 +97,12 @@ CT.mk('c-reread',{
   tooltip:{trigger:'axis',...CT.TT()},
   grid:{left:52,right:24,top:20,bottom:26},
   xAxis:{type:'category',data:T.map(function(d){return d.year+'年'}),...CT.AX(),splitLine:{show:false}},
-  yAxis:{type:'value',min:1,max:1.45,name:'阅读次数/人数',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+  yAxis:{type:'value',min:1,max:1.45,...CT.AX()},
   series:[{type:'bar',data:T.map(function(d){return d.reread}),barWidth:'40%',
     itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},
     label:{show:true,position:'top',fontSize:12,color:C.brown,formatter:'{c}'},
     markLine:{silent:true,symbol:'none',data:[{yAxis:1}],lineStyle:{color:C.muted,type:'dashed'},
-      label:{formatter:'基准 1.0（无重复阅读）',fontSize:10,color:C.muted}}}]
+      label:{show:false}}}]
 });
 
 // 栏目象限
@@ -110,13 +110,13 @@ CT.mk('c-reread',{
   const K=D.twoCol;
   CT.mk('c-quad',{
     tooltip:CT.TT(),grid:{left:60,right:40,top:30,bottom:44},
-    xAxis:{type:'value',name:'首享率',axisLabel:{formatter:function(v){return (v*100).toFixed(0)+'%'},color:C.muted,fontSize:10},
-      nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
-    yAxis:{type:'value',name:'放大系数',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    xAxis:{type:'value',axisLabel:{formatter:function(v){return (v*100).toFixed(0)+'%'},color:C.muted,fontSize:10},...CT.AX()},
+    yAxis:{type:'value',...CT.AX()},
     series:[{type:'scatter',data:K.map(function(d){return [d.firstShare,d.amplify,d.n,d.name]}),
       symbolSize:function(v){return Math.max(12,Math.sqrt(v[2])*7)},
       itemStyle:{color:C.olive,opacity:.55},
       label:{show:true,formatter:function(p){return p.value[3]},position:'top',fontSize:10.5,color:C.brown},
+      labelLayout:{hideOverlap:true},
       markLine:{silent:true,symbol:'none',data:[{type:'average',valueIndex:0},{type:'average',valueIndex:1}],
         lineStyle:{color:C.muted,type:'dashed',width:1}}}]
   });

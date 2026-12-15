@@ -117,3 +117,7 @@ section[id]{scroll-margin-top:110px}
 /* 防止宽表格（如年度全景表）撑破网格列 */
 .grid > *, .card{min-width:0}
 .tbl-wrap{width:100%; max-width:100%; overflow-x:auto}
+
+/* 词云 */
+.cloud{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;height:300px;overflow:hidden;padding:6px 4px}
+.cloud span{line-height:1.25;cursor:default}

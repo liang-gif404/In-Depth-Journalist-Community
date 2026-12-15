@@ -46,7 +46,7 @@
       grid:{left:cfg.left||90, right:cfg.right||60, top:cfg.top||16, bottom:22},
       xAxis:{type:'value', ...AX()},
       yAxis:{type:'category', data:cfg.y, ...AX(), splitLine:{show:false},
-        axisLabel:{color:C.brown, fontSize:11.5}},
+        axisLabel:Object.assign({color:C.brown, fontSize:11.5, interval:0}, cfg.axisLabel||{})},
       series: cfg.series
     });
   }

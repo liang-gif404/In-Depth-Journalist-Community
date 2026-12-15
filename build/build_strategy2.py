@@ -94,9 +94,9 @@ FREQBAND_JS='''
   CT.combo('c-freqband',{x:K.map(function(d){return d.k}),yName:'篇均阅读',y2Name:'中位阅读',y2Fmt:'{value}',
     series:[
       {name:'篇均阅读',type:'bar',data:K.map(function(d){return d.avg}),barWidth:'44%',
-       itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10.5,color:C.muted,formatter:function(p){return fmt(p.value)}}},
+       itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'insideTop',fontSize:9.5,color:'#fbfaf5',formatter:function(p){return fmt(p.value)}}},
       {name:'中位阅读',type:'line',yAxisIndex:1,data:K.map(function(d){return d.med}),smooth:true,
-       lineStyle:{width:2.4,color:C.clay},itemStyle:{color:C.clay},symbolSize:6,label:{show:true,fontSize:10,color:C.clay,formatter:'{c}'}}
+       lineStyle:{width:2.4,color:C.clay},itemStyle:{color:C.clay},symbolSize:6,label:{show:true,position:'right',distance:8,fontSize:10,color:C.clay,backgroundColor:'#fbfaf5',padding:[1,3],borderRadius:3,formatter:'{c}'}}
     ]});
 })();
 '''
@@ -105,7 +105,7 @@ CONCL='''
   const items=[
     {i:'01',h:'节奏：3-4 篇/周，重点稿排周日或周一',p:'周日篇均 1,939、周一 1,674 最强，周四 1,044 最弱，差近一倍。周频次上 1 篇/周篇均最高（2,492）但不可持续，7 篇以上掉到 1,103；<b>3-4 篇/周是产量与效率的平衡点</b>。月发文量与单篇相关仅 −0.12，不必为"保效果"刻意减量。',e:'周日 <b>1,939</b> ｜ 周四 1,044 ｜ 3-4 篇/周 1,457'},
     {i:'02',h:'停更确实伤流量，2026 年是最危险的信号',p:'停更后恢复的第一篇篇均 1,190，比常规周低 13%、比高频周低 15%。更值得警惕的是节奏本身：低频周（≤1 篇）占比 2023-2025 稳定在 4-6%，<b>2026 年升到 18%</b>（49 周里 9 周），且 10-11 月连续断更。',e:'停更后首篇 <b>1,190</b> ｜ 2026 低频周 18%'},
-    {i:'03',h:'重发可以继续，但只当补位、且要换内容而不是换标题',p:'27 篇重发，篇均 862 vs 新写 1,419（61%），打开率却有 92%——读者不排斥，是点开后发现看过了。前后 7 天中位 0.95、后续内容打开率 1.90% vs 基准 1.78%，<b>没有挤出效应</b>。但发现 26 篇"换题重发"（标题不同、内容相似度 >0.9），这类要警惕。',e:'篇均 <b>862 vs 1,419</b> ｜ 挤出中位 ×0.95 ｜ 换题重发 26 篇'},
+    {i:'03',h:'重发可以继续，但只当补位、且要换内容而不是换标题',p:'27 篇重发，篇均 862 vs 新写 1,419（61%），打开率却有 92%——读者不排斥，是点开后发现看过了。前后 7 天中位 0.95、后续内容打开率 1.90% vs 基准 1.78%，<b>没有挤出效应</b>。',e:'篇均 <b>862 vs 1,419</b> ｜ 挤出中位 ×0.95'},
     {i:'04',h:'栏目按效率配资源，别按菜单位置配',p:'「定期招募」菜单 428 次占全部点击近四成，但招募类文章篇均仅 1,326；对话学者篇均 3,853（最高）、社会观察 2,409、稿件复盘 2,237，都在高效区间。入口热度与内容效率是两张不同的榜，考核要分开。',e:'招募菜单 <b>428</b> 次 / 内容 1,326 ｜ 对话学者 3,853'}
   ];
   document.getElementById('concl').innerHTML=items.map(function(o){

@@ -44,8 +44,8 @@ body += '''
   <div class="grid g2">
     <div class="card"><h3>用词差异</h3><div class="hint">上方为高流量组偏爱的词，下方为低流量组偏爱的词（出现篇数差）</div><div id="c-word" class="chart tall"></div>
       <div class="note">高流量标题密集出现"记者、笔记、新闻、学者、手记、复盘、调查"——都是<b>可被搜索的具体名词</b>；低流量集中在"解困、泛读、天天、招募、倒计时"，多为栏目名或活动词。</div></div>
-    <div class="card"><h3>「对话」系列有没有疲劳</h3><div class="hint">97 篇对话类文章按发布顺序四等分</div><div id="c-dialog" class="chart tall"></div>
-      <div class="note">885 → 1,796 → 1,639 → 1,689：第一段偏低是起步期，之后<b>稳定在 1,700 左右，没有疲劳</b>。这个句式还没被用尽，需要换的是"对话谁"和"怎么提问"，不是句式本身。</div></div>
+    <div class="card"><h3>「对话」系列有没有疲劳</h3><div class="hint">怎么算：把 97 篇标题含「对话」的文章按发布时间排序，平均分成 4 段（每段约 24 篇），比较每段的篇均阅读</div><div id="c-dialog" class="chart tall"></div>
+      <div class="note">四段的篇均阅读：885 → 1,796 → 1,639 → 1,689。第 1 段（最早 24 篇）偏低是起步期；后三段<b>稳定在 1,700 左右，没有越做越低</b>，说明「对话」这个形式还没被用尽。<br/>若后续段明显低于前段，才叫疲劳。</div></div>
   </div>
 </section>
 

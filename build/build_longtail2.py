@@ -27,7 +27,7 @@ body+='''
   <div class="grid g2">
     <div class="card"><h3>搜索流量来自哪些年份的文章</h3><div class="hint">近一年进入搜索来源榜单的 30 篇，按发表年份汇总</div><div id="c-seoyear" class="chart"></div>
       <div class="note">2025 年文章贡献 3,687、2026 年 3,053，<b>2022 年与 2018 年的老文仍贡献 929</b>。搜索型内容有长尾复利，值得系统化维护，而不是发完即弃。</div></div>
-    <div class="card"><h3>搜索带来阅读最多的文章</h3><div class="hint">近一年搜一搜渠道贡献 TOP 15</div><div id="c-seotop" class="chart"></div>
+    <div class="card"><h3>搜索带来阅读最多的文章</h3><div class="hint">近一年搜一搜渠道贡献 TOP 15</div><div id="c-seotop" class="chart" style="height:470px"></div>
       <div class="note">上榜的不是爆文，而是带明确检索意图的稿子：「事件复盘」（ofo、恒大、康美药业）、「媒笔记」（三联夏杰艺、卫诗婕）、人物名（李思磐、曾鸣）。标题里有可被搜索的专有名词，是共同特征。</div></div>
   </div>
 </section>
@@ -58,7 +58,7 @@ document.getElementById('kpis').innerHTML=[
   const M=D.seoMonthly;
   CT.mk('c-seom',{tooltip:{trigger:'axis',...CT.TT()},grid:{left:52,right:20,top:22,bottom:34},
     xAxis:{type:'category',data:M.map(function(d){return d.m}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:10,interval:5}},
-    yAxis:{type:'value',name:'阅读人数',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    yAxis:{type:'value',...CT.AX()},
     series:[{type:'bar',data:M.map(function(d){return d.v}),barWidth:'62%',itemStyle:{color:C.olive,borderRadius:[2,2,0,0]}}]});
 })();
 
@@ -84,7 +84,7 @@ document.getElementById('kpis').innerHTML=[
   const Y=D.seoYear;
   CT.mk('c-seoyear',{tooltip:{trigger:'axis',...CT.TT()},grid:{left:52,right:56,top:22,bottom:28},
     xAxis:{type:'category',data:Y.map(function(d){return d.year+'年'}),...CT.AX(),splitLine:{show:false}},
-    yAxis:{type:'value',name:'搜索阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    yAxis:{type:'value',...CT.AX()},
     series:[{type:'bar',data:Y.map(function(d){return d.read}),barWidth:'46%',
       itemStyle:{color:function(p){return Y[p.dataIndex].year<'2024'?C.wheat:C.olive},borderRadius:[3,3,0,0]},
       label:{show:true,position:'top',fontSize:11,color:C.brown,formatter:function(p){return fmt(p.value)+'（'+Y[p.dataIndex].n+'篇）'}}}]});
@@ -92,7 +92,7 @@ document.getElementById('kpis').innerHTML=[
 
 (function(){
   const K=D.seoTop.slice().reverse();
-  CT.hbar('c-seotop',{y:K.map(function(d){return d.title.length>18?d.title.slice(0,18)+'…':d.title}),left:150,right:56,
+  CT.hbar('c-seotop',{y:K.map(function(d){return d.title}),left:212,right:60,axisLabel:{width:196,overflow:'break',lineHeight:13,fontSize:10.5},
     tip:function(p){const d=K[p.dataIndex];return d.title+'<br/>发表 '+d.date+'<br/>搜索阅读 '+fmt(d.read);},
     series:[{type:'bar',data:K.map(function(d){return d.read}),barWidth:'62%',
       itemStyle:{color:function(p){const y=K[p.dataIndex].date.slice(0,4);return y<'2024'?C.wheat:C.olive},borderRadius:[0,3,3,0]},

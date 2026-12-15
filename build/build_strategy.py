@@ -19,7 +19,7 @@ body+='''
 <section>
   <div class="sec-h"><h2>一、重发策略：单篇效率低，但没有副作用</h2><span class="tag">策略</span><span class="desc">27 篇重发 vs 696 篇新写</span></div>
   <div class="grid g2">
-    <div class="card"><h3>重发 vs 新写：四项指标</h3><div class="hint">相对新写的倍数（1.0 = 持平）</div><div id="c-repost" class="chart"></div>
+    <div class="card"><h3>重发 vs 新写：四项指标</h3><div class="hint">相对新写的倍数。柱子 = 重发 ÷ 新写；虚线 = 新写水平（100%）</div><div id="c-repost" class="chart"></div>
       <div class="note">篇均阅读只有新写的 61%、涨粉 60%、完读率 74%；<b>但打开率有 92%</b>——点开的人并不少，是点开后发现看过了。</div></div>
     <div class="card"><h3>同年度对比：重发从未赢过新写</h3><div class="hint">柱=篇均阅读，按年分组</div><div id="c-repyear" class="chart"></div>
       <div class="note">2023 年差距最小（999 vs 1,248）；<b>2026 年重发只有 158，是新写的 10%</b>——因为那年重发的是三年前的营销文。</div></div>
@@ -69,11 +69,11 @@ document.getElementById('kpis').innerHTML=[
   CT.mk('c-repost',{tooltip:{...CT.TT(),formatter:function(p){const d=K[p.dataIndex];return d.k+'：重发 '+(d.v*100).toFixed(0)+'% 的新写水平'}},
     grid:{left:56,right:40,top:22,bottom:30},
     xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false}},
-    yAxis:{type:'value',max:1.15,...CT.AX(),axisLabel:{formatter:function(v){return (v*100)+'%'},color:C.muted,fontSize:10}},
+    yAxis:{type:'value',max:1.15,...CT.AX(),axisLabel:{formatter:function(v){return (v*100).toFixed(0)+'%'},color:C.muted,fontSize:10}},
     series:[{type:'bar',data:K.map(function(d){return +d.v.toFixed(2)}),barWidth:'44%',
       itemStyle:{color:C.clay,borderRadius:[3,3,0,0]},
       label:{show:true,position:'top',fontSize:12,color:C.brown,formatter:function(p){return Math.round(p.value*100)+'%'}},
-      markLine:{silent:true,symbol:'none',data:[{yAxis:1}],lineStyle:{color:C.olive,type:'dashed'},label:{formatter:'新写水平',fontSize:10,color:C.olive}}}]
+      markLine:{silent:true,symbol:'none',data:[{yAxis:1}],lineStyle:{color:C.olive,type:'dashed'},label:{show:false}}}]
   });
 })();
 
@@ -95,8 +95,8 @@ document.getElementById('kpis').innerHTML=[
   const W=D.window;
   CT.mk('c-window',{tooltip:{...CT.TT(),formatter:function(p){return p.value[2]+'<br/>前 7 天 '+fmt(p.value[0])+'<br/>后 7 天 '+fmt(p.value[1])+'<br/>倍数 ×'+p.value[3]}},
     grid:{left:56,right:24,top:22,bottom:34},
-    xAxis:{type:'value',name:'前 7 天日均',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
-    yAxis:{type:'value',name:'后 7 天日均',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    xAxis:{type:'value',...CT.AX()},
+    yAxis:{type:'value',...CT.AX()},
     series:[{type:'scatter',symbolSize:8,itemStyle:{color:C.olive,opacity:.7},
       data:W.map(function(d){return [d.pre,d.post,d.d,d.r]}),
       markLine:{silent:true,symbol:'none',data:[[{coord:[0,0]},{coord:[3500,3500]}]],
@@ -174,7 +174,7 @@ document.getElementById('kpis').innerHTML=[
   const M=D.recruitMonth;
   CT.mk('c-recmonth',{tooltip:{trigger:'axis',...CT.TT()},grid:{left:56,right:24,top:24,bottom:34},
     xAxis:{type:'category',data:['有招募内容（'+M.inN+' 个月）','无招募内容（'+M.outN+' 个月）'],...CT.AX(),splitLine:{show:false}},
-    yAxis:{type:'value',name:'日均阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    yAxis:{type:'value',...CT.AX()},
     series:[{type:'bar',data:[M.inAvg,M.outAvg],barWidth:'38%',
       itemStyle:{color:function(p){return p.dataIndex===0?C.olive:C.sage},borderRadius:[3,3,0,0]},
       label:{show:true,position:'top',fontSize:13,color:C.brown,formatter:function(p){return fmt(p.value)}}}]});
