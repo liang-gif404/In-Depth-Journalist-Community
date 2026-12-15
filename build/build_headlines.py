@@ -85,13 +85,13 @@ CT.combo('c-len',{x:L.map(function(d){return d.label}),yName:'篇均阅读',y2Na
   ]});
 
 const S=D.structures.slice().sort(function(a,b){return a.avgRead-b.avgRead});
-CT.combo('c-struct',{x:S.map(function(d){return d.name}),left:104,yName:'篇均阅读',y2Name:'篇均涨粉',
+CT.combo('c-struct',{x:S.map(function(d){return d.name}),left:104,yName:'',y2Name:'篇均涨粉',
   series:[
     {name:'篇均阅读',type:'bar',data:S.map(function(d){return d.avgRead}),barWidth:'46%',
      itemStyle:{color:C.olive,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.muted}},
     {name:'篇均涨粉',type:'line',yAxisIndex:1,data:S.map(function(d){return d.avgFans}),smooth:true,
      lineStyle:{width:2.5,color:C.wheat},itemStyle:{color:C.clay},symbolSize:6}
-  ]}).setOption({xAxis:{axisLabel:{color:C.brown,fontSize:10.5,interval:0,rotate:0}}});
+  ]}).setOption({xAxis:{axisLabel:{color:C.brown,fontSize:10.5,interval:0,rotate:0,hideOverlap:true}}});
 
 const F=D.features.slice().sort(function(a,b){return a.mult-b.mult});
 CT.hbar('c-feat',{y:F.map(function(d){return d.name}),left:64,
@@ -117,14 +117,20 @@ CT.combo('c-sus',{x:SU.map(function(d){return d.type}),left:54,yName:'篇均阅�
   const all=[].concat(hi.map(function(d){return {w:d.word,v:d.diff,t:'高'}}),
                       lo.map(function(d){return {w:d.word,v:-d.diff,t:'低'}})).sort(function(a,b){return b.v-a.v});
   CT.mk('c-word',{
-    tooltip:CT.TT(),grid:{left:78,right:40,top:18,bottom:24},
-    xAxis:{type:'value',...CT.AX(),axisLabel:{formatter:function(v){return Math.abs(v)},color:C.muted,fontSize:10}},
+    tooltip:CT.TT(),grid:{left:78,right:58,top:18,bottom:24},
+    xAxis:{type:'value',min:-24,max:30,...CT.AX(),axisLabel:{formatter:function(v){return Math.abs(v)},color:C.muted,fontSize:10}},
     yAxis:{type:'category',data:all.map(function(d){return d.w}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11}},
-    series:[{type:'bar',data:all.map(function(d){return d.v}),barWidth:'62%',
-      itemStyle:{color:function(p){return all[p.dataIndex].v>0?C.olive:C.clay},
-        borderRadius:function(p){return all[p.dataIndex].v>0?[0,3,3,0]:[3,0,0,3]}},
-      label:{show:true,position:function(p){return all[p.dataIndex].v>0?'right':'left'},fontSize:10,color:C.muted,
-        formatter:function(p){return Math.abs(p.value)}}}]
+    series:[
+      {name:'高流量更常用',type:'bar',stack:'w',barWidth:'62%',
+       data:all.map(function(d){return d.v>0?d.v:null}),
+       itemStyle:{color:C.olive,borderRadius:[0,3,3,0]},
+       label:{show:true,position:'right',distance:6,fontSize:10.5,color:C.brown,
+         formatter:function(p){return Math.abs(p.value)}}},
+      {name:'低流量更常用',type:'bar',stack:'w',barWidth:'62%',
+       data:all.map(function(d){return d.v<0?d.v:null}),
+       itemStyle:{color:C.clay,borderRadius:[3,0,0,3]},
+       label:{show:true,position:'left',distance:6,fontSize:10.5,color:C.brown,
+         formatter:function(p){return Math.abs(p.value)}}}]
   });
 })();
 

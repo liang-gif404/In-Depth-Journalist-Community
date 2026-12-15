@@ -117,9 +117,9 @@ document.getElementById('kpis').innerHTML=[
   const K=D.contrib.slice(0,10);
   CT.mk('c-pareto',{tooltip:{trigger:'axis',...CT.TT()},
     legend:{data:['总阅读贡献','累计占比'],top:0,textStyle:{color:C.muted,fontSize:11}},
-    grid:{left:52,right:52,top:32,bottom:62},
-    xAxis:{type:'category',data:K.map(function(d){return d.name}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:9.5,interval:0,rotate:45}},
-    yAxis:[{type:'value',name:'阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    grid:{left:42,right:48,top:30,bottom:72},
+    xAxis:{type:'category',data:K.map(function(d){return d.name}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:9.5,interval:0,rotate:90,lineHeight:11}},
+    yAxis:[{type:'value',...CT.AX(),axisLabel:{color:C.muted,fontSize:10,hideOverlap:true,formatter:function(v){return v===0?'0':(v/10000)+'万'}}},
            {type:'value',name:'累计%',max:100,nameTextStyle:{color:C.muted,fontSize:10},...CT.AX(),splitLine:{show:false}}],
     series:[
       {name:'总阅读贡献',type:'bar',data:K.map(function(d){return d.total}),barWidth:'52%',itemStyle:{color:C.sage,borderRadius:[3,3,0,0]}},

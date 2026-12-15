@@ -55,7 +55,7 @@
   <div class="grid g2">
     <div class="card"><h3>搜索流量来自哪些年份的文章</h3><div class="hint">近一年进入搜索来源榜单的 30 篇，按发表年份汇总</div><div id="c-seoyear" class="chart"></div>
       <div class="note">2025 年文章贡献 3,687、2026 年 3,053，<b>2022 年与 2018 年的老文仍贡献 929</b>。搜索型内容有长尾复利，值得系统化维护，而不是发完即弃。</div></div>
-    <div class="card"><h3>搜索带来阅读最多的文章</h3><div class="hint">近一年搜一搜渠道贡献 TOP 15</div><div id="c-seotop" class="chart" style="height:470px"></div>
+    <div class="card"><h3>搜索带来阅读最多的文章</h3><div class="hint">近一年搜一搜渠道贡献 TOP 15（按搜索带来的阅读量排序）</div><div id="seo-rank" class="rank"></div>
       <div class="note">上榜的不是爆文，而是带明确检索意图的稿子：「事件复盘」（ofo、恒大、康美药业）、「媒笔记」（三联夏杰艺、卫诗婕）、人物名（李思磐、曾鸣）。标题里有可被搜索的专有名词，是共同特征。</div></div>
   </div>
 <div class="card">
@@ -98,11 +98,11 @@ document.getElementById('kpis').innerHTML=[
 // 两段反向
 CT.mk('c-two',{
   tooltip:{trigger:'axis',...CT.TT()},
-  legend:{data:['首次分享率','每次分享带来阅读'],top:0,textStyle:{color:C.muted,fontSize:11}},
+  legend:{data:['首次分享率','每次分享带来阅读'],top:0,type:'scroll',itemGap:8,textStyle:{color:C.muted,fontSize:10}},
   grid:{left:52,right:56,top:34,bottom:26},
   xAxis:{type:'category',data:T.map(function(d){return d.year+'年'}),...CT.AX(),splitLine:{show:false}},
-  yAxis:[{type:'value',name:'首享率',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
-         {type:'value',name:'放大系数',min:0,...CT.AX(),splitLine:{show:false}}],
+  yAxis:[{type:'value',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
+         {type:'value',min:0,...CT.AX(),splitLine:{show:false}}],
   series:[
     {name:'首次分享率',type:'line',data:T.map(function(d){return +(d.firstShare*100).toFixed(1)}),smooth:true,
      lineStyle:{width:2.6,color:C.olive},itemStyle:{color:C.olive},symbolSize:8,
@@ -211,7 +211,7 @@ CT.table('#t-hit',[
     legend:{data:['朋友圈','搜一搜'],top:0,textStyle:{color:C.muted,fontSize:11}},
     grid:{left:52,right:24,top:32,bottom:34},
     xAxis:{type:'category',data:months,...CT.AX(),splitLine:{show:false},
-      axisLabel:{color:C.muted,fontSize:10,interval:5}},
+      axisLabel:{color:C.muted,fontSize:10,interval:8,hideOverlap:true}},
     yAxis:{type:'value',name:'指数（2023-01=100）',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
     series:[
       {name:'朋友圈',type:'line',data:base(F),smooth:true,showSymbol:false,lineStyle:{width:2.4,color:C.clay},itemStyle:{color:C.clay}},
@@ -234,7 +234,7 @@ document.getElementById('kpis').innerHTML=[
 (function(){
   const M=D.seoMonthly;
   CT.mk('c-seom',{tooltip:{trigger:'axis',...CT.TT()},grid:{left:52,right:20,top:22,bottom:34},
-    xAxis:{type:'category',data:M.map(function(d){return d.m}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:10,interval:5}},
+    xAxis:{type:'category',data:M.map(function(d){return d.m}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:10,interval:8,hideOverlap:true}},
     yAxis:{type:'value',...CT.AX()},
     series:[{type:'bar',data:M.map(function(d){return d.v}),barWidth:'62%',itemStyle:{color:C.olive,borderRadius:[2,2,0,0]}}]});
 })();
@@ -252,12 +252,13 @@ document.getElementById('kpis').innerHTML=[
 })();
 
 (function(){
-  const K=D.seoTop.slice().reverse();
-  CT.hbar('c-seotop',{y:K.map(function(d){return d.title}),left:212,right:60,axisLabel:{width:196,overflow:'break',lineHeight:13,fontSize:10.5},
-    tip:function(p){const d=K[p.dataIndex];return d.title+'<br/>发表 '+d.date+'<br/>搜索阅读 '+fmt(d.read);},
-    series:[{type:'bar',data:K.map(function(d){return d.read}),barWidth:'62%',
-      itemStyle:{color:function(p){const y=K[p.dataIndex].date.slice(0,4);return y<'2024'?C.wheat:C.olive},borderRadius:[0,3,3,0]},
-      label:{show:true,position:'right',fontSize:10.5,color:C.muted,formatter:function(p){return fmt(p.value)}}}]});
+  const K=D.seoTop.slice(0,15);
+  const max=K[0].read;
+  document.getElementById('seo-rank').innerHTML=K.map(function(d,i){
+    const w=Math.max(4,Math.round(d.read/max*100));
+    return '<div class="rk"><i>'+(i+1)+'</i><div class="t">'+d.title+'</div><div class="v">'+fmt(d.read)+'</div>'+
+      '<div class="b"><span style="width:'+w+'%"></span></div></div>';
+  }).join('');
 })();
 
 CT.table('#t-seo',[

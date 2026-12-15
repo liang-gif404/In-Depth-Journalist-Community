@@ -5,7 +5,7 @@
   const charts = [];
   const AX = () => ({
     axisLine:{lineStyle:{color:C.line}},
-    axisLabel:{color:C.muted,fontSize:11},
+    axisLabel:{color:C.muted,fontSize:11,hideOverlap:true},
     splitLine:{lineStyle:{color:'#e6e2d3'}}
   });
   const TT = () => ({backgroundColor:'#fbfaf5',borderColor:C.line,
@@ -28,7 +28,7 @@
   function combo(id, cfg){
     return mk(id, {
       tooltip:{trigger:'axis', ...TT()},
-      legend:{data:cfg.series.map(s=>s.name), top:0, textStyle:{color:C.muted,fontSize:11}},
+      legend:{data:cfg.series.map(s=>s.name), top:0, type:'scroll', itemGap:8, textStyle:{color:C.muted,fontSize:10.5}},
       grid:{left:cfg.left||50, right:cfg.right||54, top:32, bottom:28},
       xAxis:{type:'category', data:cfg.x, ...AX(), splitLine:{show:false}},
       yAxis:[{type:'value', name:cfg.yName||'', nameTextStyle:{color:C.muted,fontSize:10}, ...AX()},

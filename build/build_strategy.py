@@ -108,7 +108,7 @@ document.getElementById('kpis').innerHTML=[
   CT.mk('c-spill',{tooltip:{trigger:'axis',...CT.TT(),formatter:function(p){const d=S[p[0].dataIndex];return d.d+' 重发后<br/>新内容打开率 '+pct(d.open,2)+'<br/>当年基准 '+pct(d.base,2)}},
     grid:{left:56,right:24,top:22,bottom:48},
     xAxis:{type:'category',data:S.map(function(d){return d.d.slice(2)}),...CT.AX(),splitLine:{show:false},
-      axisLabel:{color:C.muted,fontSize:9,interval:2,rotate:40}},
+      axisLabel:{color:C.muted,fontSize:9,interval:4,rotate:40,hideOverlap:true}},
     yAxis:{type:'value',axisLabel:{formatter:function(v){return (v*100).toFixed(1)+'%'},color:C.muted,fontSize:10},...CT.AX()},
     series:[
       {name:'后续打开率',type:'bar',data:S.map(function(d){return d.open}),barWidth:'54%',itemStyle:{color:C.olive,borderRadius:[2,2,0,0]}},
@@ -120,7 +120,7 @@ document.getElementById('kpis').innerHTML=[
   const K=D.freq.dist||[];
   CT.mk('c-freq',{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return d.k+'：'+d.n+' 周（'+(d.n/D.freq.weeks*100).toFixed(1)+'%）'}},
     grid:{left:52,right:24,top:24,bottom:32},
-    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11,interval:0}},
+    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:10.5,interval:0,hideOverlap:true}},
     yAxis:{type:'value',...CT.AX()},
     series:[{type:'bar',data:K.map(function(d){return d.n}),barWidth:'46%',
       itemStyle:{color:function(p){return p.dataIndex<2?C.clay:C.olive},borderRadius:[3,3,0,0]},
@@ -132,7 +132,7 @@ document.getElementById('kpis').innerHTML=[
   CT.mk('c-rhythm',{tooltip:{trigger:'axis',...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return d.k+'（'+d.n+' 篇）<br/>篇均 '+fmt(d.avg)+'<br/>中位 '+fmt(d.med)}},
     legend:{data:['篇均阅读','中位阅读'],top:0,textStyle:{color:C.muted,fontSize:11}},
     grid:{left:52,right:24,top:32,bottom:34},
-    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:10.5,interval:0}},
+    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:10,interval:0,hideOverlap:true}},
     yAxis:{type:'value',...CT.AX()},
     series:[
       {name:'篇均阅读',type:'bar',data:K.map(function(d){return d.avg}),barWidth:'46%',

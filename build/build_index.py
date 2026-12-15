@@ -38,7 +38,7 @@ body += '''
   <div class="mods">
     <a class="mod" href="01-content.html">
       <div class="num">MODULE 01</div><h3>内容分析</h3>
-      <p>选题结构、标题写法、正文篇幅与信息密度——从"写什么"到"怎么写"。</p>
+      <p>选题结构、标题写法、正文篇幅与数字密度——从"写什么"到"怎么写"。</p>
       <div class="k">每千字数字与完读率相关 +0.48，字数 −0.51</div><span class="arrow">→</span>
     </a>
     <a class="mod" href="02-distribution.html">

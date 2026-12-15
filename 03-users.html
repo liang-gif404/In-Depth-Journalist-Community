@@ -138,10 +138,10 @@ pie('c-device',U.profile.device,[C.olive,C.clay,C.wheat]);
            {type:'value',name:'比例',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX(),splitLine:{show:false}}],
     series:[
       {name:'常读用户数',type:'bar',data:K.map(function(d){return d.n}),barWidth:'46%',
-       itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'insideTop',fontSize:9.5,color:'#fbfaf5',formatter:function(p){return fmt(p.value)}}},
+       itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'insideTop',fontSize:9,color:'#fbfaf5',formatter:function(p){return fmt(p.value)}},labelLayout:{hideOverlap:true}},
       {name:'常读比例',type:'line',yAxisIndex:1,data:K.map(function(d){return d.r}),smooth:true,
        lineStyle:{width:2.6,color:C.clay},itemStyle:{color:C.clay},symbolSize:6,
-       label:{show:true,position:'top',distance:7,fontSize:10,color:C.clay,formatter:'{c}%'}}
+       label:{show:true,position:'top',distance:7,fontSize:10,color:C.clay,formatter:'{c}%'},labelLayout:{hideOverlap:true}}
     ]});
 })();
 
@@ -157,7 +157,7 @@ pie('c-device',U.profile.device,[C.olive,C.clay,C.wheat]);
       {name:'取消关注',type:'bar',data:K.map(function(d){return d.lost}),barWidth:'32%',itemStyle:{color:C.clay,borderRadius:[3,3,0,0]}},
       {name:'净增',type:'line',yAxisIndex:1,data:K.map(function(d){return d.net}),smooth:true,
        lineStyle:{width:2.4,color:C.brown},itemStyle:{color:C.brown},symbolSize:6,
-       label:{show:true,fontSize:10,color:C.brown,formatter:'{c}'}}
+       label:{show:true,position:'top',distance:6,fontSize:10,color:C.brown,backgroundColor:'#fbfaf5',padding:[1,3],borderRadius:3,formatter:'{c}'}}
     ]});
 })();
 

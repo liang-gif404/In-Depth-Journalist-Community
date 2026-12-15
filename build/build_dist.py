@@ -77,11 +77,11 @@ document.getElementById('kpis').innerHTML=[
 // 两段反向
 CT.mk('c-two',{
   tooltip:{trigger:'axis',...CT.TT()},
-  legend:{data:['首次分享率','每次分享带来阅读'],top:0,textStyle:{color:C.muted,fontSize:11}},
+  legend:{data:['首次分享率','每次分享带来阅读'],top:0,type:'scroll',itemGap:8,textStyle:{color:C.muted,fontSize:10}},
   grid:{left:52,right:56,top:34,bottom:26},
   xAxis:{type:'category',data:T.map(function(d){return d.year+'年'}),...CT.AX(),splitLine:{show:false}},
-  yAxis:[{type:'value',name:'首享率',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
-         {type:'value',name:'放大系数',min:0,...CT.AX(),splitLine:{show:false}}],
+  yAxis:[{type:'value',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
+         {type:'value',min:0,...CT.AX(),splitLine:{show:false}}],
   series:[
     {name:'首次分享率',type:'line',data:T.map(function(d){return +(d.firstShare*100).toFixed(1)}),smooth:true,
      lineStyle:{width:2.6,color:C.olive},itemStyle:{color:C.olive},symbolSize:8,
@@ -190,7 +190,7 @@ CT.table('#t-hit',[
     legend:{data:['朋友圈','搜一搜'],top:0,textStyle:{color:C.muted,fontSize:11}},
     grid:{left:52,right:24,top:32,bottom:34},
     xAxis:{type:'category',data:months,...CT.AX(),splitLine:{show:false},
-      axisLabel:{color:C.muted,fontSize:10,interval:5}},
+      axisLabel:{color:C.muted,fontSize:10,interval:8,hideOverlap:true}},
     yAxis:{type:'value',name:'指数（2023-01=100）',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
     series:[
       {name:'朋友圈',type:'line',data:base(F),smooth:true,showSymbol:false,lineStyle:{width:2.4,color:C.clay},itemStyle:{color:C.clay}},

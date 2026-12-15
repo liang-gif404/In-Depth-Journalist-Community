@@ -15,7 +15,7 @@ LEDE = ('一个反直觉的结论：<b>多发并不会稀释单篇效果</b>。�
         '对话学者则在近两年回落到 1,960。')
 
 body = common.head('02-content-mix.html','内容分析 · 深度训练营','Module 02 / Content Analysis',
-  '内容分析：选题、栏目与正文','723 篇文章 ｜ 710 篇正文 ｜ 指标：篇均阅读、完读率、信息密度', LEDE)
+  '内容分析：选题、栏目与正文','723 篇文章 ｜ 710 篇正文 ｜ 指标：篇均阅读、完读率、数字密度', LEDE)
 
 body += '''
 <section>
@@ -69,7 +69,7 @@ body += '''
 </section>
 
 <section>
-  <div class="sec-h"><h2>四、正文：篇幅与信息密度</h2><span class="tag">正文</span><span class="desc">710 篇全文，中位 5,595 字</span></div>
+  <div class="sec-h"><h2>四、正文：篇幅与数字密度</h2><span class="tag">正文</span><span class="desc">710 篇全文，中位 5,595 字</span></div>
   <div class="grid g2">
     <div class="card"><h3>什么在帮完读，什么在伤完读</h3><div class="hint">相关系数：+1 = 该指标越高、完读率越高；-1 = 越高越读不完；0 = 没关系</div><div id="c-corr" class="chart" style="height:340px"></div>
       <div class="note">最强正向是<b>每千字数字个数（+0.48）</b>——一篇 3,000 字的稿子里出现 15 个数字（年份、金额、人数、比例），密度就是 5。<br/>最强负向是<b>全文总字数（-0.51）</b>，其次是平均段长、每千字问号数、每千字"我"字（第一人称越多越读不完）。</div></div>
@@ -77,17 +77,17 @@ body += '''
       <div class="note">&lt;2000 字完读 <b>52%</b>，10000 字以上 <b>25%</b>；但篇均阅读并不随字数增加（7000-10000 字最高 1,669）。<b>写长不加分，只减完读</b>。</div></div>
   </div>
   <div class="grid g2">
-    <div class="card"><h3>信息密度分档</h3><div class="hint">信息密度 = 每千字出现几个数字。柱=完读率，线=篇均阅读</div><div id="c-densband" class="chart"></div>
+    <div class="card"><h3>数字密度分档</h3><div class="hint">数字密度 = 每千字出现几个数字。柱=完读率，线=篇均阅读</div><div id="c-densband" class="chart"></div>
       <div class="note">密度 12+/千字完读 <b>47%</b>，1-3/千字只有 25%。短而实的内容（&lt;2000 字 &amp; 12+）完读率 54%，长而空（7k+ &amp; 1-3）只有 24%。</div></div>
-    <div class="card"><h3>信息密度四年一直在降</h3><div class="hint">柱=中位数字密度，线=完读率</div><div id="c-densyear" class="chart"></div>
+    <div class="card"><h3>数字密度四年一直在降</h3><div class="hint">柱=中位数字密度，线=完读率</div><div id="c-densyear" class="chart"></div>
       <div class="note">中位密度 5.73 → 4.95 → 4.59 → <b>3.77</b>（每千字，-34%）；高密度（≥5）篇数占比 61% → <b>39%</b>。这解释了 2026 完读率下滑的一部分。</div></div>
   </div>
   <div class="grid">
-    <div class="card"><h3>二维矩阵：篇幅 × 信息密度 → 完读率</h3><div class="hint">横轴=数字密度，纵轴=篇幅</div><div id="c-matrix" class="chart" style="height:330px"></div>
+    <div class="card"><h3>二维矩阵：篇幅 × 数字密度 → 完读率</h3><div class="hint">横轴=数字密度，纵轴=篇幅</div><div id="c-matrix" class="chart" style="height:330px"></div>
       <div class="note">左上角（长而空）最深 24%，右下角（短而实）最高 54%，<b>同样字数，有没有数据支撑差一倍</b>。</div></div>
   </div>
   <div class="grid g2">
-    <div class="card"><h3>栏目：信息密度 vs 完读率</h3><div class="hint">X=中位数字密度，Y=完读率，气泡=篇数</div><div id="c-colscatter" class="chart"></div>
+    <div class="card"><h3>栏目：数字密度 vs 完读率</h3><div class="hint">X=中位数字密度，Y=完读率，气泡=篇数</div><div id="c-colscatter" class="chart"></div>
       <div class="note">结营（18.6/45%）、招募（6.97/48%）在右上；媒笔记（3.46/22%）、对话学者（2.96/22%）在左下。</div></div>
     <div class="card"><h3>开场方式</h3><div class="hint">按首段特征归类，柱=完读率，线=篇均阅读</div><div id="c-opener" class="chart"></div>
       <div class="note">数字/事实开场 304 篇完读 <b>37%</b>，引语开场 406 篇 <b>29%</b>——先用一个具体事实把人拉住，胜过先抛一句引语。</div></div>
@@ -95,12 +95,7 @@ body += '''
 </section>
 
 <section>
-  <div class="sec-h"><h2>五、正文：重复与用词</h2><span class="tag">文本</span><span class="desc">TF-IDF 相似度 + 分词</span></div>
-  <div class="grid">
-    <div class="card"><h3>有多少内容在重复</h3><div class="hint">每篇文章与"最像的一篇"的相似度分档</div><div id="c-dup" class="chart"></div>
-      <div class="note"><b>33% 的文章</b>与另一篇相似度 &gt;0.6；&gt;0.8 的 67 篇。其中 &gt;0.9 的 42 篇里，<b>同题重发 16 篇</b>（标题相同，隔周或隔月再发）。<br/>相似度衡量的是"用词重合度"，同一选题换角度重写也会偏高，不能直接理解为复制。</div></div>
-    
-  </div>
+  <div class="sec-h"><h2>五、正文：用词与表达</h2><span class="tag">文本</span><span class="desc">710 篇全文分词</span></div>
   <div class="grid g2">
     <div class="card"><h3>正文高频词 TOP 20</h3><div class="hint">710 篇全文分词，按出现次数排序（已剔除"未记录""原创"等后台字段词）</div><div id="c-words" class="chart" style="height:520px"></div>
       <div class="note">采访、媒体、故事、社会、过程、信息、选题、面试——正文本体是"采访方法 + 行业经验"，不是社会评论。</div></div>
@@ -230,12 +225,18 @@ const FT=D.ft;
     grid:{left:132,right:52,top:18,bottom:26},
     xAxis:{type:'value',min:-0.6,max:0.6,...CT.AX()},
     yAxis:{type:'category',data:K.map(function(d){return NAME[d.k]||d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11,interval:0}},
-    series:[{type:'bar',data:K.map(function(d){return d.r}),barWidth:'58%',
-      itemStyle:{color:function(p){return K[p.dataIndex].r>=0?C.olive:C.clay},
-        borderRadius:function(p){return K[p.dataIndex].r>=0?[0,3,3,0]:[3,0,0,3]}},
-      label:{show:true,position:function(p){return K[p.dataIndex].r>=0?'right':'left'},fontSize:10.5,color:C.muted,
-        formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(2)}},
-      markLine:{silent:true,symbol:'none',data:[{xAxis:0}],lineStyle:{color:C.brown,width:1}}}]});
+    series:[
+      {name:'正相关',type:'bar',stack:'w',barWidth:'58%',
+       data:K.map(function(d){return d.r>=0?d.r:null}),
+       itemStyle:{color:C.olive,borderRadius:[0,3,3,0]},
+       label:{show:true,position:'right',distance:5,fontSize:10.5,color:C.brown,
+         formatter:function(p){return '+'+p.value.toFixed(2)}},
+       markLine:{silent:true,symbol:'none',data:[{xAxis:0}],lineStyle:{color:C.brown,width:1}}},
+      {name:'负相关',type:'bar',stack:'w',barWidth:'58%',
+       data:K.map(function(d){return d.r<0?d.r:null}),
+       itemStyle:{color:C.clay,borderRadius:[3,0,0,3]},
+       label:{show:true,position:'insideLeft',distance:4,fontSize:10.5,color:'#fbfaf5',
+         formatter:function(p){return p.value.toFixed(2)}}}]});
 })();
 
 // 篇幅 vs 完读
@@ -284,7 +285,7 @@ const FT=D.ft;
   M.rows.forEach(function(r,i){M.cols.forEach(function(c,j){const v=M.data[i][j];
     if(v!=null){data.push([j,i,v]); if(v>mx)mx=v;}})});
   CT.mk('c-matrix',{tooltip:{...CT.TT(),formatter:function(p){return '篇幅 '+M.rows[p.value[1]]+'<br/>密度 '+M.cols[p.value[0]]+'/千字<br/>完读率 '+(p.value[2]*100).toFixed(0)+'%'}},
-    grid:{left:74,right:24,top:26,bottom:52},
+    grid:{left:74,right:24,top:26,bottom:78},
     xAxis:{type:'category',data:M.cols,...CT.AX(),splitArea:{show:true},splitLine:{show:false}},
     yAxis:{type:'category',data:M.rows,...CT.AX(),splitArea:{show:true},splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11}},
     visualMap:{min:0.2,max:0.55,calculable:true,orient:'horizontal',left:'center',bottom:0,itemHeight:70,
@@ -318,18 +319,6 @@ const FT=D.ft;
     ]});
 })();
 
-// 重复度
-(function(){
-  const K=FT.dup.bands;
-  CT.mk('c-dup',{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return '最大相似度 '+d.k+'<br/>'+d.n+' 篇（'+(d.n/FT.n*100).toFixed(0)+'%）'}},
-    grid:{left:52,right:26,top:26,bottom:32},
-    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false}},
-    yAxis:{type:'value',...CT.AX()},
-    series:[{type:'bar',data:K.map(function(d){return d.n}),barWidth:'46%',
-      itemStyle:{color:function(p){return p.dataIndex>=2?C.clay:C.sage},borderRadius:[3,3,0,0]},
-      label:{show:true,position:'top',fontSize:11,color:C.brown,formatter:function(p){return p.value+' 篇'}}}]});
-})();
-
 // 正文词频
 (function(){
   const K=FT.wordTop.slice(0,20).reverse();
@@ -349,12 +338,17 @@ const FT=D.ft;
     grid:{left:84,right:48,top:18,bottom:26},
     xAxis:{type:'value',...CT.AX(),axisLabel:{formatter:function(v){return Math.abs(v)},color:C.muted,fontSize:10}},
     yAxis:{type:'category',data:all.map(function(d){return d.w}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11,interval:0}},
-    series:[{type:'bar',data:all.map(function(d){return d.v}),barWidth:'60%',
-      itemStyle:{color:function(p){return all[p.dataIndex].v>0?C.olive:C.clay},
-        borderRadius:function(p){return all[p.dataIndex].v>0?[0,3,3,0]:[3,0,0,3]}},
-      label:{show:true,position:function(p){return all[p.dataIndex].v>0?'right':'insideLeft'},fontSize:10,
-        color:function(p){return all[p.dataIndex].v>0?C.muted:'#fbfaf5'},
-        formatter:function(p){return Math.abs(p.value).toFixed(1)}}}]});
+    series:[
+      {name:'变多',type:'bar',stack:'w',barWidth:'60%',
+       data:all.map(function(d){return d.v>0?d.v:null}),
+       itemStyle:{color:C.olive,borderRadius:[0,3,3,0]},
+       label:{show:true,position:'right',distance:5,fontSize:10,color:C.brown,
+         formatter:function(p){return Math.abs(p.value).toFixed(1)}}},
+      {name:'变少',type:'bar',stack:'w',barWidth:'60%',
+       data:all.map(function(d){return d.v<0?d.v:null}),
+       itemStyle:{color:C.clay,borderRadius:[3,0,0,3]},
+       label:{show:true,position:'left',distance:5,fontSize:10,color:C.brown,
+         formatter:function(p){return Math.abs(p.value).toFixed(1)}}}]});
 })();
 
 // 词云
