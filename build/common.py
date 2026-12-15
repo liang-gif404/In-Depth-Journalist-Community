@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import json, os
 ROOT = '/app/.omega-out/deepcamp-analytics'
-NAV = [('index.html','总览'),('01-headlines.html','标题工程学'),
-       ('02-content-mix.html','内容供给'),('03-distribution.html','传播结构'),
-       ('04-longtail-recruit.html','长尾与招募')]
+NAV = [('index.html','总览'),('01-content.html','内容分析'),
+       ('02-distribution.html','传播分析'),('03-users.html','用户分析'),
+       ('04-strategy.html','运营策略')]
 
 def nav(cur):
     items = ''.join(
@@ -12,7 +12,11 @@ def nav(cur):
             '<span class="brand">深度训练营 <span>·</span> 内容分析</span>%s'
             '</div></div>') % items
 
-def head(cur, title, eyebrow, h1, sub, lede_html):
+def head(cur, title, eyebrow, h1, sub, lede_html, subnav=None):
+    sub_html = ''
+    if subnav:
+        items = ''.join('<a href="#%s">%s</a>' % (i, t) for i, t in subnav)
+        sub_html = '<div class="subnav"><div class="subnav-in"><span class="lab">本页</span>%s</div></div>' % items
     return '''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -31,7 +35,8 @@ def head(cur, title, eyebrow, h1, sub, lede_html):
   <div class="sub">%s</div>
   <div class="lede">%s</div>
 </div>
-''' % (title, nav(cur), eyebrow, h1, sub, lede_html)
+%s
+''' % (title, nav(cur), eyebrow, h1, sub, lede_html, sub_html)
 
 def foot(data_obj, extra_js=''):
     data = json.dumps(data_obj, ensure_ascii=False)

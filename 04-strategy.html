@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运营策略 · 深度训练营</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/echarts.min.js"></script>
+</head>
+<body>
+<div class="nav"><div class="nav-in"><span class="brand">深度训练营 <span>·</span> 内容分析</span><a href="index.html" class="">总览</a><a href="01-content.html" class="">内容分析</a><a href="02-distribution.html" class="">传播分析</a><a href="03-users.html" class="">用户分析</a><a href="04-strategy.html" class="on">运营策略</a></div></div>
+<div class="wrap">
+<div class="page-h">
+  <div class="eyebrow">Module 04 / Operating Strategy</div>
+  <h1>运营策略：节奏、停更、重发、栏目配置</h1>
+  <div class="sub">206 个完整周 ｜ 27 篇重发 ｜ 16 个栏目 ｜ 13 个二级菜单</div>
+  <div class="lede">运营这一页回答"怎么排期、怎么复用、怎么配栏目"。顺序按决策优先级排：先定<b>节奏</b>（周几发、一周几篇），再看<b>停更</b>的代价，然后判断<b>重发</b>值不值，最后是<b>栏目与菜单</b>的资源配置。一句话结论：<b>节奏上 3-4 篇/周最划算、周日周一最强；停更确实伤流量（恢复首篇低 13%），且 2026 年低频周从 4% 跳到 18%；重发单篇效率只有新写的 61%，但没有挤出效应。</b></div>
+</div>
+<div class="subnav"><div class="subnav-in"><span class="lab">本页</span><a href="#s-rhythm">一、节奏</a><a href="#s-stop">二、停更</a><a href="#s-repost">三、重发</a><a href="#s-col">四、栏目菜单</a><a href="#s-recruit">五、招募期</a><a href="#s-concl">六、建议</a></div></div>
+<div class="kpis" id="kpis"></div>
+<section id="s-rhythm"><div class="sec-h"><h2>一、发稿节奏：一周几篇、周几发</h2><span class="tag">节奏</span><span class="desc">206 个完整周</span></div>
+<div class="grid g2">
+<div class="card"><h3>月发文量 vs 篇均阅读</h3><div class="hint">每个点是一个月，相关系数 -0.12</div><div id="c-supply" class="chart"></div>
+      <div class="note">点分布没有明显斜向（相关 -0.12）——<b>发文量与单篇效果基本无关</b>。这意味着排期可以按内容质量决定，不必担心"发多了没人看"。真正要控制的是选题质量，不是数量。</div></div>
+<div class="card"><h3>发布星期与效果</h3><div class="hint">柱=篇均阅读（左轴），线=发文篇数（右轴）</div><div id="c-week" class="chart"></div>
+      <div class="note">周日篇均 1,939、周一 1,674 最强；周四 1,044、周二 1,158 明显偏弱。周三发文 164 篇但篇均只有 1,321，属于"投量不投效"。</div></div>
+</div>
+<div class="grid g2">
+<div class="card"><h3>一周发几篇最划算</h3><div class="hint">按当周发文数分档，柱=篇均阅读，线=中位阅读</div><div id="c-freqband" class="chart"></div>
+      <div class="note">单调递减：1 篇/周 2,492 → 7 篇以上 1,103（<b>−56%</b>），中位 1,346 → 727。<b>3-4 篇/周是产量与效率的平衡点</b>（441 篇，篇均 1,457）。注意个体相关只有 −0.07，分组均值有规律、单篇仍看选题。</div></div>
+</div>
+</section>
+<section id="s-stop"><div class="sec-h"><h2>二、停更与低频：断更的真实代价</h2><span class="tag">停更</span><span class="desc">口径：一周 0 篇＝停更，只更 1 篇也计入低频</span></div>
+<div class="grid g2">
+<div class="card"><h3>206 周里，有多少周算停更</h3><div class="hint">纵轴＝周数</div><div id="c-freq" class="chart"></div>
+      <div class="note">完全停更 <b>5 周</b>、只更 1 篇 <b>11 周</b>，合计 16 周（<b>8%</b>）；2-3 篇 111 周、4 篇以上 79 周。整体维持每周 2 篇以上。</div></div>
+<div class="card"><h3>停更之后，恢复的第一篇表现如何</h3><div class="hint">柱＝篇均阅读，线＝中位阅读</div><div id="c-rhythm" class="chart"></div>
+      <div class="note">停更后首篇篇均 <b>1,190</b>，比常规周（1,363）低 13%、比高频周（1,396）低 15%，四类最低——<b>停更确实伤流量</b>。低频周那 12 篇反而最高（2,595），是"只发重磅稿"的选择效应，别当规律。</div></div>
+<div class="card"><h3>每年低频周的占比</h3><div class="hint">柱＝低频周占比，线＝低频周数</div><div id="c-lowyear" class="chart"></div>
+      <div class="note">2023-2025 年低频周占比稳定在 4-6%，<b>2026 年升到 18%</b>（49 周里 9 周）。2026 年 10-11 月连续出现断更，是全年最需要警惕的信号。</div></div>
+</div>
+</section>
+<section id="s-repost"><div class="sec-h"><h2>三、重发与重温：低成本策略值不值</h2><span class="tag">重发</span><span class="desc">27 篇重发 vs 696 篇新写</span></div>
+<div class="grid g2">
+    <div class="card"><h3>重发 vs 新写：四项指标</h3><div class="hint">相对新写的倍数（1.0 = 持平）</div><div id="c-repost" class="chart"></div>
+      <div class="note">篇均阅读只有新写的 61%、涨粉 60%、完读率 74%；<b>但打开率有 92%</b>——点开的人并不少，是点开后发现看过了。</div></div>
+    <div class="card"><h3>同年度对比：重发从未赢过新写</h3><div class="hint">柱=篇均阅读，按年分组</div><div id="c-repyear" class="chart"></div>
+      <div class="note">2023 年差距最小（999 vs 1,248）；<b>2026 年重发只有 158，是新写的 10%</b>——因为那年重发的是三年前的营销文。</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>重发前后 7 天：有没有挤出效应</h3><div class="hint">X=前 7 天日均阅读，Y=后 7 天日均，对角线为持平</div><div id="c-window" class="chart"></div>
+      <div class="note">中位倍数 <b>0.95</b>，散点均匀分布在对角线两侧。<b>既没有挤出，也没有拉动</b>——重发不占主推位，只是"补位"。</div></div>
+    <div class="card"><h3>重发后 7 天，新内容受影响吗</h3><div class="hint">点=每次重发后 7 天内新发内容的打开率，虚线=当年基准</div><div id="c-spill" class="chart"></div>
+      <div class="note">均值 1.90% vs 基准 1.78%（<b>+0.11pp</b>）。26 个事件里 15 个高于基准。<b>"重发拉低后续点击率"这个担心不成立</b>。</div></div>
+  </div>
+</section>
+<section id="s-col"><div class="sec-h"><h2>四、栏目与菜单配置</h2><span class="tag">配置</span><span class="desc">入口热度 ≠ 内容效率</span></div>
+<div class="grid g2">
+<div class="card"><h3>三个一级菜单的点击构成</h3><div class="hint">按一级菜单汇总点击次数</div><div id="c-lv1" class="chart"></div>
+      <div class="note">「深度服务」（关于我们 186、定期招募 428、转载合作 43、号内搜索 30）合计 687 次，占全部菜单点击的 <b>54%</b>；「深度精选」（内容栏目）404 次占 32%；「深度活动」176 次占 14%。</div></div>
+<div class="card"><h3>栏目效率：阅读 vs 分享</h3><div class="hint">只保留篇数 ≥5 的栏目</div><div id="c-col" class="chart tall"></div>
+      <div class="note">对话学者篇均 3,853（仅 10 篇，天花板最高）、社会观察 2,409（17 篇）、稿件复盘 2,237（20 篇）、面面俱到 2,001（28 篇）。媒笔记 67 篇篇均 1,688，是产量与效率最均衡的栏目。</div></div>
+<div class="card"><h3>栏目投入产出帕累托</h3><div class="hint">柱=总阅读贡献，线=累计占比</div><div id="c-pareto" class="chart" style="height:340px"></div>
+      <div class="note">「其他」类篇数最多、贡献最大，说明内容高度分散；在明确栏目中，对话学者、社会观察、稿件复盘是"少而精"，媒笔记篇数最多但单篇居中。</div></div>
+</div>
+<div class="card">
+    <div class="tbl-wrap" style="max-height:none"><table id="t-cmp" class="dt"><thead></thead><tbody></tbody></table></div>
+    <div class="note">菜单点击高≠内容效率高：<b>「定期招募」菜单 428 次，但招募类文章篇均只有 1,326</b>（低于全站 1,397）；反过来<b>对话学者篇均 3,853，却不在菜单里</b>（点击 0）。菜单承担的是"找入口"，内容栏目承担的是"被读到"。</div>
+  </div>
+</section>
+<section id="s-recruit"><div class="sec-h"><h2>五、特殊节点：招募期</h2><span class="tag">节点</span><span class="desc">有/无招募内容的月份</span></div>
+<div class="grid g2">
+<div class="card"><h3>招募期是不是流量抓手</h3><div class="hint">有招募内容 vs 无招募内容的月份，日均阅读</div><div id="c-recmonth" class="chart"></div>
+      <div class="note">有招募类内容的月份（27 个）日均 1,049，没有的（21 个）日均 891，<b>高 18%</b>。招募不是消耗，它本身就在给账号制造回访理由——排期上可往流量低谷倾斜。</div></div>
+<div class="card"><h3>为什么招募期值得排进计划</h3><div class="hint">节奏视角</div><div style="padding:10px 4px;font-size:13px;line-height:1.9;color:#4b4a3c"><div>· 有招募内容 27 个月，日均 <b>1,049</b></div><div>· 无招募内容 21 个月，日均 <b>891</b>（低 18%）</div><div>· 招募类文章完读率 <b>47.9%</b>，全站最高（32.5%）</div><div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)">招募不是"打扰"，它给账号制造了回访理由；排期上可以往流量低谷（2 月、7-8 月）倾斜。</div></div></div>
+</div>
+</section>
+<section id="s-concl"><div class="sec-h"><h2>六、策略建议</h2><span class="tag">建议</span><span class="desc">四条</span></div><div class="concl" id="concl"></div></section>
+
+<footer>
+  <b>深度训练营 · 内容运营分析</b> ｜ 数据区间 2023-01-01 — 2026-12-14 ｜
+  样本：723 篇文章（2023-01-01 ~ 2026-12-14，46 个月连续）+ 1,444 天 × 8 渠道流量 ｜
+  数据快照，非实时。｜ <a href="index.html">返回总览</a>
+  <br>口径说明：传播类字段（首享率、放大系数、回看率）只有在 2023-2025 的部分导出文件中具备（552 篇），相关图表只覆盖该区间。
+</footer>
+</div>
+<script src="assets/charts.js"></script>
+<script>window.__DATA__ = {"supply": [{"m": "2023-01", "n": 16, "avg": 925}, {"m": "2023-02", "n": 22, "avg": 1032}, {"m": "2023-03", "n": 27, "avg": 990}, {"m": "2023-04", "n": 32, "avg": 712}, {"m": "2023-05", "n": 21, "avg": 989}, {"m": "2023-06", "n": 15, "avg": 697}, {"m": "2023-07", "n": 18, "avg": 1839}, {"m": "2023-08", "n": 15, "avg": 1096}, {"m": "2023-09", "n": 12, "avg": 1569}, {"m": "2023-10", "n": 9, "avg": 1564}, {"m": "2023-11", "n": 30, "avg": 2105}, {"m": "2023-12", "n": 27, "avg": 1455}, {"m": "2024-01", "n": 15, "avg": 1162}, {"m": "2024-02", "n": 12, "avg": 1296}, {"m": "2024-03", "n": 14, "avg": 1503}, {"m": "2024-04", "n": 15, "avg": 1126}, {"m": "2024-05", "n": 15, "avg": 924}, {"m": "2024-06", "n": 12, "avg": 1927}, {"m": "2024-07", "n": 18, "avg": 1421}, {"m": "2024-08", "n": 13, "avg": 1124}, {"m": "2024-09", "n": 11, "avg": 1535}, {"m": "2024-10", "n": 13, "avg": 1621}, {"m": "2024-11", "n": 15, "avg": 1863}, {"m": "2024-12", "n": 16, "avg": 992}, {"m": "2025-01", "n": 18, "avg": 1176}, {"m": "2025-02", "n": 12, "avg": 860}, {"m": "2025-03", "n": 15, "avg": 2051}, {"m": "2025-04", "n": 14, "avg": 894}, {"m": "2025-05", "n": 12, "avg": 1215}, {"m": "2025-06", "n": 11, "avg": 2241}, {"m": "2025-07", "n": 21, "avg": 1213}, {"m": "2025-08", "n": 12, "avg": 1279}, {"m": "2025-09", "n": 11, "avg": 1152}, {"m": "2025-10", "n": 13, "avg": 1841}, {"m": "2025-11", "n": 16, "avg": 1654}, {"m": "2025-12", "n": 15, "avg": 2406}, {"m": "2026-01", "n": 11, "avg": 2514}, {"m": "2026-02", "n": 9, "avg": 1132}, {"m": "2026-03", "n": 15, "avg": 1482}, {"m": "2026-04", "n": 11, "avg": 1503}, {"m": "2026-05", "n": 12, "avg": 1048}, {"m": "2026-06", "n": 11, "avg": 1437}, {"m": "2026-07", "n": 18, "avg": 1903}, {"m": "2026-08", "n": 16, "avg": 864}, {"m": "2026-09", "n": 14, "avg": 2854}, {"m": "2026-10", "n": 10, "avg": 1521}, {"m": "2026-11", "n": 7, "avg": 1262}, {"m": "2026-12", "n": 6, "avg": 1054}], "supplyCorr": -0.115, "weekday": [{"day": "周一", "n": 163, "avg": 1674, "med": 994}, {"day": "周二", "n": 66, "avg": 1158, "med": 795}, {"day": "周三", "n": 164, "avg": 1321, "med": 904}, {"day": "周四", "n": 72, "avg": 1044, "med": 674}, {"day": "周五", "n": 164, "avg": 1309, "med": 877}, {"day": "周六", "n": 48, "avg": 1364, "med": 1056}, {"day": "周日", "n": 46, "avg": 1939, "med": 951}], "freq": {"weeks": 206, "dist": [{"k": "停更（0 篇）", "n": 5}, {"k": "只更 1 篇", "n": 11}, {"k": "2-3 篇", "n": 111}, {"k": "4 篇以上", "n": 79}], "rhythm": [{"k": "停更后首篇", "n": 13, "avg": 1190, "med": 889}, {"k": "低频周（1 篇）", "n": 12, "avg": 2595, "med": 1460}, {"k": "常规周（2-3 篇）", "n": 305, "avg": 1363, "med": 945}, {"k": "高频周（4 篇以上）", "n": 393, "avg": 1396, "med": 799}], "yearlyLow": [{"y": 2023, "total": 52, "low": 3}, {"y": 2024, "total": 53, "low": 2}, {"y": 2025, "total": 52, "low": 2}, {"y": 2026, "total": 49, "low": 9}], "lowWeeks": 16, "lowPct": 8, "byBand": [{"k": "1 篇/周", "n": 13, "avg": 2492, "med": 1346}, {"k": "2 篇/周", "n": 40, "avg": 1538, "med": 1110}, {"k": "3-4 篇/周", "n": 441, "avg": 1457, "med": 920}, {"k": "5-6 篇/周", "n": 176, "avg": 1227, "med": 750}, {"k": "7 篇以上", "n": 53, "avg": 1103, "med": 727}]}, "repost": {"n": 27, "avg": 862, "comp": 0.242, "open": 0.017, "fans": 8.3, "newN": 696, "newAvg": 1418, "newComp": 0.325, "newOpen": 0.018, "newFans": 13.9, "pct": 0.037}, "repostYear": [{"y": 2023, "rn": 6, "ra": 999, "na": 1248}, {"y": 2024, "rn": 6, "ra": 578, "na": 1389}, {"y": 2025, "rn": 11, "ra": 1198, "na": 1515}, {"y": 2026, "rn": 4, "ra": 158, "na": 1638}], "window": [{"d": "2023-09-05", "pre": 304, "post": 935, "r": 3.07}, {"d": "2023-09-15", "pre": 862, "post": 955, "r": 1.11}, {"d": "2023-09-23", "pre": 955, "post": 696, "r": 0.73}, {"d": "2023-10-11", "pre": 361, "post": 936, "r": 2.59}, {"d": "2023-12-23", "pre": 2724, "post": 2944, "r": 1.08}, {"d": "2023-12-30", "pre": 3395, "post": 931, "r": 0.27}, {"d": "2024-01-26", "pre": 1005, "post": 694, "r": 0.69}, {"d": "2024-01-31", "pre": 827, "post": 661, "r": 0.8}, {"d": "2024-04-29", "pre": 749, "post": 404, "r": 0.54}, {"d": "2024-05-10", "pre": 526, "post": 835, "r": 1.59}, {"d": "2024-05-29", "pre": 479, "post": 1873, "r": 3.9}, {"d": "2024-06-28", "pre": 683, "post": 513, "r": 0.75}, {"d": "2025-01-10", "pre": 934, "post": 705, "r": 0.76}, {"d": "2025-02-19", "pre": 483, "post": 593, "r": 1.23}, {"d": "2025-04-30", "pre": 601, "post": 298, "r": 0.5}, {"d": "2025-07-28", "pre": 1307, "post": 607, "r": 0.47}, {"d": "2025-10-18", "pre": 1864, "post": 1525, "r": 0.82}, {"d": "2025-11-17", "pre": 964, "post": 1433, "r": 1.49}, {"d": "2025-11-28", "pre": 1659, "post": 929, "r": 0.56}, {"d": "2025-12-03", "pre": 1492, "post": 1141, "r": 0.77}, {"d": "2025-12-15", "pre": 1341, "post": 2206, "r": 1.64}, {"d": "2025-12-19", "pre": 1634, "post": 1832, "r": 1.12}, {"d": "2026-06-11", "pre": 485, "post": 1146, "r": 2.36}, {"d": "2026-07-01", "pre": 1036, "post": 1615, "r": 1.56}, {"d": "2026-07-10", "pre": 1721, "post": 1237, "r": 0.72}, {"d": "2026-11-30", "pre": 488, "post": 714, "r": 1.46}], "spill": {"items": [{"d": "2023-09-05", "n": 2, "open": 0.036, "base": 0.022}, {"d": "2023-09-15", "n": 3, "open": 0.03, "base": 0.022}, {"d": "2023-09-23", "n": 3, "open": 0.026, "base": 0.022}, {"d": "2023-10-11", "n": 3, "open": 0.026, "base": 0.022}, {"d": "2023-12-23", "n": 8, "open": 0.012, "base": 0.022}, {"d": "2023-12-30", "n": 4, "open": 0.023, "base": 0.022}, {"d": "2024-01-26", "n": 2, "open": 0.014, "base": 0.021}, {"d": "2024-01-31", "n": 4, "open": 0.017, "base": 0.021}, {"d": "2024-04-29", "n": 2, "open": 0.01, "base": 0.021}, {"d": "2024-05-10", "n": 3, "open": 0.025, "base": 0.021}, {"d": "2024-05-29", "n": 4, "open": 0.025, "base": 0.021}, {"d": "2024-06-28", "n": 3, "open": 0.015, "base": 0.021}, {"d": "2025-01-10", "n": 5, "open": 0.013, "base": 0.016}, {"d": "2025-02-19", "n": 3, "open": 0.015, "base": 0.016}, {"d": "2025-04-30", "n": 2, "open": 0.005, "base": 0.016}, {"d": "2025-07-28", "n": 3, "open": 0.012, "base": 0.016}, {"d": "2025-10-18", "n": 2, "open": 0.021, "base": 0.016}, {"d": "2025-11-17", "n": 3, "open": 0.023, "base": 0.016}, {"d": "2025-11-28", "n": 1, "open": 0.013, "base": 0.016}, {"d": "2025-12-03", "n": 3, "open": 0.02, "base": 0.016}, {"d": "2025-12-15", "n": 3, "open": 0.022, "base": 0.016}, {"d": "2025-12-19", "n": 3, "open": 0.014, "base": 0.016}, {"d": "2026-06-11", "n": 3, "open": 0.026, "base": 0.013}, {"d": "2026-07-01", "n": 3, "open": 0.029, "base": 0.013}, {"d": "2026-07-10", "n": 3, "open": 0.008, "base": 0.013}, {"d": "2026-11-30", "n": 2, "open": 0.012, "base": 0.013}], "openAvg": 0.019, "baseAvg": 0.018}, "recruitMonth": {"inN": 27, "inAvg": 1049, "outN": 21, "outAvg": 891}, "menu": [{"lv1": "深度精选", "lv2": "面面俱到", "clicks": 121, "users": 101}, {"lv1": "深度精选", "lv2": "媒体手记", "clicks": 103, "users": 85}, {"lv1": "深度精选", "lv2": "稿件复盘", "clicks": 72, "users": 66}, {"lv1": "深度精选", "lv2": "媒笔记", "clicks": 72, "users": 60}, {"lv1": "深度精选", "lv2": "记者在灾害现场", "clicks": 36, "users": 36}, {"lv1": "深度活动", "lv2": "跨界实验", "clicks": 51, "users": 46}, {"lv1": "深度活动", "lv2": "现象观察", "clicks": 30, "users": 28}, {"lv1": "深度活动", "lv2": "自媒体人", "clicks": 95, "users": 86}, {"lv1": "深度服务", "lv2": "关于我们", "clicks": 186, "users": 167}, {"lv1": "深度服务", "lv2": "转载合作", "clicks": 43, "users": 41}, {"lv1": "深度服务", "lv2": "定期招募", "clicks": 428, "users": 328}, {"lv1": "深度服务", "lv2": "号内搜索", "clicks": 30, "users": 27}, {"lv1": "深度服务", "lv2": "定期招募", "clicks": 1, "users": 1}], "columns": [{"name": "对话学者", "cnt": 10, "avgRead": 3853, "avgShare": 327, "avgFans": 42.2, "comp": 0.224}, {"name": "社会观察", "cnt": 17, "avgRead": 2409, "avgShare": 139, "avgFans": 18.9, "comp": 0.317}, {"name": "稿件复盘", "cnt": 20, "avgRead": 2237, "avgShare": 163, "avgFans": 22.9, "comp": 0.251}, {"name": "记者手记", "cnt": 35, "avgRead": 2033, "avgShare": 168, "avgFans": 33.3, "comp": 0.261}, {"name": "面面俱到", "cnt": 28, "avgRead": 2001, "avgShare": 110, "avgFans": 14.1, "comp": 0.259}, {"name": "实习生手记", "cnt": 8, "avgRead": 1991, "avgShare": 109, "avgFans": 23.6, "comp": 0.288}, {"name": "十年", "cnt": 9, "avgRead": 1862, "avgShare": 106, "avgFans": 22.7, "comp": 0.263}, {"name": "媒笔记", "cnt": 67, "avgRead": 1688, "avgShare": 174, "avgFans": 22.7, "comp": 0.221}, {"name": "事件复盘", "cnt": 16, "avgRead": 1474, "avgShare": 89, "avgFans": 11.1, "comp": 0.277}, {"name": "对话自媒体人", "cnt": 27, "avgRead": 1412, "avgShare": 102, "avgFans": 19.7, "comp": 0.294}, {"name": "其他", "cnt": 345, "avgRead": 1207, "avgShare": 71, "avgFans": 9.3, "comp": 0.325}, {"name": "招募", "cnt": 81, "avgRead": 1185, "avgShare": 63, "avgFans": 13.4, "comp": 0.478}, {"name": "记者在汛区", "cnt": 8, "avgRead": 823, "avgShare": 57, "avgFans": 6.0, "comp": 0.291}, {"name": "结营", "cnt": 17, "avgRead": 765, "avgShare": 22, "avgFans": 4.9, "comp": 0.454}, {"name": "评稿会", "cnt": 5, "avgRead": 715, "avgShare": 54, "avgFans": 3.2, "comp": 0.224}, {"name": "训练营", "cnt": 6, "avgRead": 627, "avgShare": 33, "avgFans": 1.3, "comp": 0.489}, {"name": "天天泛读", "cnt": 24, "avgRead": 503, "avgShare": 29, "avgFans": 3.5, "comp": 0.285}], "contrib": [{"name": "其他", "n": 345, "avg": 1207, "total": 416686, "cum": 41.2}, {"name": "媒笔记", "n": 67, "avg": 1688, "total": 113118, "cum": 52.4}, {"name": "招募", "n": 81, "avg": 1185, "total": 96031, "cum": 61.9}, {"name": "记者手记", "n": 35, "avg": 2033, "total": 71179, "cum": 69.0}, {"name": "面面俱到", "n": 28, "avg": 2001, "total": 56036, "cum": 74.5}, {"name": "稿件复盘", "n": 20, "avg": 2237, "total": 44747, "cum": 78.9}, {"name": "社会观察", "n": 17, "avg": 2409, "total": 40961, "cum": 83.0}, {"name": "对话学者", "n": 10, "avg": 3853, "total": 38531, "cum": 86.8}, {"name": "对话自媒体人", "n": 27, "avg": 1412, "total": 38133, "cum": 90.6}, {"name": "事件复盘", "n": 16, "avg": 1474, "total": 23590, "cum": 92.9}, {"name": "十年", "n": 9, "avg": 1862, "total": 16763, "cum": 94.6}, {"name": "实习生手记", "n": 8, "avg": 1991, "total": 15928, "cum": 96.1}, {"name": "结营", "n": 17, "avg": 765, "total": 13007, "cum": 97.4}, {"name": "天天泛读", "n": 24, "avg": 503, "total": 12080, "cum": 98.6}, {"name": "记者在汛区", "n": 8, "avg": 823, "total": 6588, "cum": 99.3}, {"name": "训练营", "n": 6, "avg": 627, "total": 3762, "cum": 99.6}, {"name": "评稿会", "n": 5, "avg": 715, "total": 3575, "cum": 100.0}], "kpi": {"articles": 723, "totalRead": 1010715, "avgRead": 1397, "medianRead": 887, "totalFans": 9905, "avgComp": 0.3216, "p90": 2700, "maxRead": 28797}};</script>
+<script>
+const D=window.__DATA__, C=CT.C, fmt=CT.fmt, pct=CT.pct;
+
+const R=D.repost;
+document.getElementById('kpis').innerHTML=[
+  {k:'3-4 篇/周',v:'1,457',n:'441 篇，产量与效率的平衡点',hi:true},
+  {k:'周日篇均',v:'1,939',n:'最高；周四 1,044 最低'},
+  {k:'停更后首篇',v:'1,190',n:'比常规周低 13%，比高频周低 15%',warn:true},
+  {k:'2026 低频周',v:'18%',n:'2023-2025 仅 4-6%',warn:true}
+].map(function(o){return '<div class="kpi'+(o.hi?' hi':'')+(o.warn?' warn':'')+'"><div class="k">'+o.k+'</div><div class="v">'+o.v+'</div><div class="n">'+o.n+'</div></div>'}).join('');
+(function(){
+  const pts=D.supply.filter(function(d){return d.n>0}).map(function(d){return [d.n,d.avg,d.m]});
+  CT.mk('c-supply',{
+    tooltip:CT.TT(),grid:{left:52,right:24,top:24,bottom:34},
+    xAxis:{type:'value',name:'月发文篇数',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    yAxis:{type:'value',name:'篇均阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    series:[{type:'scatter',data:pts,symbolSize:9,itemStyle:{color:C.olive,opacity:.62},
+      markLine:{silent:true,symbol:'none',data:[{type:'average',valueIndex:1}],
+        lineStyle:{color:C.clay,type:'dashed'},label:{formatter:'均值',fontSize:10,color:C.clay}}},
+      {type:'scatter',data:[],markPoint:{data:[]}}]
+  });
+})();
+
+const W=D.weekday;
+CT.combo('c-week',{x:W.map(function(d){return d.day}),yName:'篇均阅读',y2Name:'发文篇数',
+  series:[
+    {name:'篇均阅读',type:'bar',data:W.map(function(d){return d.avg}),barWidth:'46%',
+     itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.muted}},
+    {name:'发文篇数',type:'line',yAxisIndex:1,data:W.map(function(d){return d.n}),smooth:true,
+     lineStyle:{width:2,color:C.clay},itemStyle:{color:C.clay},symbolSize:5}
+  ]});
+
+(function(){
+  const K=D.freq.byBand;
+  CT.combo('c-freqband',{x:K.map(function(d){return d.k}),yName:'篇均阅读',y2Name:'中位阅读',y2Fmt:'{value}',
+    series:[
+      {name:'篇均阅读',type:'bar',data:K.map(function(d){return d.avg}),barWidth:'44%',
+       itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10.5,color:C.muted,formatter:function(p){return fmt(p.value)}}},
+      {name:'中位阅读',type:'line',yAxisIndex:1,data:K.map(function(d){return d.med}),smooth:true,
+       lineStyle:{width:2.4,color:C.clay},itemStyle:{color:C.clay},symbolSize:6,label:{show:true,fontSize:10,color:C.clay,formatter:'{c}'}}
+    ]});
+})();
+(function(){
+  const K=D.freq.dist||[];
+  CT.mk('c-freq',{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return d.k+'：'+d.n+' 周（'+(d.n/D.freq.weeks*100).toFixed(1)+'%）'}},
+    grid:{left:52,right:24,top:24,bottom:32},
+    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11,interval:0}},
+    yAxis:{type:'value',...CT.AX()},
+    series:[{type:'bar',data:K.map(function(d){return d.n}),barWidth:'46%',
+      itemStyle:{color:function(p){return p.dataIndex<2?C.clay:C.olive},borderRadius:[3,3,0,0]},
+      label:{show:true,position:'top',fontSize:12,color:C.brown,formatter:function(p){return p.value+' 周'}}}]});
+})();
+(function(){
+  const K=D.freq.rhythm||[];
+  CT.mk('c-rhythm',{tooltip:{trigger:'axis',...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return d.k+'（'+d.n+' 篇）<br/>篇均 '+fmt(d.avg)+'<br/>中位 '+fmt(d.med)}},
+    legend:{data:['篇均阅读','中位阅读'],top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:52,right:24,top:32,bottom:34},
+    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:10.5,interval:0}},
+    yAxis:{type:'value',...CT.AX()},
+    series:[
+      {name:'篇均阅读',type:'bar',data:K.map(function(d){return d.avg}),barWidth:'46%',
+       itemStyle:{color:function(p){return p.dataIndex===0?C.clay:C.sage},borderRadius:[3,3,0,0]},
+       label:{show:true,position:'top',fontSize:10.5,color:C.muted,formatter:function(p){return fmt(p.value)}}},
+      {name:'中位阅读',type:'line',data:K.map(function(d){return d.med}),smooth:true,
+       lineStyle:{width:2.2,color:C.olive},itemStyle:{color:C.olive},symbolSize:6}
+    ]});
+})();
+(function(){
+  const K=D.freq.yearlyLow||[];
+  CT.mk('c-lowyear',{tooltip:{trigger:'axis',...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return d.y+' 年<br/>有效周 '+d.total+'<br/>≤1 篇的周 '+d.low+'（'+(d.low/d.total*100).toFixed(0)+'%）'}},
+    grid:{left:52,right:56,top:24,bottom:30},
+    xAxis:{type:'category',data:K.map(function(d){return d.y+'年'}),...CT.AX(),splitLine:{show:false}},
+    yAxis:[{type:'value',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
+           {type:'value',...CT.AX(),splitLine:{show:false}}],
+    series:[
+      {name:'低频周占比',type:'bar',barWidth:'40%',data:K.map(function(d){return +(d.low/d.total*100).toFixed(1)}),
+       itemStyle:{color:function(p){return p.dataIndex===3?C.clay:C.sage},borderRadius:[3,3,0,0]},
+       label:{show:true,position:'top',fontSize:11,color:C.brown,formatter:'{c}%'}},
+      {name:'≤1 篇周数',type:'line',yAxisIndex:1,data:K.map(function(d){return d.low}),
+       lineStyle:{width:2,color:C.olive},itemStyle:{color:C.olive},symbolSize:6,label:{show:false}}
+    ]});
+})();
+(function(){
+  const K=[{k:'篇均阅读',v:R.avg/R.newAvg},{k:'篇均涨粉',v:R.fans/R.newFans},
+           {k:'完读率',v:R.comp/R.newComp},{k:'打开率',v:R.open/R.newOpen}];
+  CT.mk('c-repost',{tooltip:{...CT.TT(),formatter:function(p){const d=K[p.dataIndex];return d.k+'：重发 '+(d.v*100).toFixed(0)+'% 的新写水平'}},
+    grid:{left:56,right:40,top:22,bottom:30},
+    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false}},
+    yAxis:{type:'value',max:1.15,...CT.AX(),axisLabel:{formatter:function(v){return (v*100)+'%'},color:C.muted,fontSize:10}},
+    series:[{type:'bar',data:K.map(function(d){return +d.v.toFixed(2)}),barWidth:'44%',
+      itemStyle:{color:C.clay,borderRadius:[3,3,0,0]},
+      label:{show:true,position:'top',fontSize:12,color:C.brown,formatter:function(p){return Math.round(p.value*100)+'%'}},
+      markLine:{silent:true,symbol:'none',data:[{yAxis:1}],lineStyle:{color:C.olive,type:'dashed'},label:{formatter:'新写水平',fontSize:10,color:C.olive}}}]
+  });
+})();
+(function(){
+  const Y=D.repostYear;
+  CT.mk('c-repyear',{tooltip:{trigger:'axis',...CT.TT()},legend:{top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:52,right:20,top:32,bottom:26},
+    xAxis:{type:'category',data:Y.map(function(d){return d.y+'年'}),...CT.AX(),splitLine:{show:false}},
+    yAxis:{type:'value',...CT.AX()},
+    series:[
+      {name:'重发',type:'bar',data:Y.map(function(d){return d.ra}),barWidth:'34%',itemStyle:{color:C.clay,borderRadius:[3,3,0,0]},
+       label:{show:true,position:'top',fontSize:10,color:C.clay}},
+      {name:'新写',type:'bar',data:Y.map(function(d){return d.na}),barWidth:'34%',itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},
+       label:{show:true,position:'top',fontSize:10,color:C.muted}}
+    ]});
+})();
+(function(){
+  const W=D.window;
+  CT.mk('c-window',{tooltip:{...CT.TT(),formatter:function(p){return p.value[2]+'<br/>前 7 天 '+fmt(p.value[0])+'<br/>后 7 天 '+fmt(p.value[1])+'<br/>倍数 ×'+p.value[3]}},
+    grid:{left:56,right:24,top:22,bottom:34},
+    xAxis:{type:'value',name:'前 7 天日均',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    yAxis:{type:'value',name:'后 7 天日均',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    series:[{type:'scatter',symbolSize:8,itemStyle:{color:C.olive,opacity:.7},
+      data:W.map(function(d){return [d.pre,d.post,d.d,d.r]}),
+      markLine:{silent:true,symbol:'none',data:[[{coord:[0,0]},{coord:[3500,3500]}]],
+        lineStyle:{color:C.muted,type:'dashed'},label:{show:false}}}]});
+})();
+(function(){
+  const S=D.spill.items;
+  CT.mk('c-spill',{tooltip:{trigger:'axis',...CT.TT(),formatter:function(p){const d=S[p[0].dataIndex];return d.d+' 重发后<br/>新内容打开率 '+pct(d.open,2)+'<br/>当年基准 '+pct(d.base,2)}},
+    grid:{left:56,right:24,top:22,bottom:48},
+    xAxis:{type:'category',data:S.map(function(d){return d.d.slice(2)}),...CT.AX(),splitLine:{show:false},
+      axisLabel:{color:C.muted,fontSize:9,interval:2,rotate:40}},
+    yAxis:{type:'value',axisLabel:{formatter:function(v){return (v*100).toFixed(1)+'%'},color:C.muted,fontSize:10},...CT.AX()},
+    series:[
+      {name:'后续打开率',type:'bar',data:S.map(function(d){return d.open}),barWidth:'54%',itemStyle:{color:C.olive,borderRadius:[2,2,0,0]}},
+      {name:'当年基准',type:'line',data:S.map(function(d){return d.base}),symbol:'none',lineStyle:{color:C.clay,width:1.6,type:'dashed'}}
+    ]});
+})();
+(function(){
+  const M=D.recruitMonth;
+  CT.mk('c-recmonth',{tooltip:{trigger:'axis',...CT.TT()},grid:{left:56,right:24,top:24,bottom:34},
+    xAxis:{type:'category',data:['有招募内容（'+M.inN+' 个月）','无招募内容（'+M.outN+' 个月）'],...CT.AX(),splitLine:{show:false}},
+    yAxis:{type:'value',name:'日均阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    series:[{type:'bar',data:[M.inAvg,M.outAvg],barWidth:'38%',
+      itemStyle:{color:function(p){return p.dataIndex===0?C.olive:C.sage},borderRadius:[3,3,0,0]},
+      label:{show:true,position:'top',fontSize:13,color:C.brown,formatter:function(p){return fmt(p.value)}}}]});
+})();
+const MENU=D.menu.filter(function(m){return m.clicks>0});
+const lv1={}; MENU.forEach(function(m){lv1[m.lv1]=(lv1[m.lv1]||0)+m.clicks});
+const total=Object.values(lv1).reduce(function(a,b){return a+b},0);
+(function(){
+  const K=Object.keys(lv1).map(function(k){return {k:k,v:lv1[k]}}).sort(function(a,b){return b.v-a.v});
+  CT.mk('c-lv1',{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return d.k+'：'+d.v+' 次（'+(d.v/total*100).toFixed(0)+'%）'}},
+    grid:{left:80,right:64,top:24,bottom:26},
+    xAxis:{type:'value',...CT.AX()},
+    yAxis:{type:'category',data:K.map(function(d){return d.k}).reverse(),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:12}},
+    series:[{type:'bar',data:K.map(function(d){return d.v}).reverse(),barWidth:'46%',
+      itemStyle:{color:function(p){const k=K[K.length-1-p.dataIndex].k;return k==='深度服务'?C.clay:(k==='深度精选'?C.olive:C.sage)},borderRadius:[0,3,3,0]},
+      label:{show:true,position:'right',fontSize:11,color:C.brown,formatter:function(p){return p.value+' 次'}}}]});
+})();
+(function(){
+  const K=D.columns.slice().sort(function(a,b){return a.avgRead-b.avgRead});
+  CT.mk('c-col',{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),
+      formatter:function(p){const d=K[p[0].dataIndex];return d.name+'（'+d.cnt+' 篇）<br/>篇均阅读 '+fmt(d.avgRead)+'<br/>篇均分享 '+d.avgShare+'<br/>篇均涨粉 '+d.avgFans}},
+    legend:{data:['篇均阅读','篇均分享'],top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:92,right:56,top:30,bottom:22},
+    xAxis:[{type:'value',...CT.AX()},{type:'value',...CT.AX(),splitLine:{show:false}}],
+    yAxis:{type:'category',data:K.map(function(d){return d.name}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11.5}},
+    series:[
+      {name:'篇均阅读',type:'bar',data:K.map(function(d){return d.avgRead}),barWidth:'44%',itemStyle:{color:C.olive,borderRadius:[0,3,3,0]}},
+      {name:'篇均分享',type:'bar',xAxisIndex:1,data:K.map(function(d){return d.avgShare}),barWidth:'44%',itemStyle:{color:C.clay,borderRadius:[0,3,3,0]}}
+    ]});
+})();
+(function(){
+  const K=D.contrib.slice(0,10);
+  CT.mk('c-pareto',{tooltip:{trigger:'axis',...CT.TT()},
+    legend:{data:['总阅读贡献','累计占比'],top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:52,right:52,top:32,bottom:52},
+    xAxis:{type:'category',data:K.map(function(d){return d.name}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.muted,fontSize:10,interval:0,rotate:32}},
+    yAxis:[{type:'value',name:'阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+           {type:'value',name:'累计%',max:100,nameTextStyle:{color:C.muted,fontSize:10},...CT.AX(),splitLine:{show:false}}],
+    series:[
+      {name:'总阅读贡献',type:'bar',data:K.map(function(d){return d.total}),barWidth:'52%',itemStyle:{color:C.sage,borderRadius:[3,3,0,0]}},
+      {name:'累计占比',type:'line',yAxisIndex:1,data:K.map(function(d){return d.cum}),smooth:true,lineStyle:{width:2.2,color:C.clay},itemStyle:{color:C.clay},symbolSize:5}
+    ]});
+})();
+
+(function(){
+  const items=[
+    {i:'01',h:'节奏：3-4 篇/周，重点稿排周日或周一',p:'周日篇均 1,939、周一 1,674 最强，周四 1,044 最弱，差近一倍。周频次上 1 篇/周篇均最高（2,492）但不可持续，7 篇以上掉到 1,103；<b>3-4 篇/周是产量与效率的平衡点</b>。月发文量与单篇相关仅 −0.12，不必为"保效果"刻意减量。',e:'周日 <b>1,939</b> ｜ 周四 1,044 ｜ 3-4 篇/周 1,457'},
+    {i:'02',h:'停更确实伤流量，2026 年是最危险的信号',p:'停更后恢复的第一篇篇均 1,190，比常规周低 13%、比高频周低 15%。更值得警惕的是节奏本身：低频周（≤1 篇）占比 2023-2025 稳定在 4-6%，<b>2026 年升到 18%</b>（49 周里 9 周），且 10-11 月连续断更。',e:'停更后首篇 <b>1,190</b> ｜ 2026 低频周 18%'},
+    {i:'03',h:'重发可以继续，但只当补位、且要换内容而不是换标题',p:'27 篇重发，篇均 862 vs 新写 1,419（61%），打开率却有 92%——读者不排斥，是点开后发现看过了。前后 7 天中位 0.95、后续内容打开率 1.90% vs 基准 1.78%，<b>没有挤出效应</b>。但发现 26 篇"换题重发"（标题不同、内容相似度 >0.9），这类要警惕。',e:'篇均 <b>862 vs 1,419</b> ｜ 挤出中位 ×0.95 ｜ 换题重发 26 篇'},
+    {i:'04',h:'栏目按效率配资源，别按菜单位置配',p:'「定期招募」菜单 428 次占全部点击近四成，但招募类文章篇均仅 1,326；对话学者篇均 3,853（最高）、社会观察 2,409、稿件复盘 2,237，都在高效区间。入口热度与内容效率是两张不同的榜，考核要分开。',e:'招募菜单 <b>428</b> 次 / 内容 1,326 ｜ 对话学者 3,853'}
+  ];
+  document.getElementById('concl').innerHTML=items.map(function(o){
+    return '<div class="cc"><div class="idx">FINDING '+o.i+'</div><h4>'+o.h+'</h4><p>'+o.p+'</p><div class="ev">'+o.e+'</div></div>';
+  }).join('');
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容分析 · 深度训练营</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/echarts.min.js"></script>
+</head>
+<body>
+<div class="nav"><div class="nav-in"><span class="brand">深度训练营 <span>·</span> 内容分析</span><a href="index.html" class="">总览</a><a href="01-content.html" class="on">内容分析</a><a href="02-distribution.html" class="">传播分析</a><a href="03-users.html" class="">用户分析</a><a href="04-strategy.html" class="">运营策略</a></div></div>
+<div class="wrap">
+<div class="page-h">
+  <div class="eyebrow">Module 01 / Content Analysis</div>
+  <h1>内容分析：写什么、怎么起标题、正文怎么写</h1>
+  <div class="sub">723 篇文章 ｜ 710 篇正文 ｜ 选题 · 标题 · 正文</div>
+  <div class="lede">这一页按读者的决策链排：<b>选题</b>决定天花板，<b>标题</b>决定点不点，<b>正文</b>决定读不读完。三个结论先摆在这里——选题上「行业经验 + 方法论」已成主力、<b>人物对话四年缩了三分之二</b>；标题上「机构 + 人名 + 冒号」最稳（是均值 1.41 倍）；正文上<b>字数 −0.51、每千字数字 +0.48</b>，写得越短、数据越密，完读率越高。</div>
+</div>
+<div class="subnav"><div class="subnav-in"><span class="lab">本页</span><a href="#s-topic">一、选题</a><a href="#s-title">二、标题</a><a href="#s-body">三、正文</a><a href="#s-concl">四、结论</a></div></div>
+
+<div class="kpis" id="kpis"></div>
+
+<section id="s-topic">
+  <div class="sec-h"><h2>一、选题：写什么</h2><span class="tag">选题</span><span class="desc">六类主题 + 五个系列 + 招募特写</span></div>
+<div class="grid">
+    <div class="card"><h3>主题的篇数、阅读与完读率</h3><div class="hint">柱=篇均阅读，右侧标注篇数与完读率</div><div id="c-theme" class="chart" style="height:330px"></div>
+      <div class="note">「记者/媒体人经验」182 篇篇均 1,829、「行业现象」79 篇 1,752，是两条主力线；「招募/活动」134 篇篇均最低（1,218）但完读率最高（46.3%）——它是转化型内容，不该用阅读量考核。</div></div>
+  </div>
+<div class="grid">
+    <div class="card"><h3>五个系列的效率轨迹</h3><div class="hint">横轴为各系列按时间四等分后的段序，纵轴为段内篇均阅读</div><div id="c-series" class="chart" style="height:360px"></div>
+      <div class="note">面面俱到四段持续走高（1,038→2,110→2,387→<b>2,468</b>），是最健康的系列；招募类也在稳步上升（1,012→1,506）。稿件复盘走了一个深 V：3,763 掉到 894，末段回到 2,310。对话学者基数最高，但近两年已从 6,093 回落到 1,960。媒笔记 67 篇在 1,280-2,010 间波动，属正常区间。</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>系列明细</h3><div class="hint">篇数、篇均阅读与各段数值</div>
+      <div class="tbl-wrap" style="max-height:none"><table id="t-series" class="dt"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+<div class="grid g2">
+    <div class="card"><h3>招募类 vs 全站平均</h3><div class="hint">招募类 106 篇</div><div id="c-recruit2" class="chart"></div>
+      <div class="note">篇均 1,326 略低于全站 1,397，中位 724 更低；但完读率 <b>47.9%</b> 远高于全站 32.5%。这是"转化型内容"——看的人少但看得认真，不该用阅读量考核。</div></div>
+    <div class="card"><h3>招募类内容的特点</h3><div class="hint">与全站对比</div>
+      <div style="padding:10px 4px;font-size:13px;line-height:1.9;color:#4b4a3c">
+        <div>· 篇均阅读 <b>1,326</b>（全站 1,397，低 5%）</div>
+        <div>· 中位阅读 <b>724</b>（全站 887，低 18%）——两极分化更明显</div>
+        <div>· 完读率 <b>47.9%</b>（全站 32.5%，<b>高 15.4pp</b>）</div>
+        <div>· 分享率 4.5%（全站 6.4%）——招募文不是用来转发的</div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)">
+          结论：招募是「低阅读、高完读、低分享」的内容类型，考核它应该看完读和报名转化，而不是看阅读量。</div>
+      </div></div>
+  </div>
+</section>
+
+<section id="s-title">
+  <div class="sec-h"><h2>二、标题：怎么让人点进来</h2><span class="tag">标题</span><span class="desc">723 个标题拆解</span></div>
+<div class="grid g2">
+    <div class="card"><h3>标题长度的影响</h3><div class="hint">柱=篇均阅读（左轴），线=完读率（右轴）</div><div id="c-len" class="chart"></div>
+      <div class="note">26-30 字最优（1,545），比 16-20 字（1,135）高 <b>36%</b>。但完读率随长度单调下降（30 字以上只剩 26%）——<b>标题负责拉人进来，正文才决定读完</b>。</div></div>
+    <div class="card"><h3>标题结构的效果排序</h3><div class="hint">柱=篇均阅读，线=篇均涨粉（右轴）</div><div id="c-struct" class="chart"></div>
+      <div class="note">「机构+人名+冒号」97 篇，篇均 1,970、分享 165、涨粉 25.8，三项全面领先。它同时解决三件事：机构给可信度、人名给具体性、冒号后给信息增量。</div></div>
+  </div>
+<div class="grid g2">
+    <div class="card"><h3>元素效果倍数</h3><div class="hint">1.0 为基准线，绿色为加分项，陶土色为减分项</div><div id="c-feat" class="chart tall"></div>
+      <div class="note">最高的「求职」有 1.86 倍，但只有 29 篇且由少数爆文驱动，<b>不宜当通用规律</b>。可靠性最高的是「职业身份词」：325 篇、1.47 倍，控制栏目后仍有明显差距。</div></div>
+    <div class="card"><h3>悬念强度 vs 完读率</h3><div class="hint">按标题最"重"的标点归类，柱=篇均阅读，线=完读率</div><div id="c-sus" class="chart tall"></div>
+      <div class="note">感叹号标题阅读最低（1,057）但完读率最高（42%）；陈述句最高（1,466）。<b>省略号是最差选择</b>：阅读 721、完读 38%。</div></div>
+  </div>
+<div class="grid g2">
+    <div class="card"><h3>用词差异</h3><div class="hint">上方为高流量组偏爱的词，下方为低流量组偏爱的词（出现篇数差）</div><div id="c-word" class="chart tall"></div>
+      <div class="note">高流量标题密集出现"记者、笔记、新闻、学者、手记、复盘、调查"——都是<b>可被搜索的具体名词</b>；低流量集中在"解困、泛读、天天、招募、倒计时"，多为栏目名或活动词。</div></div>
+    <div class="card"><h3>「对话」系列有没有疲劳</h3><div class="hint">97 篇对话类文章按发布顺序四等分</div><div id="c-dialog" class="chart tall"></div>
+      <div class="note">885 → 1,796 → 1,639 → 1,689：第一段偏低是起步期，之后<b>稳定在 1,700 左右，没有疲劳</b>。这个句式还没被用尽，需要换的是"对话谁"和"怎么提问"，不是句式本身。</div></div>
+  </div>
+<div class="card">
+    <div class="tbl-wrap"><table id="t-top" class="dt"><thead></thead><tbody></tbody></table></div>
+    <div class="note">TOP20 中 9 篇为人物对话与栏目稿，6 篇为社会议题与事件复盘，5 篇为招募或招聘类。完读率低于 15% 的用红色标注。</div>
+  </div>
+</section>
+
+<section id="s-body">
+  <div class="sec-h"><h2>三、正文：怎么让人读完</h2><span class="tag">正文</span><span class="desc">710 篇全文，中位 5,595 字</span></div>
+<div class="grid g2">
+    <div class="card"><h3>什么在帮完读，什么在伤完读</h3><div class="hint">八个正文指标与完读率的相关系数</div><div id="c-corr" class="chart"></div>
+      <div class="note">最强正向是<b>每千字数字个数（+0.48）</b>，最强负向是<b>字数（-0.51）</b>。平均段长、问号、第一人称也都在拉低完读率。</div></div>
+    <div class="card"><h3>篇幅 vs 完读率</h3><div class="hint">柱=篇均阅读，线=完读率</div><div id="c-len2" class="chart"></div>
+      <div class="note">&lt;2000 字完读 <b>52%</b>，10000 字以上 <b>25%</b>；但篇均阅读并不随字数增加（7000-10000 字最高 1,669）。<b>写长不加分，只减完读</b>。</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>信息密度分档</h3><div class="hint">每千字数字个数分档，柱=完读率，线=篇均阅读</div><div id="c-densband" class="chart"></div>
+      <div class="note">密度 12+/千字完读 <b>47%</b>，1-3/千字只有 25%。短而实的内容（&lt;2000 字 &amp; 12+）完读率 54%，长而空（7k+ &amp; 1-3）只有 24%。</div></div>
+    <div class="card"><h3>信息密度四年一直在降</h3><div class="hint">柱=中位数字密度，线=完读率</div><div id="c-densyear" class="chart"></div>
+      <div class="note">中位密度 5.73 → 4.95 → 4.59 → <b>3.77</b>（每千字，-34%）；高密度（≥5）篇数占比 61% → <b>39%</b>。这解释了 2026 完读率下滑的一部分。</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>二维矩阵：篇幅 × 信息密度 → 完读率</h3><div class="hint">横轴=数字密度，纵轴=篇幅</div><div id="c-matrix" class="chart" style="height:330px"></div>
+      <div class="note">左上角（长而空）最深 24%，右下角（短而实）最高 54%，<b>同样字数，有没有数据支撑差一倍</b>。</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>开场方式</h3><div class="hint">按首段特征归类，柱=完读率，线=篇均阅读</div><div id="c-opener" class="chart"></div>
+      <div class="note">数字/事实开场 304 篇完读 <b>37%</b>，引语开场 406 篇 <b>29%</b>——先用一个具体事实把人拉住，胜过先抛一句引语。</div></div>
+  </div>
+<div class="grid g2">
+    <div class="card"><h3>有多少内容在重复</h3><div class="hint">每篇文章与"最像的一篇"的相似度分档</div><div id="c-dup" class="chart"></div>
+      <div class="note"><b>33% 的文章</b>与另一篇相似度 &gt;0.6；&gt;0.8 的 67 篇。其中 &gt;0.9 的 42 篇里，<b>同题重发 16 篇、换题重发 26 篇</b>（标题不同、内容几乎一样）。</div></div>
+    <div class="card"><h3>换题重发的典型例子</h3><div class="hint">相似度 &gt; 0.9 且标题不同</div>
+      <div style="padding:10px 4px;font-size:13px;line-height:1.8;color:#4b4a3c">
+        <div style="margin-bottom:8px"><b style="color:var(--clay)">同一篇内容，三个标题：</b></div>
+        <div>· 《南方周末压箱底的非虚构写作秘笈都在这里了！》2024-12-03</div>
+        <div>· 《5年现象级，我只服这阵容！》2024-12-26</div>
+        <div>· 《10w+江湖在变天，他们依然顶流》2024-11-21</div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)">
+          换题重发 26 篇：篇均 1,277、中位 2,201 字，完读率 50%（短内容）。标题换了、内容没换，读者是重复读同一篇。</div>
+      </div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>正文高频词 TOP 20</h3><div class="hint">710 篇全文分词，已去噪</div><div id="c-words" class="chart"></div>
+      <div class="note">采访、媒体、故事、社会、过程、信息、选题、面试——正文本体是"采访方法 + 行业经验"，不是社会评论。</div></div>
+    <div class="card"><h3>用词兴衰：每万字出现次数</h3><div class="hint">2026 对比 2023，正值为上升</div><div id="c-wordshift" class="chart"></div>
+      <div class="note"><b>AI +6.3</b>（0.3→6.6，22 倍）、写作 +4.2、行业 +3.6；律师 -2.2（几乎消失）、中国 -2.3、对话 -1.9。</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>原创标注率：2025 年起归零</h3><div class="hint">当年标注为「原创」的文章占比</div><div id="c-orig" class="chart" style="height:250px"></div>
+      <div class="note">2023 年 81% → 2024 年 30% → 2025、2026 年 <b>0%</b>。这是后台标注习惯中断，不是内容属性变化——473 篇"未记录"不能当转载。</div></div>
+  </div>
+</section>
+
+<section id="s-concl">
+  <div class="sec-h"><h2>四、结论</h2><span class="tag">结论</span><span class="desc">四条</span></div>
+  <div class="concl" id="concl"></div>
+</section>
+
+<footer>
+  <b>深度训练营 · 内容运营分析</b> ｜ 数据区间 2023-01-01 — 2026-12-14 ｜
+  样本：723 篇文章（2023-01-01 ~ 2026-12-14，46 个月连续）+ 1,444 天 × 8 渠道流量 ｜
+  数据快照，非实时。｜ <a href="index.html">返回总览</a>
+  <br>口径说明：传播类字段（首享率、放大系数、回看率）只有在 2023-2025 的部分导出文件中具备（552 篇），相关图表只覆盖该区间。
+</footer>
+</div>
+<script src="assets/charts.js"></script>
+<script>window.__DATA__ = {"kpi": {"articles": 723, "totalRead": 1010715, "avgRead": 1397, "medianRead": 887, "totalFans": 9905, "avgComp": 0.3216, "p90": 2700, "maxRead": 28797}, "themes": [{"name": "记者/媒体人经验", "cnt": 182, "avgRead": 1829, "median": 1217, "avgShare": 130, "avgFans": 18.8, "comp": 0.2996, "shareRate": 0.0713}, {"name": "行业现象", "cnt": 79, "avgRead": 1752, "median": 1113, "avgShare": 118, "avgFans": 15.6, "comp": 0.2919, "shareRate": 0.0677}, {"name": "方法论/复盘", "cnt": 174, "avgRead": 1507, "median": 1092, "avgShare": 128, "avgFans": 15.9, "comp": 0.2453, "shareRate": 0.0853}, {"name": "人物对话", "cnt": 97, "avgRead": 1496, "median": 999, "avgShare": 113, "avgFans": 16.2, "comp": 0.2927, "shareRate": 0.0757}, {"name": "社会议题", "cnt": 52, "avgRead": 1439, "median": 944, "avgShare": 102, "avgFans": 11.8, "comp": 0.2571, "shareRate": 0.0711}, {"name": "招募/活动", "cnt": 134, "avgRead": 1218, "median": 717, "avgShare": 55, "avgFans": 13.6, "comp": 0.4628, "shareRate": 0.0452}], "series": [{"name": "媒笔记", "total": 67, "avg": 1688, "traj": [{"seg": 1, "label": "2023-01", "n": 17, "avg": 1283, "share": 119}, {"seg": 2, "label": "2023-09", "n": 17, "avg": 1907, "share": 189}, {"seg": 3, "label": "2024-10", "n": 17, "avg": 2005, "share": 230}, {"seg": 4, "label": "2026-02", "n": 16, "avg": 1549, "share": 157}]}, {"name": "稿件复盘", "total": 20, "avg": 2237, "traj": [{"seg": 1, "label": "2023-09", "n": 5, "avg": 1981, "share": 176}, {"seg": 2, "label": "2025-03", "n": 5, "avg": 3763, "share": 144}, {"seg": 3, "label": "2025-06", "n": 5, "avg": 894, "share": 78}, {"seg": 4, "label": "2025-07", "n": 5, "avg": 2310, "share": 254}]}, {"name": "面面俱到", "total": 28, "avg": 2001, "traj": [{"seg": 1, "label": "2023-01", "n": 7, "avg": 1038, "share": 64}, {"seg": 2, "label": "2025-02", "n": 7, "avg": 2110, "share": 126}, {"seg": 3, "label": "2026-04", "n": 7, "avg": 2387, "share": 118}, {"seg": 4, "label": "2026-07", "n": 7, "avg": 2468, "share": 132}]}, {"name": "对话学者", "total": 12, "avg": 4067, "traj": [{"seg": 1, "label": "2023-05", "n": 3, "avg": 3427, "share": 254}, {"seg": 2, "label": "2023-08", "n": 3, "avg": 4790, "share": 286}, {"seg": 3, "label": "2023-12", "n": 3, "avg": 6093, "share": 579}, {"seg": 4, "label": "2025-03", "n": 3, "avg": 1960, "share": 185}]}, {"name": "招募", "total": 81, "avg": 1185, "traj": [{"seg": 1, "label": "2023-01", "n": 21, "avg": 1012, "share": 53}, {"seg": 2, "label": "2023-11", "n": 21, "avg": 1108, "share": 61}, {"seg": 3, "label": "2024-09", "n": 21, "avg": 1160, "share": 61}, {"seg": 4, "label": "2026-01", "n": 18, "avg": 1506, "share": 81}]}], "recruit": {"n": 106, "avg": 1326, "median": 724, "comp": 0.4789, "shareRate": 0.0447, "fans": 1634}, "ft": {"lengthDist": [{"k": "<2k", "n": 135, "avg": 1464, "med": 818, "comp": 0.523, "share": 61, "fans": 12.0}, {"k": "2-3.5k", "n": 43, "avg": 1582, "med": 685, "comp": 0.383, "share": 104, "fans": 17.4}, {"k": "3.5-5k", "n": 113, "avg": 948, "med": 731, "comp": 0.292, "share": 70, "fans": 8.3}, {"k": "5-7k", "n": 209, "avg": 1301, "med": 839, "comp": 0.261, "share": 88, "fans": 12.4}, {"k": "7-10k", "n": 141, "avg": 1668, "med": 1146, "comp": 0.258, "share": 124, "fans": 17.3}, {"k": "10k+", "n": 69, "avg": 1566, "med": 1103, "comp": 0.251, "share": 135, "fans": 18.6}], "lengthYear": {"years": [2023, 2024, 2025, 2026], "bands": ["<2k", "2-3.5k", "3.5-5k", "5-7k", "7-10k", "10k+"], "data": [[0.567, 0.417, 0.326, 0.295, 0.272, 0.27], [0.599, 0.375, 0.295, 0.256, 0.259, 0.242], [0.593, 0.414, 0.254, 0.276, 0.287, 0.254], [0.35, 0.291, 0.215, 0.193, 0.194, 0.221]]}, "corr": [{"k": "千字数字", "r": 0.481, "rRead": -0.006}, {"k": "首段", "r": 0.078, "rRead": -0.061}, {"k": "千字引号", "r": -0.091, "rRead": -0.06}, {"k": "小标题", "r": -0.15, "rRead": 0.044}, {"k": "千字我", "r": -0.18, "rRead": 0.005}, {"k": "千字问", "r": -0.205, "rRead": 0.013}, {"k": "段均字", "r": -0.376, "rRead": -0.0}, {"k": "字数", "r": -0.509, "rRead": 0.027}], "densityBands": [{"k": "<1", "n": 13, "avg": 1308, "comp": 0.257, "med": 6993}, {"k": "1-3", "n": 168, "avg": 1572, "comp": 0.247, "med": 7198}, {"k": "3-5", "n": 174, "avg": 1394, "comp": 0.28, "med": 6377}, {"k": "5-8", "n": 132, "avg": 1211, "comp": 0.305, "med": 5355}, {"k": "8-12", "n": 76, "avg": 1381, "comp": 0.342, "med": 4102}, {"k": "12+", "n": 147, "avg": 1358, "comp": 0.466, "med": 868}], "densityYear": [{"y": 2023, "dens": 5.73, "comp": 0.346, "high": 0.609, "med": 5386, "n": 238}, {"y": 2024, "dens": 4.95, "comp": 0.332, "high": 0.497, "med": 5589, "n": 167}, {"y": 2025, "dens": 4.59, "comp": 0.338, "high": 0.444, "med": 6251, "n": 169}, {"y": 2026, "dens": 3.77, "comp": 0.245, "high": 0.39, "med": 5468, "n": 136}], "matrix": {"rows": ["<2k", "2-3.5k", "3.5-5k", "5-7k", "7-10k", "10k+"], "cols": ["<1", "1-3", "3-5", "5-8", "8-12", "12+"], "data": [[null, null, 0.498, 0.441, 0.453, 0.545], [0.276, 0.295, 0.306, 0.34, 0.378, 0.499], [null, 0.255, 0.296, 0.318, 0.316, 0.219], [0.256, 0.257, 0.264, 0.281, 0.24, 0.201], [0.247, 0.239, 0.27, 0.276, 0.29, 0.235], [0.262, 0.237, 0.234, 0.267, 0.279, 0.303]]}, "opener": [{"k": "引语开场", "n": 406, "read": 1402, "comp": 0.288, "dens": 4.52}, {"k": "数字/事实开场", "n": 304, "read": 1378, "comp": 0.367, "dens": 5.94}], "dup": {"gt60": 0.33, "gt80": 67, "gt90": 42, "sameTitle": 16, "retitle": 26, "cases": [{"sim": 1.0, "a": "5年现象级，我只服这阵容！", "ad": "2024-12-26", "b": "南方周末压箱底的非虚构写作秘笈都在这里了！", "bd": "2024-12-03"}, {"sim": 1.0, "a": "南方周末压箱底的非虚构写作秘笈都在这里了！", "ad": "2024-12-03", "b": "5年现象级，我只服这阵容！", "bd": "2024-12-26"}, {"sim": 1.0, "a": "倒计时2天｜深度营十三期招募", "ad": "2023-11-20", "b": "倒计时1天｜深度营十三期招募", "bd": "2023-11-21"}, {"sim": 1.0, "a": "倒计时1天｜深度营十三期招募", "ad": "2023-11-21", "b": "倒计时2天｜深度营十三期招募", "bd": "2023-11-20"}, {"sim": 0.99, "a": "倒计时3天｜深度营十三期招募", "ad": "2023-11-19", "b": "倒计时1天｜深度营十三期招募", "bd": "2023-11-21"}, {"sim": 0.99, "a": "10w+江湖在变天，他们依然顶流", "ad": "2024-11-21", "b": "南方周末压箱底的非虚构写作秘笈都在这里了！", "bd": "2024-12-03"}], "bands": [{"k": "<0.4", "n": 294}, {"k": "0.4-0.6", "n": 182}, {"k": "0.6-0.8", "n": 167}, {"k": "0.8+", "n": 67}]}, "colScatter": [{"k": "结营", "n": 17, "dens": 18.63, "comp": 0.454, "med": 623}, {"k": "事件复盘", "n": 16, "dens": 14.05, "comp": 0.277, "med": 10778}, {"k": "招募", "n": 81, "dens": 6.97, "comp": 0.478, "med": 3795}, {"k": "天天泛读", "n": 23, "dens": 5.87, "comp": 0.283, "med": 5005}, {"k": "其他", "n": 339, "dens": 5.72, "comp": 0.323, "med": 5120}, {"k": "社会观察", "n": 17, "dens": 5.3, "comp": 0.317, "med": 7349}, {"k": "对话自媒体人", "n": 26, "dens": 3.87, "comp": 0.296, "med": 6292}, {"k": "稿件复盘", "n": 20, "dens": 3.56, "comp": 0.251, "med": 7214}, {"k": "媒笔记", "n": 65, "dens": 3.46, "comp": 0.222, "med": 6698}, {"k": "记者手记", "n": 33, "dens": 3.16, "comp": 0.261, "med": 5893}, {"k": "面面俱到", "n": 27, "dens": 3.14, "comp": 0.26, "med": 5417}, {"k": "对话学者", "n": 10, "dens": 2.96, "comp": 0.224, "med": 10254}], "wordTop": [{"w": "采访", "n": 6718}, {"w": "媒体", "n": 4425}, {"w": "故事", "n": 3083}, {"w": "社会", "n": 2978}, {"w": "过程", "n": 2937}, {"w": "开始", "n": 2829}, {"w": "信息", "n": 2757}, {"w": "选题", "n": 2581}, {"w": "面试", "n": 2531}, {"w": "生活", "n": 2497}, {"w": "当时", "n": 2486}, {"w": "一种", "n": 2381}, {"w": "写作", "n": 2325}, {"w": "关注", "n": 2303}, {"w": "比较", "n": 2277}, {"w": "这种", "n": 2242}, {"w": "比如", "n": 2169}, {"w": "发现", "n": 2150}, {"w": "稿件", "n": 2111}, {"w": "经历", "n": 2082}, {"w": "重要", "n": 2060}, {"w": "选择", "n": 2044}, {"w": "行业", "n": 1955}, {"w": "了解", "n": 1944}, {"w": "专业", "n": 1924}], "wordShift": {"up": [{"w": "AI", "a": 0.3, "b": 6.6, "d": 6.3}, {"w": "实习", "a": 2.1, "b": 6.6, "d": 4.4}, {"w": "写作", "a": 4.3, "b": 8.5, "d": 4.2}, {"w": "未记录", "a": 0.0, "b": 3.9, "d": 3.9}, {"w": "行业", "a": 3.5, "b": 7.1, "d": 3.6}, {"w": "选题", "a": 4.6, "b": 8.0, "d": 3.4}, {"w": "信息", "a": 4.6, "b": 8.0, "d": 3.4}, {"w": "核心", "a": 1.0, "b": 4.1, "d": 3.1}, {"w": "真正", "a": 2.0, "b": 5.0, "d": 3.0}, {"w": "能力", "a": 2.9, "b": 5.7, "d": 2.8}], "down": [{"w": "中国", "a": 5.1, "b": 2.9, "d": -2.3}, {"w": "比较", "a": 6.5, "b": 4.2, "d": -2.3}, {"w": "律师", "a": 2.3, "b": 0.2, "d": -2.2}, {"w": "研究", "a": 3.6, "b": 1.7, "d": -1.9}, {"w": "对话", "a": 4.0, "b": 2.2, "d": -1.9}, {"w": "团队", "a": 2.8, "b": 1.0, "d": -1.8}, {"w": "解困", "a": 4.3, "b": 2.5, "d": -1.7}, {"w": "孩子", "a": 2.8, "b": 1.1, "d": -1.7}, {"w": "采访", "a": 16.6, "b": 14.9, "d": -1.7}, {"w": "学校", "a": 3.0, "b": 1.4, "d": -1.6}]}, "origYear": [{"y": 2023, "rate": 0.811, "n": 238}, {"y": 2024, "rate": 0.299, "n": 167}, {"y": 2025, "rate": 0.0, "n": 169}, {"y": 2026, "rate": 0.0, "n": 136}], "n": 710, "medianWords": 5595}, "length": [{"label": "≤10", "cnt": 7, "avgRead": 929, "comp": 0.463, "avgShare": 28}, {"label": "11-15", "cnt": 54, "avgRead": 1467, "comp": 0.456, "avgShare": 67}, {"label": "16-20", "cnt": 132, "avgRead": 1135, "comp": 0.36, "avgShare": 62}, {"label": "21-25", "cnt": 200, "avgRead": 1346, "comp": 0.32, "avgShare": 88}, {"label": "26-30", "cnt": 202, "avgRead": 1545, "comp": 0.297, "avgShare": 111}, {"label": ">30", "cnt": 128, "avgRead": 1511, "comp": 0.26, "avgShare": 120}], "structures": [{"name": "机构+人物对话", "cnt": 97, "avgRead": 1970, "avgShare": 165, "avgFans": 25.8}, {"name": "招募通知", "cnt": 122, "avgRead": 1502, "avgShare": 68, "avgFans": 15.7}, {"name": "人物对话", "cnt": 246, "avgRead": 1429, "avgShare": 110, "avgFans": 14.3}, {"name": "方法论", "cnt": 69, "avgRead": 1142, "avgShare": 70, "avgFans": 9.2}, {"name": "其他", "cnt": 189, "avgRead": 1088, "avgShare": 59, "avgFans": 7.1}], "features": [{"name": "求职", "cnt": 29, "withAvg": 2513, "withoutAvg": 1351, "mult": 1.86}, {"name": "职业", "cnt": 325, "withAvg": 1696, "withoutAvg": 1153, "mult": 1.47}, {"name": "机构", "cnt": 122, "withAvg": 1790, "withoutAvg": 1318, "mult": 1.36}, {"name": "冒号", "cnt": 343, "withAvg": 1582, "withoutAvg": 1231, "mult": 1.29}, {"name": "为什么", "cnt": 13, "withAvg": 1743, "withoutAvg": 1391, "mult": 1.25}, {"name": "竖线", "cnt": 524, "withAvg": 1470, "withoutAvg": 1205, "mult": 1.22}, {"name": "方法论", "cnt": 241, "withAvg": 1557, "withoutAvg": 1318, "mult": 1.18}, {"name": "我", "cnt": 103, "withAvg": 1483, "withoutAvg": 1383, "mult": 1.07}, {"name": "如何", "cnt": 83, "withAvg": 1489, "withoutAvg": 1386, "mult": 1.07}, {"name": "招募", "cnt": 138, "withAvg": 1431, "withoutAvg": 1390, "mult": 1.03}, {"name": "引号", "cnt": 166, "withAvg": 1417, "withoutAvg": 1391, "mult": 1.02}, {"name": "问号", "cnt": 111, "withAvg": 1333, "withoutAvg": 1409, "mult": 0.95}, {"name": "数字", "cnt": 95, "withAvg": 1310, "withoutAvg": 1411, "mult": 0.93}, {"name": "感叹", "cnt": 70, "withAvg": 1030, "withoutAvg": 1437, "mult": 0.72}, {"name": "省略", "cnt": 16, "withAvg": 721, "withoutAvg": 1413, "mult": 0.51}], "words": [{"word": "记者", "hi": 33, "lo": 9, "diff": 24}, {"word": "新闻", "hi": 29, "lo": 7, "diff": 22}, {"word": "笔记", "hi": 21, "lo": 3, "diff": 18}, {"word": "手记", "hi": 21, "lo": 7, "diff": 14}, {"word": "面面俱到", "hi": 12, "lo": 1, "diff": 11}, {"word": "跨界", "hi": 11, "lo": 2, "diff": 9}, {"word": "报道", "hi": 18, "lo": 10, "diff": 8}, {"word": "稿件", "hi": 9, "lo": 1, "diff": 8}, {"word": "学者", "hi": 9, "lo": 1, "diff": 8}, {"word": "复盘", "hi": 11, "lo": 4, "diff": 7}, {"word": "结果", "hi": 7, "lo": 0, "diff": 7}, {"word": "公示", "hi": 7, "lo": 0, "diff": 7}, {"word": "录取", "hi": 7, "lo": 0, "diff": 7}, {"word": "如何", "hi": 16, "lo": 10, "diff": 6}, {"word": "社会", "hi": 9, "lo": 3, "diff": 6}, {"word": "观察", "hi": 7, "lo": 1, "diff": 6}], "wordsLow": [{"word": "解困", "hi": 2, "lo": 21, "diff": 19}, {"word": "泛读", "hi": 0, "lo": 15, "diff": 15}, {"word": "天天", "hi": 0, "lo": 15, "diff": 15}, {"word": "律师", "hi": 0, "lo": 8, "diff": 8}, {"word": "写作", "hi": 1, "lo": 8, "diff": 7}, {"word": "一种", "hi": 5, "lo": 12, "diff": 7}, {"word": "值得", "hi": 3, "lo": 9, "diff": 6}, {"word": "律媒", "hi": 0, "lo": 6, "diff": 6}, {"word": "共同体", "hi": 0, "lo": 6, "diff": 6}, {"word": "案例库", "hi": 0, "lo": 5, "diff": 5}, {"word": "倒计时", "hi": 0, "lo": 5, "diff": 5}, {"word": "生活", "hi": 9, "lo": 14, "diff": 5}], "top": [{"date": "2026-09-06", "title": "人民视频招聘新媒体运营编辑", "read": 28797, "share": 1555, "fans": 192, "comp": 0.579, "column": "其他"}, {"date": "2025-06-02", "title": "新京报程亚龙：卧底华莱士后，我发现了“喷射战士”的秘密｜稿件复盘", "read": 13182, "share": 396, "fans": 54, "comp": 0.24, "column": "稿件复盘"}, {"date": "2023-12-18", "title": "实习热背后，越来越缺乏想象力的大学生活 | 社会观察", "read": 10703, "share": 703, "fans": 171, "comp": 0.322, "column": "社会观察"}, {"date": "2025-10-13", "title": "新京报视频记者刘锦涵：如何独家采访“最快护士”张水华？", "read": 9697, "share": 386, "fans": 87, "comp": 0.431, "column": "其他"}, {"date": "2023-11-29", "title": "南京大学孙信茹：深耕田野二十年 | 对话学者", "read": 8864, "share": 518, "fans": 145, "comp": 0.307, "column": "十年"}, {"date": "2025-12-19", "title": "晚点LatePost管艺雯：商业报道实际操作的一些经验｜记者手记", "read": 8655, "share": 1037, "fans": 364, "comp": 0.163, "column": "记者手记"}, {"date": "2024-06-03", "title": "浙江大学吴飞：新闻传播的使命是让每个人都有尊严地活｜对话学者", "read": 8403, "share": 770, "fans": 62, "comp": 0.135, "column": "对话学者"}, {"date": "2024-01-15", "title": "公费师范生的自白：为什么我想放弃到手的编制？ | 社会观察", "read": 8169, "share": 264, "fans": 28, "comp": 0.273, "column": "社会观察"}, {"date": "2025-03-03", "title": "从新闻学生到新华社记者：兜兜转转的“正统”求职路 | 面面俱到", "read": 7909, "share": 497, "fans": 110, "comp": 0.22, "column": "面面俱到"}, {"date": "2023-07-02", "title": "长峰医院突发火灾事件，媒体是如何报道的｜事件复盘", "read": 7697, "share": 154, "fans": 16, "comp": 0.064, "column": "事件复盘"}, {"date": "2024-09-02", "title": "北京大学陆杰华：理解死亡是为了更好地活着 | 对话学者", "read": 7125, "share": 698, "fans": 52, "comp": 0.186, "column": "对话学者"}, {"date": "2025-03-07", "title": "@抓马扣叔：在宝厂，上生活的岸 | 对话自媒体人", "read": 7123, "share": 564, "fans": 214, "comp": 0.36, "column": "对话自媒体人"}, {"date": "2024-11-04", "title": "我们笨拙地记录着这个时代 | 2024记者节", "read": 6849, "share": 379, "fans": 54, "comp": 0.836, "column": "其他"}, {"date": "2024-07-12", "title": "快来成为深度营的“新”上人吧｜深度营十四期招募", "read": 6643, "share": 421, "fans": 40, "comp": 0.318, "column": "招募"}, {"date": "2023-05-19", "title": "中山大学黄涛：用20年，从法学生到哲学老师｜对话学者", "read": 6608, "share": 475, "fans": 57, "comp": 0.256, "column": "对话学者"}, {"date": "2025-08-27", "title": "汤禹成：我在美国偏远小镇做记者｜媒笔记", "read": 6580, "share": 808, "fans": 123, "comp": 0.183, "column": "媒笔记"}, {"date": "2026-01-13", "title": "深度训练营十七期招募｜在断裂之间，做连接的“桥”", "read": 6550, "share": 560, "fans": 152, "comp": 0.374, "column": "招募"}, {"date": "2025-12-12", "title": "跨界融合｜王卓：从新闻跨界医学，她持续关切公共利益", "read": 6042, "share": 191, "fans": 82, "comp": 0.175, "column": "其他"}, {"date": "2023-07-08", "title": "深度训练营第12期招募，期待你的加入！", "read": 5924, "share": 351, "fans": 109, "comp": 0.44, "column": "招募"}, {"date": "2026-01-28", "title": "十七期录取结果公示｜山海未远，行者无疆", "read": 5887, "share": 108, "fans": 116, "comp": 0.422, "column": "其他"}], "dialog": [{"seg": 1, "label": "2023-02", "n": 25, "avg": 885}, {"seg": 2, "label": "2023-05", "n": 25, "avg": 1796}, {"seg": 3, "label": "2023-12", "n": 25, "avg": 1639}, {"seg": 4, "label": "2024-12", "n": 22, "avg": 1689}], "suspense": [{"type": "感叹号", "n": 67, "read": 1057, "comp": 0.4183, "share": 47}, {"type": "省略号", "n": 16, "read": 721, "comp": 0.3789, "share": 35}, {"type": "问号", "n": 104, "read": 1366, "comp": 0.2837, "share": 96}, {"type": "陈述", "n": 536, "read": 1466, "comp": 0.3152, "share": 100}]};</script>
+<script>
+const D=window.__DATA__, C=CT.C, fmt=CT.fmt, pct=CT.pct;
+
+
+const kp=[
+  {k:'全站篇均阅读', v:fmt(D.kpi.avgRead), n:'723 篇基准'},
+  {k:'最优结构篇均', v:'1,970', n:'机构+人名+冒号，97 篇', hi:true},
+  {k:'26-30 字最优', v:'1,545', n:'比 16-20 字高 36%', hi:true},
+  {k:'省略号标题', v:'721', n:'仅均值的 52%', warn:true}
+];
+document.getElementById('kpis').innerHTML=kp.map(function(o){
+  return '<div class="kpi'+(o.hi?' hi':'')+(o.warn?' warn':'')+'"><div class="k">'+o.k+'</div><div class="v">'+o.v+'</div><div class="n">'+o.n+'</div></div>';
+}).join('');
+
+const L=D.length;
+CT.combo('c-len',{x:L.map(function(d){return d.label}),yName:'篇均阅读',y2Name:'完读率',y2Fmt:'{value}%',
+  series:[
+    {name:'篇均阅读',type:'bar',data:L.map(function(d){return d.avgRead}),barWidth:'48%',
+     itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.muted}},
+    {name:'完读率',type:'line',yAxisIndex:1,data:L.map(function(d){return +(d.comp*100).toFixed(1)}),smooth:true,
+     lineStyle:{width:2.5,color:C.clay},itemStyle:{color:C.clay},symbolSize:6}
+  ]});
+
+const S=D.structures.slice().sort(function(a,b){return a.avgRead-b.avgRead});
+CT.combo('c-struct',{x:S.map(function(d){return d.name}),left:104,yName:'篇均阅读',y2Name:'篇均涨粉',
+  series:[
+    {name:'篇均阅读',type:'bar',data:S.map(function(d){return d.avgRead}),barWidth:'46%',
+     itemStyle:{color:C.olive,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.muted}},
+    {name:'篇均涨粉',type:'line',yAxisIndex:1,data:S.map(function(d){return d.avgFans}),smooth:true,
+     lineStyle:{width:2.5,color:C.wheat},itemStyle:{color:C.clay},symbolSize:6}
+  ]}).setOption({xAxis:{axisLabel:{color:C.brown,fontSize:10.5,interval:0,rotate:0}}});
+
+const F=D.features.slice().sort(function(a,b){return a.mult-b.mult});
+CT.hbar('c-feat',{y:F.map(function(d){return d.name}),left:64,
+  tip:function(p){const d=F[p.dataIndex];
+    return '标题含「'+d.name+'」<br/>有：'+fmt(d.withAvg)+'（'+d.cnt+' 篇）<br/>无：'+fmt(d.withoutAvg)+'<br/>倍数：'+d.mult+'x';},
+  series:[{type:'bar',data:F.map(function(d){return d.mult}),barWidth:'58%',
+    itemStyle:{color:function(p){return F[p.dataIndex].mult>=1?C.olive:C.clay},borderRadius:[0,3,3,0]},
+    label:{show:true,position:'right',fontSize:10.5,color:C.muted,formatter:'{c}x'},
+    markLine:{silent:true,symbol:'none',data:[{xAxis:1}],lineStyle:{color:C.brown,type:'dashed',width:1},
+      label:{formatter:'基准 1.0',fontSize:10,color:C.muted,position:'end'}}}]});
+
+const SU=D.suspense;
+CT.combo('c-sus',{x:SU.map(function(d){return d.type}),left:54,yName:'篇均阅读',y2Name:'完读率',y2Fmt:'{value}%',
+  series:[
+    {name:'篇均阅读',type:'bar',data:SU.map(function(d){return d.read}),barWidth:'46%',
+     itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.muted}},
+    {name:'完读率',type:'line',yAxisIndex:1,data:SU.map(function(d){return +(d.comp*100).toFixed(1)}),smooth:true,
+     lineStyle:{width:2.5,color:C.clay},itemStyle:{color:C.clay},symbolSize:6}
+  ]});
+
+(function(){
+  const hi=D.words, lo=D.wordsLow;
+  const all=[].concat(hi.map(function(d){return {w:d.word,v:d.diff,t:'高'}}),
+                      lo.map(function(d){return {w:d.word,v:-d.diff,t:'低'}})).sort(function(a,b){return b.v-a.v});
+  CT.mk('c-word',{
+    tooltip:CT.TT(),grid:{left:78,right:40,top:18,bottom:24},
+    xAxis:{type:'value',...CT.AX(),axisLabel:{formatter:function(v){return Math.abs(v)},color:C.muted,fontSize:10}},
+    yAxis:{type:'category',data:all.map(function(d){return d.w}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11}},
+    series:[{type:'bar',data:all.map(function(d){return d.v}),barWidth:'62%',
+      itemStyle:{color:function(p){return all[p.dataIndex].v>0?C.olive:C.clay},
+        borderRadius:function(p){return all[p.dataIndex].v>0?[0,3,3,0]:[3,0,0,3]}},
+      label:{show:true,position:function(p){return all[p.dataIndex].v>0?'right':'left'},fontSize:10,color:C.muted,
+        formatter:function(p){return Math.abs(p.value)}}}]
+  });
+})();
+
+const DG=D.dialog;
+CT.mk('c-dialog',{
+  tooltip:{trigger:'axis',...CT.TT()},
+  grid:{left:50,right:24,top:20,bottom:34},
+  xAxis:{type:'category',data:DG.map(function(d){return '第'+d.seg+'段\\n'+d.label}),...CT.AX(),splitLine:{show:false}},
+  yAxis:{type:'value',...CT.AX()},
+  series:[{type:'bar',data:DG.map(function(d){return d.avg}),barWidth:'50%',
+    itemStyle:{color:C.olive,borderRadius:[3,3,0,0]},
+    label:{show:true,position:'top',fontSize:11,color:C.brown,formatter:'{c}'}}]
+});
+
+(function(){
+  const cols=[{key:'date',label:'日期'},{key:'title',label:'标题'},{key:'column',label:'栏目',
+      fmt:function(v){return '<span class="pill">'+v+'</span>'}},
+    {key:'read',label:'阅读',num:true,fmt:function(v){return fmt(v)}},
+    {key:'share',label:'分享',num:true},{key:'fans',label:'涨粉',num:true},
+    {key:'comp',label:'完读率',num:true,fmt:function(v){
+      if(v==null) return '—'; const t=(v*100).toFixed(1)+'%';
+      return v<0.15?'<span class="pill bad">'+t+'</span>':t;}}];
+  CT.table('#t-top',cols,D.top);
+})();
+
+
+
+
+
+
+// 供给散点
+
+
+
+
+// 系列轨迹
+(function(){
+  const S=D.series, segs=['第 1 段','第 2 段','第 3 段','第 4 段'];
+  const colors=[C.olive,C.clay,C.sage,C.wheat,C.brown];
+  CT.mk('c-series',{
+    tooltip:{trigger:'axis',...CT.TT()},
+    legend:{top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:52,right:30,top:44,bottom:30},
+    xAxis:{type:'category',data:segs,...CT.AX(),splitLine:{show:false}},
+    yAxis:{type:'value',name:'篇均阅读',nameTextStyle:{color:C.muted,fontSize:10},...CT.AX()},
+    series:S.map(function(s,i){
+      return {name:s.name+'（'+s.total+'篇）',type:'line',smooth:true,symbolSize:7,
+        data:segs.map(function(_,j){return s.traj[j]?s.traj[j].avg:null}),
+        lineStyle:{width:2.2,color:colors[i%colors.length]},
+        itemStyle:{color:colors[i%colors.length]},
+        endLabel:{show:false},
+        label:{show:false}};
+    })
+  });
+})();
+
+// 系列表
+(function(){
+  const rows=[];
+  D.series.forEach(function(s){
+    rows.push({name:s.name,n:s.total,avg:s.avg,
+      s1:s.traj[0]?s.traj[0].avg:'—',s2:s.traj[1]?s.traj[1].avg:'—',
+      s3:s.traj[2]?s.traj[2].avg:'—',s4:s.traj[3]?s.traj[3].avg:'—',
+      trend:(function(){
+        const a=s.traj[0]?s.traj[0].avg:0, b=s.traj[3]?s.traj[3].avg:0;
+        if(!a||!b) return '—';
+        const r=(b/a-1)*100;
+        return '<span class="pill '+(r>=0?'ok':'bad')+'">'+(r>=0?'+':'')+r.toFixed(0)+'%</span>';
+      })()});
+  });
+  CT.table('#t-series',[
+    {key:'name',label:'系列'},{key:'n',label:'篇数',num:true},
+    {key:'s1',label:'第1段',num:true},{key:'s2',label:'第2段',num:true},
+    {key:'s3',label:'第3段',num:true},{key:'s4',label:'第4段',num:true},
+    {key:'trend',label:'首末变化',num:true}
+  ],rows);
+})();
+
+
+
+
+
+// 主题
+(function(){
+  const T=D.themes.slice().sort(function(a,b){return a.avgRead-b.avgRead});
+  CT.hbar('c-theme',{y:T.map(function(d){return d.name}),left:112,right:110,
+    tip:function(p){const d=T[p.dataIndex];
+      return d.name+'<br/>篇数 '+d.cnt+' ｜ 篇均阅读 '+fmt(d.avgRead)+'<br/>篇均分享 '+d.avgShare+' ｜ 完读率 '+pct(d.comp);},
+    series:[{type:'bar',data:T.map(function(d){return d.avgRead}),barWidth:'54%',
+      itemStyle:{color:function(p){return T[p.dataIndex].name.indexOf('招募')>=0?C.clay:C.olive},borderRadius:[0,3,3,0]},
+      label:{show:true,position:'right',fontSize:10.5,color:C.muted,
+        formatter:function(p){const d=T[p.dataIndex];return fmt(d.avgRead)+' / '+d.cnt+'篇 / 完读'+Math.round(d.comp*100)+'%'}}}]});
+})();
+
+
+
+
+// ===== 正文分析 =====
+const FT=D.ft;
+
+// 相关性
+(function(){
+  const K=FT.corr.slice().sort(function(a,b){return a.r-b.r});
+  CT.mk('c-corr',{tooltip:{...CT.TT(),formatter:function(p){const d=K[p.dataIndex];return d.k+'<br/>与完读率相关 '+d.r.toFixed(2)+'<br/>与阅读量相关 '+d.rRead.toFixed(2)}},
+    grid:{left:78,right:52,top:18,bottom:26},
+    xAxis:{type:'value',min:-0.6,max:0.6,...CT.AX()},
+    yAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11}},
+    series:[{type:'bar',data:K.map(function(d){return d.r}),barWidth:'58%',
+      itemStyle:{color:function(p){return K[p.dataIndex].r>=0?C.olive:C.clay},
+        borderRadius:function(p){return K[p.dataIndex].r>=0?[0,3,3,0]:[3,0,0,3]}},
+      label:{show:true,position:function(p){return K[p.dataIndex].r>=0?'right':'left'},fontSize:10.5,color:C.muted,
+        formatter:function(p){return (p.value>0?'+':'')+p.value.toFixed(2)}},
+      markLine:{silent:true,symbol:'none',data:[{xAxis:0}],lineStyle:{color:C.brown,width:1}}}]});
+})();
+
+// 篇幅 vs 完读
+(function(){
+  const L=FT.lengthDist;
+  CT.combo('c-len2',{x:L.map(function(d){return d.k}),yName:'篇均阅读',y2Name:'完读率',y2Fmt:'{value}%',
+    series:[
+      {name:'篇均阅读',type:'bar',data:L.map(function(d){return d.avg}),barWidth:'46%',
+       itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10,color:C.muted,formatter:function(p){return fmt(p.value)}}},
+      {name:'完读率',type:'line',yAxisIndex:1,data:L.map(function(d){return +(d.comp*100).toFixed(1)}),smooth:true,
+       lineStyle:{width:2.6,color:C.clay},itemStyle:{color:C.clay},symbolSize:7,label:{show:true,fontSize:10,color:C.clay,formatter:'{c}%'}}
+    ]});
+})();
+
+// 密度分档
+(function(){
+  const K=FT.densityBands;
+  CT.combo('c-densband',{x:K.map(function(d){return d.k}),yName:'完读率',y2Name:'篇均阅读',y2Fmt:'{value}',
+    series:[
+      {name:'完读率',type:'bar',data:K.map(function(d){return +(d.comp*100).toFixed(1)}),barWidth:'46%',
+       itemStyle:{color:C.olive,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:11,color:C.brown,formatter:'{c}%'}},
+      {name:'篇均阅读',type:'line',yAxisIndex:1,data:K.map(function(d){return d.avg}),smooth:true,
+       lineStyle:{width:2,color:C.clay,type:'dashed'},itemStyle:{color:C.clay},symbolSize:5}
+    ]});
+})();
+
+// 密度年度
+(function(){
+  const K=FT.densityYear;
+  CT.mk('c-densyear',{tooltip:{trigger:'axis',...CT.TT()},legend:{top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:52,right:56,top:32,bottom:28},
+    xAxis:{type:'category',data:K.map(function(d){return d.y+'年'}),...CT.AX(),splitLine:{show:false}},
+    yAxis:[{type:'value',name:'密度',...CT.AX(),splitLine:{show:false}},
+           {type:'value',name:'完读率',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX(),splitLine:{show:false}}],
+    series:[
+      {name:'中位数字密度',type:'bar',data:K.map(function(d){return d.dens}),barWidth:'40%',
+       itemStyle:{color:C.wheat,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:11,color:C.brown,formatter:'{c}'}},
+      {name:'完读率',type:'line',yAxisIndex:1,data:K.map(function(d){return +(d.comp*100).toFixed(1)}),smooth:true,
+       lineStyle:{width:2.6,color:C.clay},itemStyle:{color:C.clay},symbolSize:7,label:{show:true,fontSize:10,color:C.clay,formatter:'{c}%'}}
+    ]});
+})();
+
+// 二维矩阵
+(function(){
+  const M=FT.matrix, data=[]; let mx=0;
+  M.rows.forEach(function(r,i){M.cols.forEach(function(c,j){const v=M.data[i][j];
+    if(v!=null){data.push([j,i,v]); if(v>mx)mx=v;}})});
+  CT.mk('c-matrix',{tooltip:{...CT.TT(),formatter:function(p){return '篇幅 '+M.rows[p.value[1]]+'<br/>密度 '+M.cols[p.value[0]]+'/千字<br/>完读率 '+(p.value[2]*100).toFixed(0)+'%'}},
+    grid:{left:74,right:24,top:26,bottom:52},
+    xAxis:{type:'category',data:M.cols,...CT.AX(),splitArea:{show:true},splitLine:{show:false}},
+    yAxis:{type:'category',data:M.rows,...CT.AX(),splitArea:{show:true},splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11}},
+    visualMap:{min:0.2,max:0.55,calculable:true,orient:'horizontal',left:'center',bottom:0,itemHeight:70,
+      textStyle:{color:C.muted,fontSize:10},inRange:{color:['#f3f1e6','#d6c690','#9aa07a','#66702f','#3d3b2e']}},
+    series:[{type:'heatmap',data:data,label:{show:true,fontSize:11,color:'#2f2e26',formatter:function(p){return (p.value[2]*100).toFixed(0)+'%'}},
+      itemStyle:{borderColor:'#fbfaf5',borderWidth:2}}]});
+})();
+
+// 栏目散点
+
+
+// 开场
+(function(){
+  const K=FT.opener;
+  CT.combo('c-opener',{x:K.map(function(d){return d.k}),yName:'完读率',y2Name:'篇均阅读',y2Fmt:'{value}',
+    series:[
+      {name:'完读率',type:'bar',data:K.map(function(d){return +(d.comp*100).toFixed(1)}),barWidth:'36%',
+       itemStyle:{color:C.olive,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:12,color:C.brown,formatter:'{c}%'}},
+      {name:'篇均阅读',type:'line',yAxisIndex:1,data:K.map(function(d){return d.read}),smooth:true,
+       lineStyle:{width:2,color:C.clay},itemStyle:{color:C.clay},symbolSize:6}
+    ]});
+})();
+
+// 重复度
+(function(){
+  const K=FT.dup.bands;
+  CT.mk('c-dup',{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return '最大相似度 '+d.k+'<br/>'+d.n+' 篇（'+(d.n/FT.n*100).toFixed(0)+'%）'}},
+    grid:{left:52,right:26,top:26,bottom:32},
+    xAxis:{type:'category',data:K.map(function(d){return d.k}),...CT.AX(),splitLine:{show:false}},
+    yAxis:{type:'value',...CT.AX()},
+    series:[{type:'bar',data:K.map(function(d){return d.n}),barWidth:'46%',
+      itemStyle:{color:function(p){return p.dataIndex>=2?C.clay:C.sage},borderRadius:[3,3,0,0]},
+      label:{show:true,position:'top',fontSize:11,color:C.brown,formatter:function(p){return p.value+' 篇'}}}]});
+})();
+
+// 正文词频
+(function(){
+  const K=FT.wordTop.slice(0,20).reverse();
+  CT.hbar('c-words',{y:K.map(function(d){return d.w}),left:66,right:60,
+    tip:function(p){const d=K[p.dataIndex];return d.w+'：'+d.n+' 次'},
+    series:[{type:'bar',data:K.map(function(d){return d.n}),barWidth:'60%',
+      itemStyle:{color:C.olive,borderRadius:[0,3,3,0]},
+      label:{show:true,position:'right',fontSize:10,color:C.muted,formatter:function(p){return fmt(p.value)}}}]});
+})();
+
+// 用词兴衰
+(function(){
+  const up=FT.wordShift.up, dn=FT.wordShift.down;
+  const all=up.map(function(d){return {w:d.w,v:d.d,t:'up'}}).concat(dn.map(function(d){return {w:d.w,v:-d.d,t:'down'}}))
+    .sort(function(a,b){return b.v-a.v});
+  CT.mk('c-wordshift',{tooltip:{...CT.TT(),formatter:function(p){const d=all[p.dataIndex];return '「'+d.w+'」'+(d.t==='up'?'上升':'下降')+' '+Math.abs(d.v).toFixed(1)+' 次/万字'}},
+    grid:{left:74,right:44,top:18,bottom:26},
+    xAxis:{type:'value',...CT.AX(),axisLabel:{formatter:function(v){return Math.abs(v)},color:C.muted,fontSize:10}},
+    yAxis:{type:'category',data:all.map(function(d){return d.w}),...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:11}},
+    series:[{type:'bar',data:all.map(function(d){return d.v}),barWidth:'60%',
+      itemStyle:{color:function(p){return all[p.dataIndex].v>0?C.olive:C.clay},
+        borderRadius:function(p){return all[p.dataIndex].v>0?[0,3,3,0]:[3,0,0,3]}},
+      label:{show:true,position:function(p){return all[p.dataIndex].v>0?'right':'left'},fontSize:10,color:C.muted,
+        formatter:function(p){return Math.abs(p.value).toFixed(1)}}}]});
+})();
+
+// 原创标注率
+(function(){
+  const K=FT.origYear;
+  CT.mk('c-orig',{tooltip:{trigger:'axis',...CT.TT(),formatter:function(p){const d=K[p[0].dataIndex];return d.y+' 年<br/>原创 '+p[0].value+'%<br/>当年 '+d.n+' 篇'}},
+    grid:{left:52,right:30,top:22,bottom:30},
+    xAxis:{type:'category',data:K.map(function(d){return d.y+'年'}),...CT.AX(),splitLine:{show:false}},
+    yAxis:{type:'value',axisLabel:{formatter:'{value}%',color:C.muted,fontSize:10},...CT.AX()},
+    series:[{type:'bar',data:K.map(function(d){return +(d.rate*100).toFixed(0)}),barWidth:'40%',
+      itemStyle:{color:function(p){return K[p.dataIndex].rate>0?C.olive:C.clay},borderRadius:[3,3,0,0]},
+      label:{show:true,position:'top',fontSize:12,color:C.brown,formatter:'{c}%'}}]});
+})();
+
+
+// 招募类 vs 全站
+(function(){
+  const R=D.recruit, K=D.kpi;
+  CT.mk('c-recruit2',{tooltip:{trigger:'axis',...CT.TT()},
+    legend:{data:['招募类','全站平均'],top:0,textStyle:{color:C.muted,fontSize:11}},
+    grid:{left:56,right:56,top:34,bottom:48},
+    xAxis:{type:'category',data:['篇均阅读','中位阅读','完读率(×100)','分享率(×1000)'],...CT.AX(),splitLine:{show:false},axisLabel:{color:C.brown,fontSize:10.5}},
+    yAxis:[{type:'value',...CT.AX()},{type:'value',...CT.AX(),splitLine:{show:false}}],
+    series:[
+      {name:'招募类',type:'bar',barWidth:'34%',data:[R.avg,R.median,Math.round(R.comp*100),Math.round(R.shareRate*1000)],
+       itemStyle:{color:C.clay,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10.5,color:C.clay}},
+      {name:'全站平均',type:'bar',barWidth:'34%',data:[K.avgRead,K.medianRead,Math.round(K.avgComp*100),64],
+       itemStyle:{color:C.sage,borderRadius:[3,3,0,0]},label:{show:true,position:'top',fontSize:10.5,color:C.muted}}
+    ]});
+})();
+
+
+
+(function(){
+  const items=[
+    {i:'01',h:'选题：行业经验与方法论已成主力，人物对话退场',p:'「行业经验」从 19.7% 涨到 26.4%，是唯一持续扩张的题材；「方法论」13.5%→20%。相反「人物对话」从 21.3% 缩到 6.4%，「社会议题」从 4.5% 掉到 2.1% 且篇均从 2,006 跌到 785。',e:'行业经验 19.7%→<b>26.4%</b> ｜ 人物对话 21.3%→6.4% ｜ 社会议题 2,006→785'},
+    {i:'02',h:'标题：「机构 + 人名 + 冒号」是唯一稳定的高流量结构',p:'97 篇，篇均 1,970、分享 165、涨粉 25.8，三项全部领先，是全站均值 1,397 的 1.41 倍。长度上 26-30 字最优（1,545），16-20 字只有 1,135。',e:'机构+对话 <b>1,970</b> ｜ 26-30 字 1,545 ｜ 16-20 字 1,135'},
+    {i:'03',h:'正文：完读率由「信息密度」决定，不由「长度」决定',p:'每千字数字个数与完读率相关 +0.48、字数 −0.51。每千字 12 个数字以上的文章完读率 47%，1-3 个只有 25%；短而实 54%，长而空 24%。但数字密度四年从 5.73 降到 3.77，高密度内容占比 61%→39%——这是 2026 完读率下滑的主因之一。',e:'每千字数字 <b>+0.48</b> ｜ 字数 −0.51 ｜ 密度 5.73→3.77'},
+    {i:'04',h:'三分之一的稿子与另一篇高度相似',p:'相似度 >0.6 的占 33%，>0.8 的 67 篇，>0.9 的 42 篇（同题重发 16 + 换题重发 26）。换题重发是隐藏形式：《南方周末压箱底…》→《5年现象级…》→《10w+江湖在变天…》同一篇换三个标题。',e:'相似度 >0.6 占 <b>33%</b> ｜ 换题重发 26 篇'}
+  ];
+  document.getElementById('concl').innerHTML=items.map(function(o){
+    return '<div class="cc"><div class="idx">FINDING '+o.i+'</div><h4>'+o.h+'</h4><p>'+o.p+'</p><div class="ev">'+o.e+'</div></div>';
+  }).join('');
+})();
+
+
+document.getElementById('kpis').innerHTML=[
+  {k:'文章总数',v:fmt(D.kpi.articles)+' 篇',n:'其中 710 篇有正文'},
+  {k:'全期篇均阅读',v:fmt(D.kpi.avgRead),n:'中位 '+fmt(D.kpi.medianRead)},
+  {k:'完读率',v:pct(D.kpi.avgComp,1),n:'710 篇均值',hi:true},
+  {k:'每千字数字',v:'4.9 个',n:'2023 5.73 → 2026 3.77（−34%）',warn:true}
+].map(function(o){return '<div class="kpi'+(o.hi?' hi':'')+(o.warn?' warn':'')+'"><div class="k">'+o.k+'</div><div class="v">'+o.v+'</div><div class="n">'+o.n+'</div></div>'}).join('');
+
+</script>
+</body>
+</html>

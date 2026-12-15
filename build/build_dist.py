@@ -14,8 +14,8 @@ LEDE = ('把传播拆成两段看，问题立刻清楚：<b>愿意转发的人�
         '<b>但转发出去的传播力在腰斩</b>（每次分享带来的阅读 8.56→5.00，-42%）。'
         '这解释了为什么朋友圈渠道四年从 30.2% 掉到 12.5%。优化重点不是"求转发"，而是"转发后凭什么让人点进来"。')
 
-body = common.head('03-distribution.html','传播结构与爆文窗口 · 深度训练营','Module 03 / Distribution & Hit Windows',
-  '传播结构：两段论与爆文红利','723 篇 ｜ 传播字段仅 2023-01~2025-10（552 篇）｜ 渠道流量覆盖 1,444 天', LEDE)
+body = common.head('03-distribution.html','传播分析 · 深度训练营','Module 03 / Distribution Analysis',
+  '传播分析：两段论与爆文红利','723 篇 ｜ 传播字段仅 2023-01~2025-10（552 篇）｜ 渠道流量覆盖 1,444 天', LEDE)
 
 body += '''
 <div class="kpis" id="kpis"></div>

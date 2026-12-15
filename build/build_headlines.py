@@ -13,8 +13,8 @@ LEDE = ('723 个标题拆下来，真正稳定有效的只有一件事：<b>把"
         '26-30 字比 16-20 字多拿 <b>36%</b> 阅读。反过来，省略号标题篇均只剩 721，约为均值的一半。'
         '需要提醒：这些是相关性，部分元素与栏目强绑定，文中标注了哪些经过分层检验。')
 
-body = common.head('01-headlines.html','标题工程学 · 深度训练营内容分析','Module 01 / Headline Engineering',
-  '标题工程学：什么标题带来流量','723 个标题 ｜ 2023-01 — 2026-12 ｜ 指标：篇均阅读、分享、涨粉、完读率', LEDE)
+body = common.head('01-headlines.html','标题分析 · 深度训练营','Module 01 / Headline Analysis',
+  '标题分析：什么标题带来流量','723 个标题 ｜ 2023-01 — 2026-12 ｜ 指标：篇均阅读、分享、涨粉、完读率', LEDE)
 
 body += '''
 <div class="kpis" id="kpis"></div>
@@ -53,7 +53,7 @@ body += '''
   <div class="sec-h"><h2>四、高流量标题实例</h2><span class="tag">案例</span><span class="desc">四年阅读 TOP 20</span></div>
   <div class="card">
     <div class="tbl-wrap"><table id="t-top" class="dt"><thead></thead><tbody></tbody></table></div>
-    <div class="note">TOP20 中 12 篇为「机构/人名 + 冒号」的对话体，5 篇为招募或招聘类，3 篇为社会议题复盘。完读率低于 15% 的用红色标注。</div>
+    <div class="note">TOP20 中 9 篇为人物对话与栏目稿，6 篇为社会议题与事件复盘，5 篇为招募或招聘类。完读率低于 15% 的用红色标注。</div>
   </div>
 </section>
 
@@ -69,7 +69,7 @@ const kp=[
   {k:'全站篇均阅读', v:fmt(D.kpi.avgRead), n:'723 篇基准'},
   {k:'最优结构篇均', v:'1,970', n:'机构+人名+冒号，97 篇', hi:true},
   {k:'26-30 字最优', v:'1,545', n:'比 16-20 字高 36%', hi:true},
-  {k:'省略号标题', v:'623', n:'仅均值的 48%', warn:true}
+  {k:'省略号标题', v:'721', n:'仅均值的 52%', warn:true}
 ];
 document.getElementById('kpis').innerHTML=kp.map(function(o){
   return '<div class="kpi'+(o.hi?' hi':'')+(o.warn?' warn':'')+'"><div class="k">'+o.k+'</div><div class="v">'+o.v+'</div><div class="n">'+o.n+'</div></div>';

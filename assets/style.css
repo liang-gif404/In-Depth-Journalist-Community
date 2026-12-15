@@ -86,4 +86,34 @@ tbody tr:hover{background:#f3f1e6}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 footer b{color:var(--ink)}
 footer a{color:var(--olive)}
-@media(max-width:640px){h1{font-size:21px}.chart{height:250px}body{padding:0 12px 48px}.nav{margin:0 -12px 20px;padding:0 12px}}
+@media(max-width:640px){
+  h1{font-size:21px}
+  .chart,.chart.tall{height:250px}
+  body{padding:0 12px 48px}
+  .nav{margin:0 -12px 20px;padding:0 12px}
+  .g2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .mods{grid-template-columns:1fr}
+  .subnav{top:52px;margin:0 0 18px;padding:0}
+  .tbl-wrap{overflow-x:auto}
+  table{font-size:12px}
+}
+
+/* 页内二级导航 */
+.subnav{position:sticky;top:52px;z-index:40;background:rgba(232,229,214,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px 22px;padding:0 20px}
+.subnav-in{max-width:1320px;margin:0 auto;display:flex;gap:6px;align-items:center;height:40px;overflow-x:auto}
+.subnav a{font-size:12.5px;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.subnav a:hover{background:#f3f1e6;color:var(--olive)}
+.subnav .lab{font-size:11px;color:var(--clay);letter-spacing:.1em;margin-right:4px}
+section[id]{scroll-margin-top:110px}
+
+/* 移动端覆盖（置于文件末尾，确保优先级） */
+@media(max-width:640px){
+  .subnav{margin:0 0 16px;padding:0;top:52px}
+  .subnav-in{height:36px}
+  .subnav a{font-size:12px;padding:4px 8px}
+}
+
+/* 防止宽表格（如年度全景表）撑破网格列 */
+.grid > *, .card{min-width:0}
+.tbl-wrap{width:100%; max-width:100%; overflow-x:auto}
