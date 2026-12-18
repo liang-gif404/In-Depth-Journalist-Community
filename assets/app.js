@@ -11,7 +11,45 @@ const SCOPES={core:'原创采写',orig:'原创内容（采写+运营）',nonad:'
 const pages=[['index.html','整体总览','01'],['01-editorial.html','内容研究','02'],['02-distribution.html','传播分析','03'],['03-audience.html','读者画像','04'],['04-operations.html','运营分析','05'],['05-industry.html','行业观察','06'],['07-knowledge.html','采编知识','07']];
 const REVISED_THEME={"all":[{"label":"采编方法与复盘","n":158,"read":249736,"avg":1581,"median":1118.5,"fans":2715,"share":21466,"fanRate":10.87,"shareRate":8.6,"comp":24.15,"compN":158,"compZero":1,"open":null,"openN":0},{"label":"媒体人与行业","n":144,"read":214197,"avg":1487,"median":null,"fans":2464,"share":15743,"fanRate":11.5,"shareRate":7.35,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"其他内容","n":42,"read":22688,"avg":540,"median":452.5,"fans":155,"share":1352,"fanRate":6.83,"shareRate":5.96,"comp":29.62,"compN":42,"compZero":0,"open":null,"openN":0},{"label":"职业与成长","n":58,"read":115475,"avg":1991,"median":1709.5,"fans":1009,"share":6632,"fanRate":8.74,"shareRate":5.74,"comp":28.17,"compN":58,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":48,"read":59870,"avg":1247,"median":815.0,"fans":378,"share":3553,"fanRate":6.31,"shareRate":5.93,"comp":33.18,"compN":48,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":20,"read":66390,"avg":3320,"median":2295.0,"fans":789,"share":5005,"fanRate":11.88,"shareRate":7.54,"comp":27.58,"compN":20,"compZero":0,"open":null,"openN":0}],"2023":[{"label":"媒体人与行业","n":54,"read":65330,"avg":1210,"median":null,"fans":648,"share":4896,"fanRate":9.92,"shareRate":7.49,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"采编方法与复盘","n":38,"read":57453,"avg":1512,"median":1162.0,"fans":559,"share":4532,"fanRate":9.73,"shareRate":7.89,"comp":24.93,"compN":38,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":32,"read":31561,"avg":986,"median":724.5,"fans":237,"share":1983,"fanRate":7.51,"shareRate":6.28,"comp":34.23,"compN":32,"compZero":0,"open":null,"openN":0},{"label":"其他内容","n":14,"read":6753,"avg":482,"median":419.0,"fans":73,"share":469,"fanRate":10.81,"shareRate":6.95,"comp":30.93,"compN":14,"compZero":0,"open":null,"openN":0},{"label":"职业与成长","n":15,"read":27693,"avg":1846,"median":941,"fans":339,"share":1872,"fanRate":12.24,"shareRate":6.76,"comp":27.99,"compN":15,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":9,"read":31073,"avg":3453,"median":2602,"fans":410,"share":2134,"fanRate":13.19,"shareRate":6.87,"comp":31.13,"compN":9,"compZero":0,"open":null,"openN":0}],"2024":[{"label":"采编方法与复盘","n":46,"read":58752,"avg":1277,"median":1007.0,"fans":359,"share":5396,"fanRate":6.11,"shareRate":9.18,"comp":24.88,"compN":46,"compZero":0,"open":null,"openN":0},{"label":"媒体人与行业","n":41,"read":58638,"avg":1430,"median":null,"fans":289,"share":3792,"fanRate":4.93,"shareRate":6.47,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"社会与生活","n":13,"read":24240,"avg":1865,"median":995,"fans":98,"share":1230,"fanRate":4.04,"shareRate":5.07,"comp":30.63,"compN":13,"compZero":0,"open":null,"openN":0},{"label":"其他内容","n":2,"read":1496,"avg":748,"median":748.0,"fans":5,"share":69,"fanRate":3.34,"shareRate":4.61,"comp":18.48,"compN":2,"compZero":0,"open":null,"openN":0},{"label":"职业与成长","n":7,"read":12883,"avg":1840,"median":1884,"fans":74,"share":805,"fanRate":5.74,"shareRate":6.25,"comp":33.83,"compN":7,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":6,"read":20875,"avg":3479,"median":1892.0,"fans":152,"share":1787,"fanRate":7.28,"shareRate":8.56,"comp":24.53,"compN":6,"compZero":0,"open":null,"openN":0}],"2025":[{"label":"采编方法与复盘","n":37,"read":76709,"avg":2073,"median":1107,"fans":969,"share":6401,"fanRate":12.63,"shareRate":8.34,"comp":26.48,"compN":37,"compZero":0,"open":null,"openN":0},{"label":"其他内容","n":14,"read":8211,"avg":586,"median":566.0,"fans":47,"share":537,"fanRate":5.72,"shareRate":6.54,"comp":32.03,"compN":14,"compZero":0,"open":null,"openN":0},{"label":"媒体人与行业","n":28,"read":54518,"avg":1947,"median":null,"fans":1015,"share":4426,"fanRate":18.62,"shareRate":8.12,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"职业与成长","n":17,"read":34065,"avg":2004,"median":1771,"fans":317,"share":1843,"fanRate":9.31,"shareRate":5.41,"comp":32.68,"compN":17,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":4,"read":13790,"avg":3448,"median":2357.5,"fans":223,"share":1054,"fanRate":16.17,"shareRate":7.64,"comp":22.65,"compN":4,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":1,"read":1682,"avg":1682,"median":1682,"fans":23,"share":189,"fanRate":13.67,"shareRate":11.24,"comp":34.7,"compN":1,"compZero":0,"open":null,"openN":0}],"2026":[{"label":"采编方法与复盘","n":37,"read":56822,"avg":1536,"median":1146,"fans":828,"share":5137,"fanRate":14.57,"shareRate":9.04,"comp":20.12,"compN":37,"compZero":1,"open":null,"openN":0},{"label":"职业与成长","n":19,"read":40834,"avg":2149,"median":1862,"fans":279,"share":2112,"fanRate":6.83,"shareRate":5.17,"comp":22.19,"compN":19,"compZero":0,"open":null,"openN":0},{"label":"媒体人与行业","n":21,"read":35711,"avg":1701,"median":null,"fans":512,"share":2629,"fanRate":14.34,"shareRate":7.36,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"其他内容","n":12,"read":6228,"avg":519,"median":392.5,"fans":30,"share":277,"fanRate":4.82,"shareRate":4.45,"comp":27.13,"compN":12,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":2,"read":2387,"avg":1194,"median":1193.5,"fans":20,"share":151,"fanRate":8.38,"shareRate":6.33,"comp":32.15,"compN":2,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":1,"read":652,"avg":652,"median":652,"fans":4,"share":30,"fanRate":6.13,"shareRate":4.6,"comp":33.6,"compN":1,"compZero":0,"open":null,"openN":0}]};
 const chartInstances=[];
-function mk(id,opt){const el=document.getElementById(id); if(!el||!window.echarts) return; let c=echarts.getInstanceByDom(el); if(!c) c=echarts.init(el); if(opt.grid&&!Array.isArray(opt.grid)&&['ds-seo-year','ed-opener','op-monthly'].includes(id)){opt.grid.containLabel=true;} c.setOption(opt,true); if(!chartInstances.includes(c))chartInstances.push(c);}
+// Narrow-screen layout only: retain plotting room for dense charts and allow local touch scrolling.
+const MOBILE_CHART_WIDTHS={
+  'ed-matrix':480,'ed-heat':390,'ed-life':480,'ed-titletypes':440,'ed-titlelen':420,
+  'ed-length':400,'ed-corr':420,'ed-model':450,'ed-shift':390,'ed-term':410,
+  'ed-punct':420,'ed-density':390,'ed-densmatrix':430,'ed-opener':480,
+  'ed-pareto':520,'ed-theme':440,'ed-series':400,'ed-forms':420,
+  'ds-channel':460,'ds-monthly':650,'ds-hits':360,'au-fan':420,
+  'op-phases':420,'op-weekcal':700,'op-monthly':720,'in-topic':440
+};
+const mobileChartQuery=window.matchMedia('(max-width:600px)');
+const chartOriginalOptions=new WeakMap();
+function prepareChartFrame(el,id){
+  const w=MOBILE_CHART_WIDTHS[id]; if(!w||el.parentElement.classList.contains('chart-mobile-frame'))return;
+  const frame=document.createElement('div');frame.className='chart-mobile-frame';
+  frame.style.setProperty('--chart-mobile-width',w+'px');
+  const hint=document.createElement('div');hint.className='chart-touch-hint';hint.textContent='左右滑动查看完整图表 · 点击数据查看详情';hint.hidden=true;
+  el.before(hint,frame);frame.appendChild(el);
+  const check=()=>{hint.hidden=!(mobileChartQuery.matches&&frame.clientWidth>0&&el.offsetWidth>frame.clientWidth+1);};
+  if(window.ResizeObserver){const ro=new ResizeObserver(check);ro.observe(el);ro.observe(frame);}
+  mobileChartQuery.addEventListener('change',check);check();
+}
+function mobileChartOption(opt,el){
+  if(!mobileChartQuery.matches)return opt;
+  const tip=opt.tooltip;
+  if(!tip)return opt;
+  return {...opt,tooltip:{...tip,triggerOn:window.matchMedia('(pointer:coarse)').matches?'click':'mousemove|click',position:tip.position||((point,params,dom,rect,size)=>{
+    const frame=el.parentElement,scroll=frame.classList.contains('chart-mobile-frame')?frame.scrollLeft:0;
+    const visible=frame.classList.contains('chart-mobile-frame')?frame.clientWidth:el.clientWidth;
+    const x=Math.max(scroll+3,Math.min(point[0]+10,scroll+visible-size.contentSize[0]-3));
+    const y=Math.max(3,Math.min(point[1]-size.contentSize[1]-9,el.clientHeight-size.contentSize[1]-3));
+    return [x,y];
+  }),extraCssText:(tip.extraCssText||'')+';max-width:min(290px,82vw);white-space:normal;overflow-wrap:anywhere;line-height:1.5;',textStyle:{...tip.textStyle,fontSize:12}}};
+}
+mobileChartQuery.addEventListener('change',()=>requestAnimationFrame(()=>chartInstances.forEach(c=>{
+  if(c.isDisposed()||!c.getDom().isConnected)return;
+  const opt=chartOriginalOptions.get(c);if(opt){c.resize();c.setOption(mobileChartOption(opt,c.getDom()),true);}
+})));
+
+function mk(id,opt){const el=document.getElementById(id); if(!el||!window.echarts) return; prepareChartFrame(el,id); let c=echarts.getInstanceByDom(el); if(!c) c=echarts.init(el); if(opt.grid&&!Array.isArray(opt.grid)&&['ds-seo-year','ed-opener','op-monthly'].includes(id)){opt.grid.containLabel=true;} chartOriginalOptions.set(c,opt); c.setOption(mobileChartOption(opt,c.getDom()),true); if(!chartInstances.includes(c))chartInstances.push(c);}
 window.addEventListener('resize',()=>chartInstances.forEach(c=>{try{if(!c.isDisposed()&&c.getDom().isConnected)c.resize()}catch(e){}}));
 function ax(o){return Object.assign({axisLine:{lineStyle:{color:C.line}},axisTick:{show:false},axisLabel:{color:C.muted,fontSize:12},splitLine:{lineStyle:{color:'#eceae0'}}},o||{});}
 function tt(o){return Object.assign({backgroundColor:'#fbfaf5',borderColor:C.line,borderWidth:1,textStyle:{color:'#3d3b2e',fontSize:13},confine:true},o||{});}
@@ -53,6 +91,9 @@ const GLOSS=[
 function renderShell(){
   const rp=document.body.dataset.page; const page=rp.indexOf('.html')>=0?rp:rp+'.html';
   $('#nav').innerHTML=pages.map(p=>'<a href="'+p[0]+'" class="'+(p[0]===page?'on':'')+'">'+p[1]+'</a>').join('');
+  const mobileNav=document.createElement('div');mobileNav.className='mobile-navigation';
+  mobileNav.innerHTML='<b>深度训练营 · 内容观察</b><select aria-label="切换研究栏目">'+pages.map(p=>'<option value="'+p[0]+'"'+(p[0]===page?' selected':'')+'>'+p[1]+'</option>').join('')+(page==='06-method.html'?'<option value="06-method.html" selected>说明</option>':'')+'</select>';
+  $('#nav').appendChild(mobileNav);mobileNav.querySelector('select').onchange=e=>{location.href=e.target.value;};
   const g=$('#glossary'); if(g) g.innerHTML='<details class="gloss"><summary>名词速查：看不懂指标名，点这里展开</summary><div class="g-body">'+GLOSS.map(x=>'<div><b>'+x[0]+'</b>：'+x[1]+'</div>').join('')+'</div></details>';
   if(!document.getElementById('readbar')){const d=document.createElement('div');d.id='readbar';document.body.appendChild(d);}
   if(!document.getElementById('totop')){const b=document.createElement('button');b.id='totop';b.type='button';b.textContent='顶部';b.setAttribute('aria-label','返回顶部');document.body.appendChild(b);b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});}
@@ -94,6 +135,14 @@ function openArticle(n){
 function setHead(meta,subnav){
   $('#eyebrow').textContent=meta.eyebrow; $('#h1').textContent=meta.h1; $('#sub').innerHTML=meta.sub; $('#lede').innerHTML=meta.lede;
   $('#subnav').innerHTML=subnav&&subnav.length?'<div class="subnav"><div class="subnav-in"><span class="lab">本页</span>'+subnav.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'</div></div>':'';
+  if(subnav&&subnav.length){
+    const mobile=document.createElement('div');mobile.className='mobile-sections';
+    mobile.innerHTML='<label for="mobile-section">本页章节</label><select id="mobile-section"><option value="">选择章节</option>'+subnav.map(s=>'<option value="'+esc(s[0])+'">'+esc(s[1])+'</option>').join('')+'</select>';
+    $('#subnav .subnav').appendChild(mobile);
+    const select=mobile.querySelector('select');
+    if(location.hash&&subnav.some(s=>'#'+s[0]===location.hash))select.value=location.hash.slice(1);
+    select.onchange=()=>{if(select.value)location.hash=select.value;};
+  }
 }
 function hbar(id,cats,vals,opt){opt=opt||{};const max=Math.max.apply(null,vals.map(v=>Math.abs(v)||0))||1;mk(id,{tooltip:tt({trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>'<b>'+cats[p[0].dataIndex]+'</b><br/>'+p[0].marker+opt.name+' '+fmt(p[0].value,opt.dec||0)+(opt.unit||'')}),grid:{left:opt.left||98,right:opt.right||52,top:14,bottom:26},xAxis:ax({type:'value',max:opt.max||undefined,splitNumber:4,axisLabel:{color:C.muted,fontSize:11}}),yAxis:ax({type:'category',data:cats,axisLabel:{color:C.brown,fontSize:12,interval:0},splitLine:{show:false}}),series:[{type:'bar',data:vals,barWidth:'58%',itemStyle:{color:opt.color||C.olive,borderRadius:[0,3,3,0]},label:{show:true,position:'right',fontSize:12,color:C.muted,formatter:p=>fmt(p.value,opt.dec||0)+(opt.unit||'')}}]});}
 
@@ -301,13 +350,16 @@ function renderEditorial(){
     let items=K.map((d,i)=>{const t=(d.n-min)/Math.max(1,max-min);return {w:d.w,n:d.n,size:+(11+t*26).toFixed(1),color:cols[i%cols.length],opacity:+(0.84+t*0.16).toFixed(2)}});
     for(let i=items.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const tmp=items[i];items[i]=items[j];items[j]=tmp;}
     items.sort((a,b)=>b.size-a.size);
-    const W=box.clientWidth||319,H=box.clientHeight||380; const cx=W/2, cy=H/2, RX=W/2-4, RY=H/2-4;
+    if(mobileChartQuery.matches){const scale=Math.min(1,Math.max(.72,box.clientWidth/420));items.forEach(it=>it.size=Math.max(10,it.size*scale));}
+    const W=box.clientWidth||319,H=box.clientHeight||380;cloudWidth=W; const cx=W/2, cy=H/2, RX=W/2-4, RY=H/2-4;
     const placed=[]; const cv=document.createElement('canvas').getContext('2d');
     function fits(x,y,w,h){ if(x-w/2<3||x+w/2>W-3||y-h/2<3||y+h/2>H-3)return false; if(((x-cx)*(x-cx))/(RX*RX)+((y-cy)*(y-cy))/(RY*RY)>0.94) return false; for(const r of placed){ if(Math.abs(x-r.x)<(w+r.w)/2+2 && Math.abs(y-r.y)<(h+r.h)/2+2) return false; } return true; }
     items.forEach(function(it){ cv.font='700 '+it.size+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif'; const tw=cv.measureText(it.w).width, th=it.size*1.1; let best=null; const a0=rnd()*6.28; for(let k=0;k<2600;k++){const rr=k*0.62,ang=a0+k*0.32;const x=cx+Math.cos(ang)*rr*1.12,y=cy+Math.sin(ang)*rr*0.98;if(fits(x,y,tw,th)){best={x:x,y:y};break;}} if(!best)return; placed.push({x:best.x,y:best.y,w:tw,h:th}); const el=document.createElement('span'); el.textContent=it.w; el.title=it.w+'：'+fmt(it.n)+' 次'; el.style.cssText='left:'+best.x.toFixed(1)+'px;top:'+best.y.toFixed(1)+'px;font-size:'+it.size+'px;color:'+it.color+';opacity:'+it.opacity+';font-weight:'+(it.size>=24?700:500)+';transform:translate(-50%,-50%)'; box.appendChild(el); });
     if(placed.length){const lo=Math.min(...placed.map(r=>r.y-r.h/2)),hi=Math.max(...placed.map(r=>r.y+r.h/2));box.querySelectorAll('span').forEach(el=>el.style.top=(parseFloat(el.style.top)-lo+8)+'px');box.style.height=(hi-lo+16)+'px';}
     const wt=document.getElementById('ed-wordtop-table'); if(wt) wt.innerHTML=tableHTML(['词语','出现次数'],K.map(d=>[esc(d.w),fmt(d.n)]));
   }
+  let cloudWidth=0,cloudTimer;
+  window.addEventListener('resize',()=>{const box=document.getElementById('ed-cloud');if(!box||box.clientWidth===cloudWidth)return;const wasMobile=cloudWidth>0&&cloudWidth<570;cloudWidth=box.clientWidth;if(!mobileChartQuery.matches&&!wasMobile)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(drawCloud,120);});
   function drawLang(){
     drawCloud();
     const sh=X.wordShift||{up:[],down:[]};
