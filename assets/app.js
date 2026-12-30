@@ -11,44 +11,150 @@ const SCOPES={core:'原创采写',orig:'原创内容（采写+运营）',nonad:'
 const pages=[['index.html','整体总览','01'],['01-editorial.html','内容研究','02'],['02-distribution.html','传播分析','03'],['03-audience.html','读者画像','04'],['04-operations.html','运营分析','05'],['05-industry.html','行业观察','06'],['07-knowledge.html','采编知识','07']];
 const REVISED_THEME={"all":[{"label":"采编方法与复盘","n":158,"read":249736,"avg":1581,"median":1118.5,"fans":2715,"share":21466,"fanRate":10.87,"shareRate":8.6,"comp":24.15,"compN":158,"compZero":1,"open":null,"openN":0},{"label":"媒体人与行业","n":144,"read":214197,"avg":1487,"median":null,"fans":2464,"share":15743,"fanRate":11.5,"shareRate":7.35,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"其他内容","n":42,"read":22688,"avg":540,"median":452.5,"fans":155,"share":1352,"fanRate":6.83,"shareRate":5.96,"comp":29.62,"compN":42,"compZero":0,"open":null,"openN":0},{"label":"职业与成长","n":58,"read":115475,"avg":1991,"median":1709.5,"fans":1009,"share":6632,"fanRate":8.74,"shareRate":5.74,"comp":28.17,"compN":58,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":48,"read":59870,"avg":1247,"median":815.0,"fans":378,"share":3553,"fanRate":6.31,"shareRate":5.93,"comp":33.18,"compN":48,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":20,"read":66390,"avg":3320,"median":2295.0,"fans":789,"share":5005,"fanRate":11.88,"shareRate":7.54,"comp":27.58,"compN":20,"compZero":0,"open":null,"openN":0}],"2023":[{"label":"媒体人与行业","n":54,"read":65330,"avg":1210,"median":null,"fans":648,"share":4896,"fanRate":9.92,"shareRate":7.49,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"采编方法与复盘","n":38,"read":57453,"avg":1512,"median":1162.0,"fans":559,"share":4532,"fanRate":9.73,"shareRate":7.89,"comp":24.93,"compN":38,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":32,"read":31561,"avg":986,"median":724.5,"fans":237,"share":1983,"fanRate":7.51,"shareRate":6.28,"comp":34.23,"compN":32,"compZero":0,"open":null,"openN":0},{"label":"其他内容","n":14,"read":6753,"avg":482,"median":419.0,"fans":73,"share":469,"fanRate":10.81,"shareRate":6.95,"comp":30.93,"compN":14,"compZero":0,"open":null,"openN":0},{"label":"职业与成长","n":15,"read":27693,"avg":1846,"median":941,"fans":339,"share":1872,"fanRate":12.24,"shareRate":6.76,"comp":27.99,"compN":15,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":9,"read":31073,"avg":3453,"median":2602,"fans":410,"share":2134,"fanRate":13.19,"shareRate":6.87,"comp":31.13,"compN":9,"compZero":0,"open":null,"openN":0}],"2024":[{"label":"采编方法与复盘","n":46,"read":58752,"avg":1277,"median":1007.0,"fans":359,"share":5396,"fanRate":6.11,"shareRate":9.18,"comp":24.88,"compN":46,"compZero":0,"open":null,"openN":0},{"label":"媒体人与行业","n":41,"read":58638,"avg":1430,"median":null,"fans":289,"share":3792,"fanRate":4.93,"shareRate":6.47,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"社会与生活","n":13,"read":24240,"avg":1865,"median":995,"fans":98,"share":1230,"fanRate":4.04,"shareRate":5.07,"comp":30.63,"compN":13,"compZero":0,"open":null,"openN":0},{"label":"其他内容","n":2,"read":1496,"avg":748,"median":748.0,"fans":5,"share":69,"fanRate":3.34,"shareRate":4.61,"comp":18.48,"compN":2,"compZero":0,"open":null,"openN":0},{"label":"职业与成长","n":7,"read":12883,"avg":1840,"median":1884,"fans":74,"share":805,"fanRate":5.74,"shareRate":6.25,"comp":33.83,"compN":7,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":6,"read":20875,"avg":3479,"median":1892.0,"fans":152,"share":1787,"fanRate":7.28,"shareRate":8.56,"comp":24.53,"compN":6,"compZero":0,"open":null,"openN":0}],"2025":[{"label":"采编方法与复盘","n":37,"read":76709,"avg":2073,"median":1107,"fans":969,"share":6401,"fanRate":12.63,"shareRate":8.34,"comp":26.48,"compN":37,"compZero":0,"open":null,"openN":0},{"label":"其他内容","n":14,"read":8211,"avg":586,"median":566.0,"fans":47,"share":537,"fanRate":5.72,"shareRate":6.54,"comp":32.03,"compN":14,"compZero":0,"open":null,"openN":0},{"label":"媒体人与行业","n":28,"read":54518,"avg":1947,"median":null,"fans":1015,"share":4426,"fanRate":18.62,"shareRate":8.12,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"职业与成长","n":17,"read":34065,"avg":2004,"median":1771,"fans":317,"share":1843,"fanRate":9.31,"shareRate":5.41,"comp":32.68,"compN":17,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":4,"read":13790,"avg":3448,"median":2357.5,"fans":223,"share":1054,"fanRate":16.17,"shareRate":7.64,"comp":22.65,"compN":4,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":1,"read":1682,"avg":1682,"median":1682,"fans":23,"share":189,"fanRate":13.67,"shareRate":11.24,"comp":34.7,"compN":1,"compZero":0,"open":null,"openN":0}],"2026":[{"label":"采编方法与复盘","n":37,"read":56822,"avg":1536,"median":1146,"fans":828,"share":5137,"fanRate":14.57,"shareRate":9.04,"comp":20.12,"compN":37,"compZero":1,"open":null,"openN":0},{"label":"职业与成长","n":19,"read":40834,"avg":2149,"median":1862,"fans":279,"share":2112,"fanRate":6.83,"shareRate":5.17,"comp":22.19,"compN":19,"compZero":0,"open":null,"openN":0},{"label":"媒体人与行业","n":21,"read":35711,"avg":1701,"median":null,"fans":512,"share":2629,"fanRate":14.34,"shareRate":7.36,"comp":null,"compN":null,"compZero":null,"open":null,"openN":0},{"label":"其他内容","n":12,"read":6228,"avg":519,"median":392.5,"fans":30,"share":277,"fanRate":4.82,"shareRate":4.45,"comp":27.13,"compN":12,"compZero":0,"open":null,"openN":0},{"label":"社会与生活","n":2,"read":2387,"avg":1194,"median":1193.5,"fans":20,"share":151,"fanRate":8.38,"shareRate":6.33,"comp":32.15,"compN":2,"compZero":0,"open":null,"openN":0},{"label":"学术与知识","n":1,"read":652,"avg":652,"median":652,"fans":4,"share":30,"fanRate":6.13,"shareRate":4.6,"comp":33.6,"compN":1,"compZero":0,"open":null,"openN":0}]};
 const chartInstances=[];
-// Narrow-screen layout only: retain plotting room for dense charts and allow local touch scrolling.
+// V15: fit short charts to the phone; scroll/expand only the dense charts.
 const MOBILE_CHART_WIDTHS={
-  'ed-matrix':480,'ed-heat':390,'ed-life':480,'ed-titletypes':440,'ed-titlelen':420,
+  'ed-matrix':500,'ed-heat':410,'ed-life':500,'ed-titletypes':440,'ed-titlelen':420,
   'ed-length':400,'ed-corr':420,'ed-model':450,'ed-shift':390,'ed-term':410,
   'ed-punct':420,'ed-density':390,'ed-densmatrix':430,'ed-opener':480,
-  'ed-pareto':520,'ed-theme':440,'ed-series':400,'ed-forms':420,
-  'ds-channel':460,'ds-monthly':650,'ds-hits':360,'au-fan':420,
-  'op-phases':420,'op-weekcal':700,'op-monthly':720,'in-topic':440
+  'ed-pareto':520,'ed-theme':440,'ed-series':480,'ed-forms':420,
+  'ds-monthly':650,'au-fan':420,'op-phases':420,'op-weekcal':700,'op-monthly':720,
+  'in-topic':440
 };
+const EXPAND_CHARTS=new Set(['ed-matrix','ed-heat','ed-life','ed-series','ed-densmatrix','ed-pareto','ds-channel','ds-monthly','op-weekcal','op-monthly','in-topic']);
+const DENSE_TIPS=new Set(['ed-life','ed-series','ds-channel','in-topic']);
 const mobileChartQuery=window.matchMedia('(max-width:600px)');
 const chartOriginalOptions=new WeakMap();
+let expandedChart=null, chartDialog=null;
+function closeExpandedChart(){
+  if(!expandedChart)return;
+  const {frame,placeholder,readout,readoutPlaceholder,button}=expandedChart;
+  placeholder.replaceWith(frame);
+  if(readout&&readoutPlaceholder)readoutPlaceholder.replaceWith(readout);
+  expandedChart=null;
+  if(chartDialog.open)chartDialog.close();
+  document.documentElement.classList.remove('chart-view-open');
+  const inst=echarts.getInstanceByDom(frame.querySelector('.chart'));
+  if(inst&&!inst.isDisposed()){
+    inst.resize();
+    const opt=chartOriginalOptions.get(inst);
+    if(opt)inst.setOption(mobileChartOption(opt,inst.getDom()),true);
+  }
+  button?.focus({preventScroll:true});
+}
+function expandChart(el,button){
+  if(expandedChart)closeExpandedChart();
+  const frame=el.parentElement;
+  if(!frame.classList.contains('chart-mobile-frame'))return;
+  if(!chartDialog){
+    chartDialog=document.createElement('dialog');chartDialog.className='chart-viewer';
+    chartDialog.setAttribute('aria-labelledby','chart-view-title');
+    chartDialog.innerHTML='<div class="chart-view-head"><h3 id="chart-view-title"></h3><button type="button" class="minor-btn" aria-label="关闭放大图表">关闭</button></div><div class="chart-view-body"></div>';
+    document.body.append(chartDialog);
+    chartDialog.querySelector('button').onclick=closeExpandedChart;
+    chartDialog.addEventListener('cancel',e=>{e.preventDefault();closeExpandedChart();});
+    chartDialog.addEventListener('close',()=>{if(expandedChart)closeExpandedChart();});
+  }
+  const placeholder=document.createElement('div');placeholder.style.height=frame.offsetHeight+'px';placeholder.setAttribute('aria-hidden','true');frame.before(placeholder);
+  const readout=frame.nextElementSibling?.classList.contains('chart-readout')?frame.nextElementSibling:null;
+  const readoutPlaceholder=readout?document.createElement('div'):null;
+  if(readout){readoutPlaceholder.style.height=readout.offsetHeight+'px';readoutPlaceholder.setAttribute('aria-hidden','true');readout.before(readoutPlaceholder);}
+  chartDialog.querySelector('h3').textContent=el.closest('.card')?.querySelector('h3')?.textContent||'图表详情';
+  expandedChart={frame,placeholder,readout,readoutPlaceholder,button};
+  const body=chartDialog.querySelector('.chart-view-body');body.replaceChildren(frame);
+  if(readout)body.append(readout);
+  chartDialog.showModal();
+  document.documentElement.classList.add('chart-view-open');
+  const inst=echarts.getInstanceByDom(el);
+  if(inst&&!inst.isDisposed()){
+    inst.resize();
+    const opt=chartOriginalOptions.get(inst);
+    if(opt)inst.setOption(mobileChartOption(opt,el),true);
+  }
+}
 function prepareChartFrame(el,id){
-  const w=MOBILE_CHART_WIDTHS[id]; if(!w||el.parentElement.classList.contains('chart-mobile-frame'))return;
+  const w=MOBILE_CHART_WIDTHS[id],expand=EXPAND_CHARTS.has(id),dense=DENSE_TIPS.has(id);
+  if((!w&&!expand&&!dense)||el.parentElement.classList.contains('chart-mobile-frame'))return;
   const frame=document.createElement('div');frame.className='chart-mobile-frame';
-  frame.style.setProperty('--chart-mobile-width',w+'px');
-  const hint=document.createElement('div');hint.className='chart-touch-hint';hint.textContent='左右滑动查看完整图表 · 点击数据查看详情';hint.hidden=true;
-  el.before(hint,frame);frame.appendChild(el);
-  const check=()=>{hint.hidden=!(mobileChartQuery.matches&&frame.clientWidth>0&&el.offsetWidth>frame.clientWidth+1);};
+  if(w)frame.style.setProperty('--chart-mobile-width',w+'px');
+  const tools=document.createElement('div');tools.className='chart-mobile-tools';tools.hidden=true;
+  const hint=document.createElement('span');hint.className='chart-touch-hint';tools.append(hint);
+  if(expand&&typeof HTMLDialogElement!=='undefined'&&typeof HTMLDialogElement.prototype.showModal==='function'){
+    const button=document.createElement('button');button.type='button';button.className='minor-btn chart-expand';
+    button.textContent='放大查看';button.onclick=()=>expandChart(el,button);tools.append(button);
+  }
+  el.before(tools,frame);frame.appendChild(el);
+  if(dense){
+    const readout=document.createElement('div');readout.className='chart-readout';
+    readout.hidden=true;readout.setAttribute('role','status');frame.after(readout);
+  }
+  const check=()=>{
+    const scroll=frame.clientWidth>0&&el.offsetWidth>frame.clientWidth+1;
+    tools.hidden=!(mobileChartQuery.matches&&(scroll||expand));
+    hint.textContent=scroll?(dense?'↔ 横滑 · 点击查看数据':'↔ 横滑查看完整图表'):(dense?'点击查看数据':'');
+  };
   if(window.ResizeObserver){const ro=new ResizeObserver(check);ro.observe(el);ro.observe(frame);}
   mobileChartQuery.addEventListener('change',check);check();
 }
 function mobileChartOption(opt,el){
   if(!mobileChartQuery.matches)return opt;
-  const tip=opt.tooltip;
-  if(!tip)return opt;
-  return {...opt,tooltip:{...tip,triggerOn:window.matchMedia('(pointer:coarse)').matches?'click':'mousemove|click',position:tip.position||((point,params,dom,rect,size)=>{
-    const frame=el.parentElement,scroll=frame.classList.contains('chart-mobile-frame')?frame.scrollLeft:0;
-    const visible=frame.classList.contains('chart-mobile-frame')?frame.clientWidth:el.clientWidth;
-    const x=Math.max(scroll+3,Math.min(point[0]+10,scroll+visible-size.contentSize[0]-3));
-    const y=Math.max(3,Math.min(point[1]-size.contentSize[1]-9,el.clientHeight-size.contentSize[1]-3));
-    return [x,y];
-  }),extraCssText:(tip.extraCssText||'')+';max-width:min(290px,82vw);white-space:normal;overflow-wrap:anywhere;line-height:1.5;',textStyle:{...tip.textStyle,fontSize:12}}};
+  const id=el.id,large=!!el.closest('.chart-viewer');
+  let result={...opt};
+  // Leave axes/data/colors unchanged; adjust only chart geometry and label sizes on narrow screens.
+  if(!large&&opt.grid&&!Array.isArray(opt.grid)){
+    const compact=['ovAnnual','ds-channel','ds-two','ed-densyear','ds-seo-year','in-ai-years','au-active','op-low'];
+    if(compact.includes(id)){
+      const dual=Array.isArray(opt.yAxis);
+      result.grid={...opt.grid,left:id==='ds-seo-year'?49:42,right:dual?42:12,top:id==='ds-channel'?86:Math.max(opt.grid.top||0,dual?58:32),bottom:Math.max(opt.grid.bottom||0,34),containLabel:id==='ds-seo-year'};
+      const axis=a=>({...a,axisLabel:{...a.axisLabel,fontSize:11,hideOverlap:true}});
+      if(opt.xAxis)result.xAxis=Array.isArray(opt.xAxis)?opt.xAxis.map(axis):axis(opt.xAxis);
+      if(opt.yAxis)result.yAxis=Array.isArray(opt.yAxis)?opt.yAxis.map(axis):axis(opt.yAxis);
+      if(opt.legend&&!Array.isArray(opt.legend))result.legend={...opt.legend,textStyle:{...opt.legend.textStyle,fontSize:11},itemWidth:10,itemGap:6};
+      if(id==='ds-channel'){
+        result.grid={...result.grid,left:40,right:8,top:(el.clientWidth||340)<320?76:66};
+        result.legend={...result.legend,width:'100%',left:'center',top:2,type:'plain',itemWidth:10,itemGap:6,textStyle:{...result.legend?.textStyle,fontSize:10}};
+        result.series=opt.series.map(a=>({...a,barWidth:'72%',label:{...a.label,fontSize:9}}));
+      }else if(dual){
+        result.series=opt.series.map(a=>a.label?({...a,label:{...a.label,fontSize:10},labelLayout:{hideOverlap:true}}):a);
+      }
+    }
+    // Simple horizontal bars: reserve the label area and keep enough plot room.
+    if(!Array.isArray(opt.yAxis)&&opt.yAxis?.type==='category'&&opt.xAxis?.type==='value'&&!MOBILE_CHART_WIDTHS[id]){
+      const w=el.clientWidth||340, left=Math.min(opt.grid.left||98,Math.round(w*.37));
+      result.grid={...opt.grid,left,right:Math.min(opt.grid.right||46,Math.round(w*.20))};
+      result.yAxis={...opt.yAxis,axisLabel:{...opt.yAxis.axisLabel,fontSize:11,width:Math.max(40,left-10),overflow:'truncate'}};
+    }
+  }
+  const tip=opt.tooltip;if(!tip)return result;
+  const dense=DENSE_TIPS.has(id),frame=el.parentElement,readout=frame.nextElementSibling;
+  const inline=dense&&!large&&readout?.classList.contains('chart-readout')&&typeof tip.formatter==='function';
+  if(!large&&dense&&readout?.classList.contains('chart-readout')){
+    readout.hidden=true;readout.replaceChildren();
+  }
+  const format=inline?function(...args){
+    const html=tip.formatter.apply(this,args);
+    // Reuse the chart's existing local formatter so both display modes report the same values.
+    const lines=String(html).split(/<br\s*\/?\s*>/i);
+    readout.innerHTML=lines.length>1?'<div class="chart-readout-title">'+lines[0]+'</div><div class="chart-readout-values'+(id==='ed-series'?' one-column':'')+'">'+lines.slice(1).map(x=>'<div>'+x+'</div>').join('')+'</div>':html;
+    readout.hidden=false;return html;
+  }:tip.formatter;
+  result.tooltip={...tip,formatter:format,triggerOn:window.matchMedia('(pointer:coarse)').matches?'click':'mousemove|click',
+    position:tip.position||((point,params,dom,rect,size)=>{
+      const scroll=frame.classList.contains('chart-mobile-frame')?frame.scrollLeft:0;
+      const visible=frame.classList.contains('chart-mobile-frame')?frame.clientWidth:el.clientWidth;
+      const x=Math.max(scroll+3,Math.min(point[0]+10,scroll+visible-size.contentSize[0]-3));
+      const y=Math.max(3,Math.min(point[1]-size.contentSize[1]-9,el.clientHeight-size.contentSize[1]-3));
+      return [x,y];
+    }),extraCssText:(tip.extraCssText||'')+';max-width:min(290px,82vw);white-space:normal;overflow-wrap:anywhere;line-height:1.5;'+(inline?'visibility:hidden!important;pointer-events:none!important;':'max-height:min(62vh,360px);overflow-y:auto;'),enterable:!inline,textStyle:{...tip.textStyle,fontSize:12}};
+  return result;
 }
-mobileChartQuery.addEventListener('change',()=>requestAnimationFrame(()=>chartInstances.forEach(c=>{
-  if(c.isDisposed()||!c.getDom().isConnected)return;
-  const opt=chartOriginalOptions.get(c);if(opt){c.resize();c.setOption(mobileChartOption(opt,c.getDom()),true);}
-})));
-
+mobileChartQuery.addEventListener('change',()=>{
+  if(!mobileChartQuery.matches&&expandedChart)closeExpandedChart();
+  document.querySelectorAll('.chart-readout').forEach(d=>{d.hidden=true;d.replaceChildren();});
+  requestAnimationFrame(()=>chartInstances.forEach(c=>{
+    if(c.isDisposed()||!c.getDom().isConnected)return;
+    const opt=chartOriginalOptions.get(c);if(opt){c.resize();c.setOption(mobileChartOption(opt,c.getDom()),true);}
+  }));
+});
 function mk(id,opt){const el=document.getElementById(id); if(!el||!window.echarts) return; prepareChartFrame(el,id); let c=echarts.getInstanceByDom(el); if(!c) c=echarts.init(el); if(opt.grid&&!Array.isArray(opt.grid)&&['ds-seo-year','ed-opener','op-monthly'].includes(id)){opt.grid.containLabel=true;} chartOriginalOptions.set(c,opt); c.setOption(mobileChartOption(opt,c.getDom()),true); if(!chartInstances.includes(c))chartInstances.push(c);}
 window.addEventListener('resize',()=>chartInstances.forEach(c=>{try{if(!c.isDisposed()&&c.getDom().isConnected)c.resize()}catch(e){}}));
 function ax(o){return Object.assign({axisLine:{lineStyle:{color:C.line}},axisTick:{show:false},axisLabel:{color:C.muted,fontSize:12},splitLine:{lineStyle:{color:'#eceae0'}}},o||{});}
@@ -93,15 +199,29 @@ function renderShell(){
   $('#nav').innerHTML=pages.map(p=>'<a href="'+p[0]+'" class="'+(p[0]===page?'on':'')+'">'+p[1]+'</a>').join('');
   const mobileNav=document.createElement('div');mobileNav.className='mobile-navigation';
   mobileNav.innerHTML='<b>深度训练营 · 内容观察</b><select aria-label="切换研究栏目">'+pages.map(p=>'<option value="'+p[0]+'"'+(p[0]===page?' selected':'')+'>'+p[1]+'</option>').join('')+(page==='06-method.html'?'<option value="06-method.html" selected>说明</option>':'')+'</select>';
+  $('#nav .on')?.setAttribute('aria-current','page');
   $('#nav').appendChild(mobileNav);mobileNav.querySelector('select').onchange=e=>{location.href=e.target.value;};
   const g=$('#glossary'); if(g) g.innerHTML='<details class="gloss"><summary>名词速查：看不懂指标名，点这里展开</summary><div class="g-body">'+GLOSS.map(x=>'<div><b>'+x[0]+'</b>：'+x[1]+'</div>').join('')+'</div></details>';
   if(!document.getElementById('readbar')){const d=document.createElement('div');d.id='readbar';document.body.appendChild(d);}
-  if(!document.getElementById('totop')){const b=document.createElement('button');b.id='totop';b.type='button';b.textContent='顶部';b.setAttribute('aria-label','返回顶部');document.body.appendChild(b);b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});}
-  if(!document.getElementById('artmodal')){const m=document.createElement('div');m.id='artmodal';m.className='modal';m.innerHTML='<div class="modal-sheet"><button class="modal-x" type="button" aria-label="关闭">×</button><div id="artmodal-body"></div></div>';document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('modal-x')) closeModal();});}
+  if(!document.getElementById('totop')){const b=document.createElement('button');b.id='totop';b.type='button';b.innerHTML='<span class="top-label">顶部</span><span class="top-arrow" aria-hidden="true">↑</span>';b.setAttribute('aria-label','返回顶部');document.body.appendChild(b);b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});}
+  if(!document.getElementById('artmodal')){const m=document.createElement('div');m.id='artmodal';m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','原文资料');m.setAttribute('aria-hidden','true');m.innerHTML='<div class="modal-sheet"><button class="modal-x" type="button" aria-label="关闭">×</button><div id="artmodal-body"></div></div>';document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('modal-x')) closeModal();});}
   window.addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;const r=max>0?Math.min(100,h.scrollTop/max*100):0;const rb=document.getElementById('readbar');if(rb) rb.style.width=r+'%';const t=document.getElementById('totop');if(t) t.classList.toggle('show',h.scrollTop>400);},{passive:true});
+  document.addEventListener('keydown',e=>{
+    const modal=document.getElementById('artmodal');if(!modal?.classList.contains('show'))return;
+    if(e.key==='Escape'){closeModal();return;}
+    if(e.key==='Tab'){
+      const stops=[...modal.querySelectorAll('button:not([disabled]),a[href]')];
+      const first=stops[0],last=stops[stops.length-1];
+      if(e.shiftKey&&(document.activeElement===first||!modal.contains(document.activeElement))){e.preventDefault();last?.focus();}
+      else if(!e.shiftKey&&(document.activeElement===last||!modal.contains(document.activeElement))){e.preventDefault();first?.focus();}
+    }
+  });
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.art-link');if(b){openArticle(+b.dataset.art);}});
 }
-function closeModal(){const m=document.getElementById('artmodal');if(m)m.classList.remove('show');}
+let articleFocus=null;
+function closeModal(){const m=document.getElementById('artmodal');if(m){m.classList.remove('show');m.setAttribute('aria-hidden','true');}
+  document.documentElement.classList.remove('article-open');articleFocus?.focus({preventScroll:true});articleFocus=null;
+}
 function openArticle(n){
   const a=art(n); if(!a) return;
   const groups=[];
@@ -112,8 +232,8 @@ function openArticle(n){
   (Q.careerPaths||[]).forEach(o=>{if((o.cases||[]).some(c=>c.n===n)) groups.push({p:'05-industry.html#in-career',label:'新闻职业流动',t:o.title});});
   (Q.ideals||[]).forEach(o=>{if((o.cases||[]).some(c=>c.n===n)) groups.push({p:'05-industry.html#in-career',label:'新闻理想',t:o.title});});
   (U.caseComparisons||[]).forEach(o=>{if(o.nums.indexOf(n)>=0) groups.push({p:'07-knowledge.html#in-compare',label:'案例对读',t:o.title});});
-  if((D.seo||[]).some(s=>norm(s.label)===norm(a.title))) groups.push({p:'02-distribution.html#ds-4',label:'传播与流量 · 长期内容资产',t:'进入搜索来源榜单 15 条记录'});
-  if(n===637) groups.unshift({p:'01-editorial.html#ed-5',label:'内容与编辑 · 正文统计分析',t:'长报道结构、篇幅与阅读表现'});
+  if((D.seo||[]).some(s=>norm(s.label)===norm(a.title))) groups.push({p:'02-distribution.html#ds-4',label:'传播分析 · 长期内容资产',t:'进入搜索来源榜单 15 条记录'});
+  if(n===637) groups.unshift({p:'01-editorial.html#ed-5',label:'内容研究 · 正文统计分析',t:'长报道结构、篇幅与阅读表现'});
   (D.seo||[]).forEach(s=>{}); // keep base lookup simple
   const html='<div class="modal-eyebrow">原文资料 · 篇号 '+n+'</div><h3>'+esc(a.title)+'</h3><button type="button" class="minor-btn copy-title">复制完整标题</button><div class="modal-meta">'+a.date+(a.column?' · 栏目：'+a.column:'')+(a.category?' · '+a.category:'')+(a.read?' · 阅读 '+fmt(a.read):'')+'</div>'+
     '<p class="modal-note">没有可用的公开原文链接时，保留篇号、日期和完整标题；同一篇文章的基础资料在全站只保存一份。</p>'+
@@ -130,8 +250,12 @@ function openArticle(n){
       this.textContent='已复制';
     } catch(e){this.textContent='复制失败，请手动选取标题';}
   };
-  document.getElementById('artmodal').classList.add('show');
+  const modal=document.getElementById('artmodal');articleFocus=document.activeElement;
+  modal.classList.add('show');modal.setAttribute('aria-hidden','false');
+  document.documentElement.classList.add('article-open');
+  modal.querySelector('.modal-sheet').scrollTop=0;modal.querySelector('.modal-x').focus({preventScroll:true});
 }
+let chapterTrackingCleanup=null;
 function setHead(meta,subnav){
   $('#eyebrow').textContent=meta.eyebrow; $('#h1').textContent=meta.h1; $('#sub').innerHTML=meta.sub; $('#lede').innerHTML=meta.lede;
   $('#subnav').innerHTML=subnav&&subnav.length?'<div class="subnav"><div class="subnav-in"><span class="lab">本页</span>'+subnav.map(s=>'<a href="#'+s[0]+'">'+s[1]+'</a>').join('')+'</div></div>':'';
@@ -142,18 +266,41 @@ function setHead(meta,subnav){
     const select=mobile.querySelector('select');
     if(location.hash&&subnav.some(s=>'#'+s[0]===location.hash))select.value=location.hash.slice(1);
     select.onchange=()=>{if(select.value)location.hash=select.value;};
+    if(chapterTrackingCleanup)chapterTrackingCleanup();
+    let scheduled=false,disposed=false;
+    const nav=document.querySelector('.nav'),wrap=document.querySelector('#subnav'),links=[...wrap.querySelectorAll('.subnav-in a')];
+    const update=()=>{
+      scheduled=false;if(disposed)return;
+      const navH=Math.ceil(nav.getBoundingClientRect().height),subH=Math.ceil(wrap.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--topnav-h',navH+'px');
+      document.documentElement.style.setProperty('--sectionnav-h',subH+'px');
+      const line=navH+subH+24;
+      const sections=subnav.map(([id])=>document.getElementById(id)).filter(Boolean);
+      let current='',closestTop=-Infinity;
+      for(const sec of sections){const top=sec.getBoundingClientRect().top;if(top<=line&&top>closestTop){current=sec.id;closestTop=top;}}
+      if(select.value!==current)select.value=current;
+      links.forEach(a=>{const active=a.hash==='#'+current;a.classList.toggle('on-section',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+    };
+    const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
+    const observer=window.ResizeObserver?new ResizeObserver(schedule):null;
+    observer?.observe(nav);observer?.observe(wrap);
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    select.addEventListener('blur',schedule);
+    chapterTrackingCleanup=()=>{disposed=true;observer?.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);};
+    schedule();
   }
 }
 function hbar(id,cats,vals,opt){opt=opt||{};const max=Math.max.apply(null,vals.map(v=>Math.abs(v)||0))||1;mk(id,{tooltip:tt({trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>'<b>'+cats[p[0].dataIndex]+'</b><br/>'+p[0].marker+opt.name+' '+fmt(p[0].value,opt.dec||0)+(opt.unit||'')}),grid:{left:opt.left||98,right:opt.right||52,top:14,bottom:26},xAxis:ax({type:'value',max:opt.max||undefined,splitNumber:4,axisLabel:{color:C.muted,fontSize:11}}),yAxis:ax({type:'category',data:cats,axisLabel:{color:C.brown,fontSize:12,interval:0},splitLine:{show:false}}),series:[{type:'bar',data:vals,barWidth:'58%',itemStyle:{color:opt.color||C.olive,borderRadius:[0,3,3,0]},label:{show:true,position:'right',fontSize:12,color:C.muted,formatter:p=>fmt(p.value,opt.dec||0)+(opt.unit||'')}}]});}
 
 /* ================= 总览 ================= */
 function renderOverview(){
-  setHead({eyebrow:'01 / 研究总览',h1:'深度训练营 · 内容观察',sub:'2023-01-01 — 2026-12-14 ｜ 723 篇公众号推文 ｜ 719 篇原文档案',
+  setHead({eyebrow:'01 / 整体总览',h1:'深度训练营 · 内容观察',sub:'2023-01-01 — 2026-12-14 ｜ 723 篇公众号推文 ｜ 719 篇原文档案',
     lede:'从内容生产、传播表现、读者行为、组织运营四个方面观察深度训练营 2023—2026 年的公众号内容，并通过记者访谈、编辑手记和稿件复盘整理新闻行业观察与采编实践经验。<br>定量数据与定性案例分开标注；2026 年数据截至 <b>12 月 14 日</b>，跨年度比较优先使用同期口径。'},
-    [['ov-scope','研究范围'],['ov-1','核心数据'],['ov-find','核心发现'],['ov-annual','年度趋势'],['ov-mods','专题入口'],['ov-method','研究方法']]);
+    [['ov-scope','研究范围'],['ov-1','核心数据'],['ov-find','核心发现'],['ov-annual','年度趋势'],['ov-mods','专题入口'],['ov-method','研究说明']]);
   const html=
     '<section id="ov-scope"><div class="sec-h"><h2>研究范围</h2><span class="tag data">研究对象</span><span class="desc">2023-01-01 至 2026-12-14</span></div>'+
-      '<div class="card"><div class="note" style="border-top:none;margin-top:0;padding-top:0">本研究以深度训练营 2023 年 1 月 1 日至 2026 年 12 月 14 日期间的 <b>723 篇公众号推文</b>及 <b>719 篇原文档案</b>为基础。</div></div></section>'+
+      '<div class="card overview-scope-card"><div class="note" style="border-top:none;margin-top:0;padding-top:0">本研究以深度训练营 2023 年 1 月 1 日至 2026 年 12 月 14 日期间的 <b>723 篇公众号推文</b>及 <b>719 篇原文档案</b>为基础。</div></div></section>'+
     '<section id="ov-1"><div class="sec-h"><h2>核心数据</h2><span class="tag data">数据发现</span><span class="desc">默认原创采写口径 · 可切换口径与年份</span></div>'+
       '<div class="card"><div class="filters" style="margin-top:0"><div class="field"><label for="ovScope">统计口径</label><select id="ovScope">'+Object.keys(SCOPES).map(k=>'<option value="'+k+'"'+(k==='core'?' selected':'')+'>'+SCOPES[k]+'</option>').join('')+'</select></div>'+
       '<div class="field"><label for="ovYear">发表年份</label><select id="ovYear"><option value="all">2023–2026</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></div><div class="scope-note" id="ovScopeNote"></div></div>'+
@@ -163,13 +310,13 @@ function renderOverview(){
     '<section id="ov-annual"><div class="sec-h"><h2>年度同期趋势</h2><span class="tag data">数据发现</span><span class="desc">原创采写 · 每年截至 12 月 14 日</span></div>'+
       '<div class="card"><h3>发文量与阅读表现</h3><div class="hint">每年 1 月 1 日至 12 月 14 日同期口径；柱 = 发文篇数，线 = 篇均阅读与阅读中位数</div><div id="ovAnnual" class="chart tall"></div><div id="ovAnnualTable"></div><div class="note">历史文章拥有更长阅读积累时间，近期文章的累计阅读仍可能增长。即使采用每年截至 12 月 14 日的同期口径，也不能完全消除阅读积累时间不同带来的影响。</div><details class="fold"><summary>稳健性检查：剔除年度最高阅读文章后，中位阅读趋势是否成立</summary><div class="fold-body" id="ov-robust"></div></details></div></section>'+
     '<section id="ov-mods"><div class="sec-h"><h2>专题入口</h2><span class="tag data">导航</span><span class="desc">七个研究部分</span></div><div class="mods">'+
-      [['01-editorial.html','02','内容与编辑','内容主题、栏目演变、标题与正文研究。','专业主题供给 64.3% / 学术阅读贡献 9.1%'],
-       ['02-distribution.html','03','传播与流量','渠道结构、分享机制、爆文研究与长期内容资产。','搜索与推荐合计 37.98%'],
-       ['03-audience.html','04','读者研究','用户结构、阅读活跃、关注行为与主动需求。','常读 4,388 → 3,670'],
-       ['04-operations.html','05','组织与运营','招募与组织内容、生产稳定性、资源配置建议、深度重温。','2026 低频周 18.37%'],
+      [['01-editorial.html','02','内容研究','内容主题、栏目演变、标题与正文研究。','专业主题供给 64.3% / 学术阅读贡献 9.1%'],
+       ['02-distribution.html','03','传播分析','渠道结构、分享机制、爆文研究与长期内容资产。','搜索与推荐合计 37.98%'],
+       ['03-audience.html','04','读者画像','用户结构、阅读活跃、关注行为与主动需求。','常读 4,388 → 3,670'],
+       ['04-operations.html','05','运营分析','招募与组织内容、生产稳定性、资源配置建议、深度重温。','2026 低频周 18.37%'],
        ['05-industry.html','06','行业观察','四年议题变化、AI 与新闻生产、职业流动与专业价值。','481 篇可统计文本'],
        ['07-knowledge.html','07','采编知识','机构档案、采编知识库、案例对读与内部采编实践。','48 个问题 / 32 篇来源']].map(m=>'<a class="mod" href="'+m[0]+'"><span class="num">'+m[1]+'</span><h3>'+m[2]+'</h3><p>'+m[3]+'</p><span class="k">'+m[4]+'</span></a>').join('')+'</div></section>'+
-    '<section id="ov-method"><div class="sec-h"><h2>研究方法</h2><span class="tag method">研究方法</span><span class="desc">口径、样本与边界</span></div>'+
+    '<section id="ov-method"><div class="sec-h"><h2>研究说明</h2><span class="tag method">研究方法</span><span class="desc">口径、样本与边界</span></div>'+
       '<div class="card"><div class="note" style="border-top:none;margin-top:0;padding-top:0">定量部分基于后台发表记录、原文档案与每日渠道数据；定性部分来自记者访谈、编辑手记与稿件复盘。完整的四种口径、样本关系、定性分类和统计边界见说明页。</div><details class="fold"><summary>展开研究样本与边界概览</summary><div class="fold-body"><ul><li>定量：基于 723 条后台发表记录、719 篇正文档案与每日渠道数据；原创采写默认口径 498 篇，匹配正文 488 篇，清理后可统计文本 481 篇，回归样本 486 篇。</li><li>定性：语境检查覆盖人工智能相关 93 篇命中文章、职业相关词表 41 篇命中文章，并结合记者访谈、编辑手记和稿件复盘做案例比较；未对全部 481 篇完成人工语义编码。</li><li>关键词命中不等于文章主题，也不代表整个新闻行业的实际变化；案例为目的性抽样，不能推算行业比例。</li><li>观察性统计只说明关联，不宣称因果；小样本、部分年度与字段变化均单独标注。</li></ul></div></details><div style="margin-top:10px">'+jump('06-method.html','查看说明')+'</div></div></section>';
   $('#content').innerHTML=html;
   const kpis=()=>{
@@ -199,13 +346,13 @@ function renderOverview(){
 
 /* ================= 内容与编辑 ================= */
 function renderEditorial(){
-  setHead({eyebrow:'02 / 内容与编辑',h1:'写什么，怎么写',sub:'原创采写 498 篇 ｜ 可统计文本 481 篇 ｜ 回归样本 486 篇',
+  setHead({eyebrow:'02 / 内容研究',h1:'写什么，怎么写',sub:'原创采写 498 篇 ｜ 可统计文本 481 篇 ｜ 回归样本 486 篇',
     lede:'本页使用<b>原创采写</b>口径：先看内容主题与栏目分工，再看标题、正文形式和统计特征；内部采编实践见采编知识页。<br>正文长度与相关分析使用匹配正文 488 篇；正文形式与关键词统计使用 481 篇；回归模型使用 486 篇。'},
     [['ed-1','主题贡献'],['ed-2','栏目演变'],['ed-3','标题研究'],['ed-4','正文形式'],['ed-5','正文统计'],['ed-lang','词频与语言'],['ed-7','本页结论']]);
   const html=
     '<div id="ed-filters"></div>'+
     sec('ed-1','内容主题与贡献','数据发现','人工复核后 470 篇 · 供给、阅读与关注贡献',
-      card('发文占比、阅读贡献与关注贡献','复核后主题口径；悬停查看篇数、阅读中位数与千读关注（缺失项显示 —）','ed-theme','tall','')+
+      card('发文占比、阅读贡献与关注贡献','复核后主题口径；点击或悬停查看篇数、阅读中位数与千读关注（缺失项显示 —）','ed-theme','tall','')+
       '<div class="card"><h3>内容主题贡献（全期）</h3><div id="ed-theme-table"></div><div class="note">主题统计采用复核后的 470 篇原创采写样本。原「其他内容」78 篇中，8 篇转入媒体人与行业，28 篇非新增原创采写（运营、合作、转载及旧稿重推）剔除，剩余 42 篇以天天泛读、值得嚼嚼、周报合集及社会专题为主。媒体人与行业的阅读中位数、完读率待完整明细重算；其余研究仍采用原 498 篇统计快照。</div><div class="note">采编方法与复盘、媒体人与行业构成账号的主要专业内容。职业与成长类文章阅读贡献高于供给占比，更适合承担职业信息传播功能。<br>学术与知识类文章阅读中位数达到 2,295，阅读贡献约为供给占比的 2.1 倍，同时具有较好的关注效率。不过该类型仅 20 篇，应通过增加少量供给继续观察。</div></div>')+
     sec('ed-2','栏目表现与演变','数据发现','栏目价值矩阵 · 年度热力图 · 生命周期',
       '<div class="card"><h3>栏目价值矩阵</h3><div class="hint" id="ed-matrix-hint"></div><div id="ed-matrix" class="chart tall"></div><div id="ed-col-table"></div><div class="note">参考线与气泡数据随上方年份切换。矩阵定位用于观察栏目分工，不作为淘汰依据；「其他」共 227 篇，占原创采写 45.6%，不作为独立栏目参与价值排名。小样本栏目只作为线索，不做过度排名。</div></div>'+
@@ -261,7 +408,7 @@ function renderEditorial(){
   function drawMatrix(yr){
     const key=yr==='all'?'all':yr; const arr=(E.columnMatrix[key]||[]).filter(d=>d.n>=5&&d.label!=='其他');
     const k=D.agg.core[key].kpi; const labels=U.columns.map(c=>c.label); const pts=arr.map(d=>({name:d.label,value:[d.median,d.fanRate,d.n],label:d.label}));
-    $('#ed-matrix-hint').innerHTML='横轴 = 阅读中位数，纵轴 = 千读关注，气泡大小 = 发文量；栏目名在右侧直接标注，悬停查看数据；参考线为'+(yr==='all'?'全期':'当年（'+yr+'）')+'原创采写基准：阅读中位数 '+fmt(k.median,1)+'，千读关注 '+fmt(k.fanRate,2);
+    $('#ed-matrix-hint').innerHTML='横轴 = 阅读中位数，纵轴 = 千读关注，气泡大小 = 发文量；栏目名在右侧直接标注，点击或悬停查看数据；参考线为'+(yr==='all'?'全期':'当年（'+yr+'）')+'原创采写基准：阅读中位数 '+fmt(k.median,1)+'，千读关注 '+fmt(k.fanRate,2);
     mk('ed-matrix',{tooltip:tt({formatter:p=>'<b>'+p.data.name+'</b><br/>'+p.value[2]+' 篇<br/>阅读中位数 '+fmt(p.value[0],1)+'<br/>千读关注 '+fmt(p.value[1],2)}),grid:{left:56,right:104,top:48,bottom:62},xAxis:ax({type:'value',splitNumber:3,axisLabel:{color:C.muted,fontSize:10,hideOverlap:true},name:'阅读中位数',nameLocation:'middle',nameGap:26,nameTextStyle:{color:C.muted,fontSize:12}}),yAxis:ax({type:'value',name:'千读关注',nameTextStyle:{color:C.muted,fontSize:12}}),series:[{type:'scatter',data:pts.slice().sort((a,b)=>b.value[2]-a.value[2]),symbolSize:function(v){return Math.max(8,Math.min(28,Math.sqrt(v[2])*3));},itemStyle:{color:C.olive,opacity:.75,borderColor:C.olive,borderWidth:1},label:{show:true,formatter:'{b}',position:'right',fontSize:11,color:C.brown,opacity:1},labelLine:{show:true,length2:5,lineStyle:{color:C.line}},labelLayout:p=>{const ordered=pts.slice().sort((a,b)=>b.value[2]-a.value[2]);const ranked=ordered.map((d,i)=>({i,y:d.value[1]})).sort((a,b)=>b.y-a.y);const rank=ranked.findIndex(d=>d.i===p.dataIndex);const h=document.getElementById('ed-matrix').clientHeight;return {x:document.getElementById('ed-matrix').clientWidth-96,y:50+rank*Math.min(23,(h-112)/Math.max(1,ranked.length-1)),align:'left',verticalAlign:'middle',hideOverlap:false};},markLine:{silent:true,symbol:'none',lineStyle:{color:C.clay,type:'dashed'},label:{show:false},data:[{xAxis:k.median,name:'基准 '+fmt(k.median,1)},{yAxis:k.fanRate,name:'基准 '+fmt(k.fanRate,2)}]}}]});
   }
   function drawTitle(yr){
@@ -329,7 +476,7 @@ function renderEditorial(){
       card('数字密度分档','每千字符数字个数分为 6 档；柱 = 篇均阅读，线 = 完读率','ed-density','','数字密度与完读率的简单相关为正，但控制年份、栏目和类别后置信区间跨零，不能机械要求每千字塞入固定数字。')+
       card('数字密度的年度变化','柱 = 中位数字密度（每千字），线 = 完读率','ed-densyear','','2026 年完读率下跌时，数字密度也在下降；但这不等于“提高密度就能提升完读率”，见上方回归模型。')+
       card('篇幅 × 数字密度：完读率热力图','每一格是该组合的平均完读率；颜色越深完读率越高，浅米色「—」表示样本不足 5 篇或无有效完读率','ed-densmatrix','tall','同样篇幅下，数字密度的差异没有稳定方向；热力图只是描述，不是因果。')+
-      card('第一段的写法','按首段特征归类的固定汇总；柱与标签 = 完读率，悬停查看篇均阅读','ed-opener','','分类由规则自动判断，尚未逐篇核实，因此只作为线索，不下“数字开头更好”的结论。'));
+      card('第一段的写法','按首段特征归类的固定汇总；柱与标签 = 完读率，点击或悬停查看篇均阅读','ed-opener','','分类由规则自动判断，尚未逐篇核实，因此只作为线索，不下“数字开头更好”的结论。'));
     if(ed5){const corr=[...ed5.querySelectorAll('.card')].find(c=>c.querySelector('h3')&&c.querySelector('h3').innerText.indexOf('正文特征与完读率')>=0); if(corr){['数字密度分档','数字密度的年度变化','篇幅 × 数字密度：完读率热力图','第一段的写法'].forEach(t=>{const c=[...ed5.querySelectorAll('.card')].find(x=>x.querySelector('h3')&&x.querySelector('h3').innerText===t); if(c) corr.parentNode.insertBefore(c,corr);});}}
     const ed2=document.getElementById('ed-2');
     if(ed2){ed2.insertAdjacentHTML('beforeend', card('栏目阅读贡献（帕累托）','柱 = 各栏目阅读人数合计，线 = 累计占比；不含「其他」类','ed-pareto','tall','「其他」类 227 篇占供给的 45.6%，未参与栏目排名；图中只比较有明确栏目归属的文章。')); const pc=[...ed2.querySelectorAll('.card')].find(c=>c.querySelector('h3')&&c.querySelector('h3').innerText.indexOf('帕累托')>=0); const cc=[...ed2.querySelectorAll('.card')].find(c=>c.querySelector('h3')&&c.querySelector('h3').innerText==='栏目研究结论（全期）'); if(pc&&cc) cc.parentNode.insertBefore(pc,cc);}
@@ -354,8 +501,11 @@ function renderEditorial(){
     const W=box.clientWidth||319,H=box.clientHeight||380;cloudWidth=W; const cx=W/2, cy=H/2, RX=W/2-4, RY=H/2-4;
     const placed=[]; const cv=document.createElement('canvas').getContext('2d');
     function fits(x,y,w,h){ if(x-w/2<3||x+w/2>W-3||y-h/2<3||y+h/2>H-3)return false; if(((x-cx)*(x-cx))/(RX*RX)+((y-cy)*(y-cy))/(RY*RY)>0.94) return false; for(const r of placed){ if(Math.abs(x-r.x)<(w+r.w)/2+2 && Math.abs(y-r.y)<(h+r.h)/2+2) return false; } return true; }
-    items.forEach(function(it){ cv.font='700 '+it.size+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif'; const tw=cv.measureText(it.w).width, th=it.size*1.1; let best=null; const a0=rnd()*6.28; for(let k=0;k<2600;k++){const rr=k*0.62,ang=a0+k*0.32;const x=cx+Math.cos(ang)*rr*1.12,y=cy+Math.sin(ang)*rr*0.98;if(fits(x,y,tw,th)){best={x:x,y:y};break;}} if(!best)return; placed.push({x:best.x,y:best.y,w:tw,h:th}); const el=document.createElement('span'); el.textContent=it.w; el.title=it.w+'：'+fmt(it.n)+' 次'; el.style.cssText='left:'+best.x.toFixed(1)+'px;top:'+best.y.toFixed(1)+'px;font-size:'+it.size+'px;color:'+it.color+';opacity:'+it.opacity+';font-weight:'+(it.size>=24?700:500)+';transform:translate(-50%,-50%)'; box.appendChild(el); });
+    items.forEach(function(it){ cv.font='700 '+it.size+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif'; const tw=cv.measureText(it.w).width, th=it.size*1.1; let best=null; const a0=rnd()*6.28; for(let k=0;k<2600;k++){const rr=k*0.62,ang=a0+k*0.32;const x=cx+Math.cos(ang)*rr*1.12,y=cy+Math.sin(ang)*rr*0.98;if(fits(x,y,tw,th)){best={x:x,y:y};break;}} if(!best)return; placed.push({x:best.x,y:best.y,w:tw,h:th}); const el=document.createElement('span'); el.textContent=it.w; el.title=it.w+'：'+fmt(it.n)+' 次'; el.style.cssText='left:'+best.x.toFixed(1)+'px;top:'+best.y.toFixed(1)+'px;font-size:'+it.size+'px;color:'+it.color+';opacity:'+it.opacity+';font-weight:'+(it.size>=24?700:500)+';transform:translate(-50%,-50%)'; el.addEventListener('click',()=>{if(!mobileChartQuery.matches)return;const readout=box.nextElementSibling;if(readout?.classList.contains('cloud-readout')){readout.textContent=el.title;readout.hidden=false;}}); box.appendChild(el); });
     if(placed.length){const lo=Math.min(...placed.map(r=>r.y-r.h/2)),hi=Math.max(...placed.map(r=>r.y+r.h/2));box.querySelectorAll('span').forEach(el=>el.style.top=(parseFloat(el.style.top)-lo+8)+'px');box.style.height=(hi-lo+16)+'px';}
+    let readout=box.nextElementSibling;
+    if(!readout?.classList.contains('cloud-readout')){readout=document.createElement('div');readout.className='cloud-readout';readout.setAttribute('role','status');box.after(readout);}
+    readout.hidden=true;
     const wt=document.getElementById('ed-wordtop-table'); if(wt) wt.innerHTML=tableHTML(['词语','出现次数'],K.map(d=>[esc(d.w),fmt(d.n)]));
   }
   let cloudWidth=0,cloudTimer;
@@ -422,13 +572,13 @@ function renderEditorial(){
 
 /* ================= 传播与流量 ================= */
 function renderDistribution(){
-  setHead({eyebrow:'03 / 传播与流量',h1:'读者从哪里读到我们',sub:'渠道结构 ｜ 分享机制 ｜ 爆文研究 ｜ 长期内容资产',
+  setHead({eyebrow:'03 / 传播分析',h1:'读者从哪里读到我们',sub:'渠道结构 ｜ 分享机制 ｜ 爆文研究 ｜ 长期内容资产',
     lede:'这一页看三件事：<b>读者通过什么渠道读到文章</b>、<b>分享如何带来后续阅读</b>、<b>哪些内容在发表多年后仍能通过搜索被读到</b>。<br>2026 年数据截至 12 月 14 日；渠道为记录人数口径，不同渠道可能重叠。'},
     [['ds-1','渠道结构'],['ds-2','分享机制'],['ds-3','爆文研究'],['ds-4','长期内容资产']]);
   const seo=D.seo||[]; const seoTotal=seo.reduce((s,d)=>s+d.read,0);
   const html=
     sec('ds-1','传播渠道结构','数据发现','年度占比 / 记录人数可切换 · 保留月度趋势',
-      '<div class="card"><h3>年度渠道结构</h3><div class="filters" style="margin-top:4px"><div class="field"><label for="dsMetric">指标</label><select id="dsMetric"><option value="pct">渠道占比（%）</option><option value="abs">记录人数</option></select></div><div class="scope-note">按年度堆叠各渠道记录人数；占比以渠道记录人数加总为分母。较小分段悬停查看；搜索与推荐合计仅在表中单列，避免重复堆叠。</div></div><div id="ds-channel" class="chart tall"></div><div id="ds-channel-table"></div><div class="note">朋友圈渠道记录人数由 2023 年的 134,909 下降至 2026 年的 44,405，搜一搜由 21,117 增长至 64,586，推荐由 57,487 增长至 70,076。<br>搜索渠道的增长同时体现在绝对规模和相对占比上。2026 年尚未覆盖完整年度，绝对量比较需注明统计截止日期（12 月 14 日）。</div></div>'+
+      '<div class="card"><h3>年度渠道结构</h3><div class="filters" style="margin-top:4px"><div class="field"><label for="dsMetric">指标</label><select id="dsMetric"><option value="pct">渠道占比（%）</option><option value="abs">记录人数</option></select></div><div class="scope-note">按年度堆叠各渠道记录人数；占比以渠道记录人数加总为分母。较小分段点击或悬停查看；搜索与推荐合计仅在表中单列，避免重复堆叠。</div></div><div id="ds-channel" class="chart tall"></div><div id="ds-channel-table"></div><div class="note">朋友圈渠道记录人数由 2023 年的 134,909 下降至 2026 年的 44,405，搜一搜由 21,117 增长至 64,586，推荐由 57,487 增长至 70,076。<br>搜索渠道的增长同时体现在绝对规模和相对占比上。2026 年尚未覆盖完整年度，绝对量比较需注明统计截止日期（12 月 14 日）。</div></div>'+
       '<div class="card"><h3>月度渠道趋势</h3><div class="filters" style="margin-top:4px"><div class="field"><label for="dsMonthlyMetric">月度指标</label><select id="dsMonthlyMetric"><option value="pct">渠道占比（%）</option><option value="abs">记录人数</option></select></div><div class="scope-note">朋友圈、搜一搜、推荐三渠道月度趋势；可点击查看具体月份</div></div><div id="ds-monthly" class="chart tall"></div></div>')+
     sec('ds-2','分享机制','数据发现','首次分享率与放大系数',
       '<div class="card"><h3>首享率与放大系数</h3><div class="hint">旧后台字段覆盖期内（2023—2025 年 11 月前）：柱 = 首次分享率，线 = 每次分享带来的阅读次数</div><div id="ds-two" class="chart tall"></div><h3 style="margin-top:12px">年度分享指标</h3><div id="ds-two-table"></div><div class="note">旧后台字段覆盖期内，首次分享率由 7.34% 提高至 9.36%，每次分享带来的阅读次数由 8.56 下降至 5.00。<br>文章获得首次分享的比例提高，但分享之后产生的阅读有所减少。需要分别评价内容的分享吸引力和后续传播规模。该字段不延伸至 2026 年。</div></div>')+
@@ -484,7 +634,7 @@ function renderDistribution(){
 
 /* ================= 读者研究 ================= */
 function renderAudience(){
-  setHead({eyebrow:'04 / 读者研究',h1:'谁在读，有没有留下来',sub:'用户结构 ｜ 阅读活跃 ｜ 关注行为 ｜ 主动需求',
+  setHead({eyebrow:'04 / 读者画像',h1:'谁在读，有没有留下来',sub:'用户结构 ｜ 阅读活跃 ｜ 关注行为 ｜ 主动需求',
     lede:'这一页看读者的结构和行为：<b>谁在关注账号</b>、<b>常读活跃如何变化</b>、<b>新增与取关的情况</b>，以及读者主动点击菜单表达出的内容需求。<br>各维度分母可能不同，不进行没有直接数据支持的职业身份推断。'},
     [['au-1','用户结构'],['au-2','阅读活跃'],['au-3','关注行为'],['au-4','主动需求'],['au-5','本页结论']]);
   const p=D.profile||{}; const act=D.activity||[]; const ft=D.fanTotal||{};
@@ -531,7 +681,7 @@ function renderAudience(){
 
 /* ================= 组织与运营 ================= */
 function renderOperations(){
-  setHead({eyebrow:'05 / 组织与运营',h1:'内容怎么持续生产',sub:'招募与组织内容 ｜ 生产稳定性 ｜ 资源配置建议 ｜ 重复发布',
+  setHead({eyebrow:'05 / 运营分析',h1:'内容怎么持续生产',sub:'招募与组织内容 ｜ 生产稳定性 ｜ 资源配置建议 ｜ 重复发布',
     lede:'这一页看账号自己的运营动作：<b>招募与组织内容的分阶段表现</b>、<b>每周发文节奏与低频周</b>、<b>资源配置建议</b>，以及「深度重温」系列。<br>关注人数不能直接当作报名人数；现有数据缺少真实报名、录取与参与数据，无法计算真实转化率。'},
     [['op-1','招募与组织内容'],['op-2','生产稳定性'],['op-3','资源配置'],['op-4','重复发布']]);
   const labelMap={'招募预热/进行':'招募预热及进行','品牌/公告':'品牌及公告','招募回顾':'招募回顾','结营/年度总结':'结营及年度总结','录取/组队':'录取及组队'};
@@ -746,11 +896,15 @@ else if(page==='06-method.html') renderMethod();
   if(!root||!window.ResizeObserver||!window.MutationObserver)return;
   const seen=new WeakSet();
   const update=el=>{if(!el.isConnected)return;const hint=el.previousElementSibling;
-    if(hint&&hint.classList.contains('table-scroll-hint'))hint.hidden=!(el.clientWidth>0&&el.scrollWidth>el.clientWidth+1);
+    const overflow=el.clientWidth>0&&el.scrollWidth>el.clientWidth+1;
+    if(hint&&hint.classList.contains('table-scroll-hint'))hint.hidden=!overflow;
+    el.classList.toggle('table-scrollable',overflow);
+    const first=el.querySelector('th:first-child');
+    el.classList.toggle('table-pin-first',!!(overflow&&first&&first.offsetWidth<=el.clientWidth*.46));
   };
   const ro=new ResizeObserver(entries=>entries.forEach(e=>update(e.target)));
   function scan(){root.querySelectorAll('.tbl-wrap').forEach(el=>{
-    if(!seen.has(el)){seen.add(el);const hint=document.createElement('div');hint.className='table-scroll-hint';hint.textContent='左右滑动查看完整表格';hint.hidden=true;el.before(hint);ro.observe(el);}
+    if(!seen.has(el)){seen.add(el);const hint=document.createElement('div');hint.className='table-scroll-hint';hint.textContent='↔ 横滑查看完整表格';hint.hidden=true;el.before(hint);ro.observe(el);}
     update(el);
   });}
   let pending=false;
@@ -759,11 +913,13 @@ else if(page==='06-method.html') renderMethod();
   root.addEventListener('toggle',schedule,true);scan();
 })();
 
+const initializedSummaryTables=new WeakSet();
 function openSummaryTables(){document.querySelectorAll('details.fold').forEach(d=>{
+ if(initializedSummaryTables.has(d))return;
  const t=d.querySelector('summary')?.textContent||'';
  if(d.querySelector('table,.chart')&&!/文章清单|文章明细|篇目|原文清单|爆文清单|逐篇|来源文章|文章列表/.test(t)){
-  d.open=true;
-  const h=d.querySelector('summary');if(h&&/^展开/.test(t))h.textContent=t.replace(/^展开[：:\s]*/,'');
+  initializedSummaryTables.add(d);d.open=true;
+  const h=d.querySelector('summary');if(h&&/^展开/.test(t))h.textContent=t.replace(/^展开(?:明细)?[：:\s]*/,'');
  }
 });}
 openSummaryTables();
